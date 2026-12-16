@@ -1,0 +1,16 @@
+# Entornos y dependencias
+.venv/
+node_modules/
+.angular/
+__pycache__/
+
+# Resultados de compilación y empaquetado
+apps/*/pantallas/dist/
+build/
+/dist/
+*.spec
+
+# Datos: nunca datos reales de pacientes en el repositorio
+datos/
+salidas/
+*.sqlite3
