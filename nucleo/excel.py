@@ -8,17 +8,35 @@ from pathlib import Path
 
 import pythoncom
 import pywintypes
+import win32api
+import win32event
 import xlwings as xw
 
 FORZAR_MACROS_DESACTIVADAS = 3  # msoAutomationSecurityForceDisable: abrir una plantilla nunca ejecuta sus macros
 FALLO_AL_ARRANCAR = -2146959355  # 0x80080005 CO_E_SERVER_EXEC_FAILURE
-_UN_EXCEL_A_LA_VEZ = threading.Lock()  # dos Excel arrancando a la vez fallan con 0x80080005
+# REGLA OBLIGATORIA: un Excel a la vez. Sin ella, con 2 a 8 simultáneos falla el 50 % de las aperturas
+# (docs/etapas/etapa-0.1.md). Todo acceso a Excel pasa por excel(); una prueba impide abrir Excel en otro sitio.
+_UN_EXCEL_A_LA_VEZ = threading.Lock()  # entre hilos de este programa
+_NOMBRE_CANDADO_WINDOWS = "Local\\InformesPS-UnExcelALaVez"  # entre procesos de la sesión: otra copia del programa, el consolidador
+
+
+@contextmanager
+def _candado_windows():
+    candado = win32event.CreateMutex(None, False, _NOMBRE_CANDADO_WINDOWS)
+    try:
+        win32event.WaitForSingleObject(candado, win32event.INFINITE)  # WAIT_ABANDONED también entrega el candado
+        try:
+            yield
+        finally:
+            win32event.ReleaseMutex(candado)
+    finally:
+        win32api.CloseHandle(candado)
 
 
 @contextmanager
 def excel():
-    """Excel invisible y sin diálogos, cerrado siempre al terminar. Los pedidos simultáneos esperan su turno."""
-    with _UN_EXCEL_A_LA_VEZ:
+    """Excel invisible y sin diálogos, cerrado siempre al terminar. Los pedidos simultáneos, de este u otro programa, esperan su turno."""
+    with _UN_EXCEL_A_LA_VEZ, _candado_windows():
         yield from _abrir_excel()
 
 

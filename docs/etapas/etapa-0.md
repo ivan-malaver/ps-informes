@@ -126,7 +126,7 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 
 **Captura:** `etapa-0/capturas/ventana_programa_datos_recuperados.png`. Es la ventana real del programa, después de reiniciar, con el perfil recuperado de la base.
 
-**Recorrido con clics dentro de la ventana:** durante el desarrollo, el recorrido pantalla → servidor → Excel se probó con clics reales desde un navegador de pruebas conectado al servidor interno del ejecutable. Dentro de la ventana propia (WebView2) no se puede hacer clic automático: queda para la prueba manual en el puesto (sección 9).
+**Recorrido con clics dentro de la ventana:** durante el desarrollo, el recorrido pantalla → servidor → Excel se probó con clics reales desde un navegador de pruebas conectado al servidor interno del ejecutable. Dentro de la ventana propia (WebView2) no se puede hacer clic automático: queda para la prueba manual en el puesto (sección 10).
 
 ## 6. Errores encontrados y soluciones
 
@@ -157,7 +157,7 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 
 ### 7.2 Pruebas pendientes
 
-- **Aceptación en un equipo real del puesto** (sección 9): arranque, recorrido con clics dentro de la ventana, Excel del puesto, permisos y antivirus de ese equipo.
+- **Aceptación en un equipo real del puesto** (sección 10): arranque, recorrido con clics dentro de la ventana, Excel del puesto, permisos y antivirus de ese equipo.
 - Comparar el formato celda por celda (fuente, relleno, bordes, formato de número) en las celdas escritas (etapa 4).
 
 ### 7.3 Pendientes técnicos ya conocidos (no son de la etapa 0)
@@ -186,7 +186,20 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 | Errores, soluciones y resultados registrados | Cumplido (este informe) |
 | **Funciona en un equipo real del puesto** | **Pendiente** |
 
-## 9. Instalación y prueba en otro equipo Windows
+## 9. Regla obligatoria: un Excel a la vez
+
+Esta regla **no es una recomendación de uso: es un requisito del programa**, y el código la garantiza.
+
+- **Evidencia** (prueba de resistencia del 2026-12-16, `docs/etapas/etapa-0.1.md`): sin la regla, con 2, 4 u 8 Excel simultáneos falla el **50 %** de las aperturas (0x80080005 y 0x800706BA) y Office registra 65 avisos de «Excel no se inició correctamente la última vez». Con la regla: 0 fallos en 150 aperturas y 0 avisos propios.
+- **Cómo se garantiza:**
+  1. Todo acceso a Excel pasa por `nucleo.excel.excel()`, que toma dos candados explícitos antes de abrir Excel:
+     - `threading.Lock` entre los hilos del programa;
+     - un candado de Windows con nombre (`Local\InformesPS-UnExcelALaVez`) entre procesos de la misma sesión: otra copia del programa abierta o el consolidador en el mismo equipo.
+  2. La prueba `test_nadie_abre_excel_fuera_del_nucleo` falla si algún archivo de `nucleo/`, `apps/` o `pruebas/` abre Excel por su cuenta. La única excepción es el modo «sin regla» de la prueba de resistencia.
+  3. `test_varios_procesos_a_la_vez_no_fallan` comprueba que tres procesos pidiendo Excel al mismo tiempo terminan sin errores.
+- **Para el generador de formatos (etapa 2) y el consolidador:** deben llenar y verificar los libros solo con `llenar_plantilla()` / `excel()`. Para varios formatos se hace una fila de trabajos, nunca hilos o procesos que abran Excel en paralelo.
+
+## 10. Instalación y prueba en otro equipo Windows
 
 ### Requisitos
 

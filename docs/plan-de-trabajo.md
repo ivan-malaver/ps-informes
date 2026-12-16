@@ -2,6 +2,8 @@
 
 Cada etapa se cierra con: objetivo, funcionalidades, archivos modificados, pruebas ejecutadas, resultados, errores pendientes, criterios de aceptación y commit. Una etapa no se da por terminada solo porque compila: se acepta con sus pruebas y sus registros.
 
+**Sesiones de trabajo acotadas.** La sesión del 2026-12-16 cubrió la propuesta, la etapa 0 y la etapa 0.1 completas, con varias horas de pruebas de Excel (cada suite con las plantillas reales tarda entre 20 y 30 minutos, y la de resistencia 35). Una sesión así es costosa y difícil de revisar. Desde la etapa 1, cada sesión se dedica a **una sola tarea** del plan (por ejemplo, «inventario de los 37 formatos» o «matriz de licencias») y termina con su commit. Las pruebas largas de Excel se lanzan una sola vez, al cerrar la tarea. El costo exacto de cada sesión lo muestra el comando `/cost` de Claude Code.
+
 | Etapa | Estado | Depende de |
 | --- | --- | --- |
 | 0. Validación operativa | **En validación** en el puesto | — |

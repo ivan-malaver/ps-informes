@@ -35,7 +35,7 @@ Se probaron las plantillas reales del puesto: 30 .xlsx, 6 .xls y 1 .xlsb de `FOR
 ## Limitaciones de manejar Excel desde un programa
 
 1. **Solo en Windows y con Excel instalado.** No funciona en un servidor sin escritorio: Microsoft no da soporte para automatizar Office desde un servidor. Por eso el consolidador de la ESE genera las plantillas oficiales en un equipo con Excel, no en el servidor.
-2. **Un trabajo a la vez.** Dos arranques simultáneos de Excel fallan (0x80080005). El núcleo pone los pedidos en fila y reintenta.
+2. **Un trabajo a la vez (regla obligatoria).** Sin la regla falla el 50 % de las aperturas con 2 a 8 Excel simultáneos (prueba de resistencia, etapa 0.1). El núcleo la garantiza con un candado entre hilos y un candado de Windows entre procesos; una prueba impide abrir Excel fuera de `nucleo/excel.py`. Ver `docs/etapas/etapa-0.md`, sección 9.
 3. **Es lento comparado con escribir el archivo directamente.** Cada apertura de Excel tarda de 2 a 10 segundos (más en disco USB mecánico). Por eso se escribe por bloques y no celda por celda.
 4. **Si la persona tiene Excel abierto** trabajando en otro libro, el programa abre su propia copia invisible y no interfiere. Si cierra Excel a la fuerza mientras el programa trabaja, ese formato falla con error y se repite.
 5. **Hojas protegidas:** el programa solo escribe en las celdas que la plantilla deja desbloqueadas. Si una plantilla necesita datos en celdas bloqueadas, el administrador decide en la receta (por ejemplo, pedir la contraseña de la plantilla); nunca se desprotege por cuenta propia.

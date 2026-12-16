@@ -37,6 +37,7 @@ $migraciones = Get-ChildItem apps\puesto\servidor\api\migrations\*.py | Where-Ob
     --workpath "$trabajo\work" --specpath $trabajo `
     --paths $raiz --paths "$raiz\apps\puesto\servidor" `
     --hidden-import config.settings --hidden-import config.urls --hidden-import api.migrations @migraciones `
+    --hidden-import basecifrada.base --hidden-import nucleo.privacidad `
     --collect-submodules rest_framework `
     --add-data "$raiz\apps\puesto\pantallas\dist\pantallas\browser;pantallas" `
     --add-data "$trabajo\version.json;." `
