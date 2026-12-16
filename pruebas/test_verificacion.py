@@ -1,5 +1,6 @@
 """Inventario y comparación con un libro de ejemplo construido aquí, en los cuatro formatos que usa el puesto."""
 
+import datetime
 import shutil
 import subprocess
 
@@ -7,6 +8,7 @@ import pytest
 
 from nucleo.excel import excel, llenar_plantilla
 from nucleo.verificacion import ErrorDeIntegridad, comparar, inventario, verificar
+from nucleo.verificacion.celdas import comparar_celdas
 
 FORMATOS = {".xlsx": 51, ".xlsm": 52, ".xls": 56, ".xlsb": 50}  # FileFormat de Excel
 
@@ -80,6 +82,53 @@ def test_comparar_detecta_perdidas(ejemplos, tmp_path):
         verificar(ejemplos[".xlsx"], danado)
     perdidas = {(d["hoja"], d["propiedad"]) for d in error.value.diferencias}
     assert {("Datos", "comentarios"), ("Datos", "combinadas")} <= perdidas
+
+
+def _danar(origen, destino, cambio):
+    shutil.copy2(origen, destino)
+    with excel() as app:
+        libro = app.books.open(str(destino))
+        cambio(libro.sheets["Datos"].api)
+        libro.save()
+        libro.close()
+    return destino
+
+
+@pytest.mark.parametrize("ext", FORMATOS)
+def test_celdas_detecta_contenido_cambiado_en_celda_no_escrita(ejemplos, ext, tmp_path):
+    def cambio(h):
+        h.Range("A20").Value = "escrita por el programa"
+        h.Range("H2").Formula = "=H1*3"  # no escrita: era =H1*2
+
+    danado = _danar(ejemplos[ext], tmp_path / f"d{ext}", cambio)
+    diferencias = comparar_celdas(ejemplos[ext], danado, {"Datos": {"A20"}})
+    assert [(d["celda"], d["propiedad"]) for d in diferencias] == [("H2", "contenido")]
+
+
+@pytest.mark.parametrize("ext", [".xlsx", ".xlsm"])
+def test_celdas_detecta_formato_cambiado_lejos_de_lo_escrito(ejemplos, ext, tmp_path):
+    danado = _danar(ejemplos[ext], tmp_path / f"d{ext}", lambda h: setattr(h.Range("H1").Font, "Bold", True))
+    diferencias = comparar_celdas(ejemplos[ext], danado, {"Datos": {"A20"}})
+    assert ("H1", "formato") in [(d["celda"], d["propiedad"]) for d in diferencias]
+
+
+@pytest.mark.parametrize("ext", FORMATOS)
+def test_celdas_detecta_formato_cambiado_en_una_vecina(ejemplos, ext, tmp_path):
+    danado = _danar(ejemplos[ext], tmp_path / f"d{ext}", lambda h: setattr(h.Range("B21").Interior, "Color", 255))
+    diferencias = comparar_celdas(ejemplos[ext], danado, {"Datos": {"A20"}})
+    assert {d["celda"] for d in diferencias} == {"B21"}
+
+
+@pytest.mark.parametrize("ext", FORMATOS)
+def test_escribir_una_fecha_conserva_el_formato_de_la_plantilla(ejemplos, ext, tmp_path):
+    # Excel pone formato de fecha solo al escribir una fecha; llenar_plantilla lo devuelve al de la plantilla
+    # y su verificación celda por celda fallaría si quedara cambiado.
+    salida = llenar_plantilla(ejemplos[ext], tmp_path / f"f{ext}", {"Datos": {"C20": datetime.date(2026, 12, 16)}})
+    assert comparar_celdas(ejemplos[ext], salida, {"Datos": {"C20"}}) == []  # C20 cambió de contenido, no de formato
+    with excel() as app:
+        libro = app.books.open(str(salida), read_only=True)
+        assert libro.sheets["Datos"].api.Range("C20").NumberFormat == "General"
+        libro.close()
 
 
 def test_celda_combinada_que_no_es_la_primera_se_rechaza(ejemplos, tmp_path):

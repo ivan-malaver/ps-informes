@@ -66,11 +66,16 @@ TIME_ZONE = "America/Bogota"
 LANGUAGE_CODE = "es-co"
 
 # Los errores quedan en registro.log de la carpeta de datos: en el .exe no hay consola donde verlos.
+# Todo pasa antes por el filtro de datos personales (nucleo/privacidad.py).
 LOGGING = {
     "version": 1,
     "disable_existing_loggers": False,
     "formatters": {"simple": {"format": "{asctime} {levelname} {name}: {message}", "style": "{"}},
-    "handlers": {"archivo": {"class": "logging.FileHandler", "filename": DATOS_DIR / "registro.log", "encoding": "utf-8", "formatter": "simple"}},
+    "filters": {"sin_datos_personales": {"()": "nucleo.privacidad.FiltroDatosPersonales"}},
+    "handlers": {"archivo": {
+        "class": "logging.FileHandler", "filename": DATOS_DIR / "registro.log", "encoding": "utf-8",
+        "formatter": "simple", "filters": ["sin_datos_personales"],
+    }},
     "root": {"handlers": ["archivo"], "level": "WARNING"},
 }
 

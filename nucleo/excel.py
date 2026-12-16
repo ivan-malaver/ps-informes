@@ -83,9 +83,12 @@ def llenar_plantilla(plantilla: Path, ruta_salida: Path, valores: dict) -> Path:
                     if rango.api.MergeCells and rango.api.MergeArea.Cells(1, 1).Address != rango.api.Address:
                         primera = rango.api.MergeArea.Cells(1, 1).Address.replace("$", "")
                         raise ValueError(f"La celda {hoja}!{ref} está dentro de un área combinada: se debe escribir en {primera}")
+                    formato = rango.api.NumberFormat
                     rango.value = valor
+                    if rango.api.NumberFormat != formato:  # Excel pone formato de fecha solo al escribir una fecha
+                        rango.api.NumberFormat = formato
             libro.save()  # guardar en sitio conserva el formato original (.xls, .xlsx, .xlsm, .xlsb)
         finally:
             libro.close()
-    verificar(plantilla, ruta_salida)
+    verificar(plantilla, ruta_salida, {hoja: set(celdas) for hoja, celdas in valores.items()})
     return ruta_salida

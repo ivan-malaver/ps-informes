@@ -120,8 +120,14 @@ def comparar(original: dict, generado: dict) -> list[dict]:
     return diferencias
 
 
-def verificar(plantilla: Path, generado: Path) -> None:
-    """Compara el libro generado con su plantilla. Si hay diferencias, lanza ErrorDeIntegridad: no se entrega."""
+def verificar(plantilla: Path, generado: Path, escritas: dict[str, set[str]] | None = None) -> None:
+    """Compara el libro generado con su plantilla: inventario de elementos y, si se indican las celdas escritas, celda por
+    celda (contenido y formato). Si hay diferencias, lanza ErrorDeIntegridad: no se entrega."""
+    from nucleo.verificacion.celdas import comparar_celdas  # aquí: celdas importa excel(), igual que este módulo
+
     diferencias = comparar(inventario(plantilla), inventario(generado))
+    if escritas is not None:
+        diferencias += [{"hoja": f"{d['hoja']}!{d['celda']}", **{k: d[k] for k in ("propiedad", "antes", "despues")}}
+                        for d in comparar_celdas(plantilla, generado, escritas)]
     if diferencias:
         raise ErrorDeIntegridad(generado, diferencias)

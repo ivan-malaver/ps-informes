@@ -159,6 +159,7 @@ export class App {
   async abrir(evento: Event, secreto: string) {
     evento.preventDefault();
     const cuerpo = this.usarRecuperacion() ? { recuperacion: secreto } : { contrasena: secreto };
+    (evento.target as HTMLFormElement).reset();  // el secreto no se queda en pantalla, salga bien o mal
     if (await this.pedir('/api/llave/abrir', this.json('POST', cuerpo))) {
       this.mensaje.set('');
       await this.actualizarLlave();

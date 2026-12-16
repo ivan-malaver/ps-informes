@@ -1,0 +1,12 @@
+Prueba de resistencia de Excel - 2026-12-16 14:16 - 10 rondas por bloque
+Excel sin dueño al empezar: 0
+
+modo          N intentos fallos   tasa    seg sin dueño avisos  tipos
+sin regla     1       10      0     0%   78.7         0      0  -
+sin regla     2       20     10    50%  139.1         0      7  {'COM 0x800706ba': 2, 'COM 0x80080005': 8}
+sin regla     4       40     20    50%  420.1         0     19  {'COM 0x80080005': 20}
+sin regla     8       80     40    50%  741.6         0     39  {'COM 0x80080005': 40}
+con regla     1       10      0     0%   71.8         0      1  -
+con regla     2       20      0     0%  106.4         0      0  -
+con regla     4       40      0     0%  182.9         0      0  -
+con regla     8       80      0     0%  320.2         0      0  -

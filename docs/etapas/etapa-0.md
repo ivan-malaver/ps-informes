@@ -17,7 +17,7 @@ Demostrar, antes de construir funciones, que todas las piezas elegidas funcionan
 
 | Dato | Valor |
 | --- | --- |
-| Ejecutable definitivo | `ps-informes\dist\Informes_PS\Informes_PS.exe` |
+| Ejecutable definitivo | `ps-informes\dist\Informes_PS_v0.1.0_SIN-CIFRADO_solo-validacion-etapa0\Informes_PS.exe` (rotulado el 2026-12-16: sin cifrar, solo para la validación de la etapa 0) |
 | Versión del núcleo | 0.1.0 |
 | Commit del código compilado | `33c455f` (sin cambios pendientes) |
 | Fecha de compilación | 2026-12-16 13:23 |
@@ -197,7 +197,9 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 
 ### Copiar el programa
 
-1. Copiar **solo** la carpeta `ps-informes\dist\Informes_PS\`, completa, a la USB del puesto (de preferencia una USB 3 de estado sólido) o a una carpeta del equipo, por ejemplo `C:\Informes_PS\`.
+> **Versión 0.1.0 SIN CIFRADO.** Solo sirve para esta validación. No se usa con datos de pacientes. Se rotuló el 2026-12-16 y queda reemplazada por la 0.2.0 (base cifrada) el día en que esta se entregue al puesto; esa fecha se anota en `docs/etapas/etapa-0.1.md`. La carpeta trae el aviso `LEAME_VERSION_0.1.0_SIN_CIFRADO.txt`.
+
+1. Copiar **solo** la carpeta `ps-informes\dist\Informes_PS_v0.1.0_SIN-CIFRADO_solo-validacion-etapa0\`, completa, a la USB del puesto (de preferencia una USB 3 de estado sólido) o a una carpeta del equipo. Se puede renombrar como `Informes_PS` al copiarla.
    - **No copiar** `dist\Informes_PS_datos\`: tiene los datos de las pruebas de desarrollo.
 2. Copiar también `ps-informes\empaquetado\probar_ejecutable.ps1` a la misma USB.
 
