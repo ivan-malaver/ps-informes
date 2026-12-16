@@ -20,6 +20,12 @@ function Anotar($prueba, $ok, $detalle) {
     Add-Content -Path $Registro -Value $linea -Encoding UTF8
 }
 
+function Pedir($url, $metodo = "Get", $cuerpo = $null) {
+    # El servidor responde JSON en UTF-8 sin declarar la codificación; PowerShell 5.1 lo leería como Latin-1 ("NariÃ±o").
+    $r = Invoke-WebRequest $url -Method $metodo -UseBasicParsing -ContentType "application/json; charset=utf-8" -Body $cuerpo
+    [Text.Encoding]::UTF8.GetString($r.RawContentStream.ToArray()) | ConvertFrom-Json
+}
+
 function ExcelDeAutomatizacion { @(Get-CimInstance Win32_Process -Filter "Name='EXCEL.EXE'" | Where-Object { $_.CommandLine -match '/automation|-Embedding' }).Count }
 
 function Abrir($carpeta) {
@@ -32,7 +38,7 @@ function Abrir($carpeta) {
     }
     if (-not $puerto) { throw "El programa no abrió el servidor interno en 90 s" }
     $base = "http://127.0.0.1:$puerto"
-    for ($i = 0; $i -lt 60; $i++) { try { $estado = Invoke-RestMethod "$base/api/estado"; break } catch { Start-Sleep -Milliseconds 500 } }
+    for ($i = 0; $i -lt 60; $i++) { try { $estado = Pedir "$base/api/estado"; break } catch { Start-Sleep -Milliseconds 500 } }
     [pscustomobject]@{ Proceso = $p; Puerto = $puerto; Base = $base; Estado = $estado; Segundos = [math]::Round(((Get-Date) - $inicio).TotalSeconds, 1) }
 }
 
@@ -84,12 +90,12 @@ Anotar "Pantallas" ($html -match "<app-root") "index.html entregado por el servi
 $marca = "PRUEBA " + (Get-Date -Format "yyyyMMdd_HHmmss")
 $perfil = @{ nombre_puesto = "Puesto de Salud Nariño"; codigo_habilitacion = "254830299025"; municipio = "Nariño"; responsable = $marca; cargo_responsable = "Prueba"; jefe = ""; cargo_jefe = ""; institucion = "ESE" }
 $cuerpo = [Text.Encoding]::UTF8.GetBytes(($perfil | ConvertTo-Json))
-$guardado = Invoke-RestMethod "$($app.Base)/api/perfil" -Method Put -ContentType "application/json; charset=utf-8" -Body $cuerpo
+$guardado = Pedir "$($app.Base)/api/perfil" "Put" $cuerpo
 Anotar "Guardar perfil" ($guardado.responsable -eq $marca -and $guardado.nombre_puesto -eq "Puesto de Salud Nariño") "guardado: $($guardado.actualizado)"
 
 # 5. Excel
 $t = Get-Date
-$excel = Invoke-RestMethod "$($app.Base)/api/prueba-excel" -Method Post
+$excel = Pedir "$($app.Base)/api/prueba-excel" "Post"
 Anotar "Excel" (Test-Path $excel.archivo) "$($excel.archivo) en $([math]::Round(((Get-Date) - $t).TotalSeconds, 1)) s"
 
 # 6. Cierre
@@ -102,7 +108,7 @@ Anotar "Sin Excel huérfano" ((ExcelDeAutomatizacion) -le $excelAntes) "Excel de
 
 # 7. Reinicio y persistencia
 $app = Abrir $Programa
-$leido = Invoke-RestMethod "$($app.Base)/api/perfil"
+$leido = Pedir "$($app.Base)/api/perfil"
 Anotar "Reinicio" ($null -ne $app.Estado) "servidor listo en $($app.Segundos) s"
 Anotar "Datos conservados" ($leido.responsable -eq $marca -and $leido.nombre_puesto -eq "Puesto de Salud Nariño") "responsable leído: $($leido.responsable)"
 Cerrar $app | Out-Null
@@ -115,12 +121,13 @@ if ($SinPermisos) {
     Remove-Item -Recurse -Force $prueba -ErrorAction SilentlyContinue
     New-Item -ItemType Directory $prueba | Out-Null
     Copy-Item -Recurse $Programa (Join-Path $prueba "Informes_PS")
-    icacls $prueba /deny "${env:USERNAME}:(OI)(CI)(W,D)" | Out-Null
+    # Como "Archivos de programa" o una USB protegida: se puede leer y ejecutar, pero no crear nada junto al programa.
+    icacls $prueba /deny "${env:USERNAME}:(AD,WD)" | Out-Null
     try {
         $app = Abrir (Join-Path $prueba "Informes_PS")
         $esperado = Join-Path $env:LOCALAPPDATA "Informes_PS\datos"
         Anotar "Sin permisos: carpeta de respaldo" ($app.Estado.datos -eq $esperado) "$($app.Estado.datos) ($($app.Estado.datos_modo))"
-        $g = Invoke-RestMethod "$($app.Base)/api/perfil" -Method Put -ContentType "application/json; charset=utf-8" -Body $cuerpo
+        $g = Pedir "$($app.Base)/api/perfil" "Put" $cuerpo
         Anotar "Sin permisos: guardar" ($g.responsable -eq $marca) "perfil guardado en la carpeta de respaldo"
         Cerrar $app | Out-Null
     } finally {

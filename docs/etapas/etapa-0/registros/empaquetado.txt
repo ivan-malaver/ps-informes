@@ -1,0 +1,288 @@
+﻿
+> pantallas@0.0.0 build
+> ng build
+
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-74OFG4HE.js    | main          | 109.43 kB |                33.10 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 109.43 kB |                33.10 kB
+
+Application bundle generation complete. [5.215 seconds] - 2026-12-16T18:23:22.814Z
+
+powershell : ▲ [WARNING] NG8102: NG8102: The left side of this nullish coalescing operation does not include 'null' or 
+'undefined' in its type, therefore the '??' operator can be safely removed. Find more at 
+https://v21.angular.dev/extended-diagnostics/NG8102 [plugin angular-compiler]
+En línea: 1 Carácter: 422
++ ... = Get-Date; powershell -ExecutionPolicy Bypass -File .\empaquetado\em ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (▲ [WARNING] NG8...gular-compiler]:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+    src/app/app.ts:44:45:
+      44 │ ...="c.clave" [value]="perfil()[c.clave] ?? ''" (input)="cambiar(c...
+         ╵                        ~~~~~~~~~~~~~~~~~~~~~~~
+
+
+Output location: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\apps\puesto\pantallas\dist\pantallas
+
+388 INFO: PyInstaller: 6.22.3, contrib hooks: 2026.11
+389 INFO: Python: 3.12.10
+456 INFO: Platform: Windows-11-10.0.26300-SP0
+456 INFO: Python environment: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE 
+SALUD\ps-informes\.venv
+459 INFO: wrote C:\Users\MALAVE~1\AppData\Local\Temp\ps-informes-build\Informes_PS.spec
+467 INFO: Removing temporary files and cleaning cache in C:\Users\MalaverFierro\AppData\Local\pyinstaller
+1904 WARNING: Failed to collect submodules for 'rest_framework.schemas' because importing 'rest_framework.schemas' 
+raised: django.core.exceptions.ImproperlyConfigured: Requested setting REST_FRAMEWORK, but settings are not 
+configured. You must either define the environment variable DJANGO_SETTINGS_MODULE or call settings.configure() before 
+accessing settings.
+2958 INFO: Module search paths (PYTHONPATH):
+['E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\.venv\\Scripts\\pyinstaller.exe',
+ 'C:\\Users\\MalaverFierro\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip',
+ 'C:\\Users\\MalaverFierro\\AppData\\Local\\Programs\\Python\\Python312\\DLLs',
+ 'C:\\Users\\MalaverFierro\\AppData\\Local\\Programs\\Python\\Python312\\Lib',
+ 'C:\\Users\\MalaverFierro\\AppData\\Local\\Programs\\Python\\Python312',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\.venv',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\.venv\\Lib\\site-packages',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\.venv\\Lib\\site-packages\\win32',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\.venv\\Lib\\site-packages\\win32\\lib',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\.venv\\Lib\\site-packages\\pythonwin',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\apps\\puesto',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes',
+ 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE '
+ 'SALUD\\ps-informes\\apps\\puesto\\servidor']
+4058 INFO: Appending 'datas' from .spec
+4060 INFO: checking Analysis
+4060 INFO: Building Analysis because Analysis-00.toc is non existent
+4060 INFO: Looking for Python shared library...
+4060 INFO: Using Python shared library: C:\Users\MalaverFierro\AppData\Local\Programs\Python\Python312\python312.dll
+4060 INFO: Running Analysis Analysis-00.toc
+4060 INFO: Target bytecode optimization level: 0
+4060 INFO: Initializing module dependency graph...
+4063 INFO: Initializing module graph hook caches...
+4100 INFO: Analyzing modules for base_library.zip ...
+6632 INFO: Processing standard module hook 'hook-encodings.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+7901 INFO: Processing standard module hook 'hook-math.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+10040 INFO: Processing standard module hook 'hook-pickle.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+11997 INFO: Processing standard module hook 'hook-heapq.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+12986 INFO: Caching module dependency graph...
+13066 INFO: Analyzing E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE 
+SALUD\ps-informes\apps\puesto\arranque.py
+13096 INFO: Processing standard module hook 'hook-webview.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\webview\\__pyinstaller'
+13242 INFO: Processing standard module hook 'hook-platform.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+14420 INFO: Processing standard module hook 'hook-webbrowser.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15825 INFO: Processing standard module hook 'hook-multiprocessing.util.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+15974 INFO: Processing standard module hook 'hook-xml.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+16405 INFO: Processing standard module hook 'hook-_ctypes.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+17289 INFO: Processing pre-safe-import-module hook 'hook-typing_extensions.py' from 'E:\\03. DESPRENDIBLES- HOJA DE 
+VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE 
+SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+17291 INFO: SetuptoolsInfo: initializing cached setuptools info...
+19900 INFO: Processing pre-safe-import-module hook 'hook-gi.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+20514 INFO: Processing standard module hook 'hook-clr.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\pythonnet\\_pyinstaller'
+20551 INFO: Processing standard module hook 'hook-clr_loader.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+20776 INFO: Processing standard module hook 'hook-pycparser.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+21147 INFO: Processing standard module hook 'hook-setuptools.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21168 INFO: Processing pre-safe-import-module hook 'hook-distutils.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE 
+SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+21310 INFO: Processing standard module hook 'hook-sysconfig.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21325 INFO: Processing pre-safe-import-module hook 'hook-jaraco.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+21327 INFO: Setuptools: 'jaraco' appears to be a full setuptools-vendored copy - creating alias to 
+'setuptools._vendor.jaraco'!
+21346 INFO: Processing pre-safe-import-module hook 'hook-more_itertools.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE 
+SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+21348 INFO: Setuptools: 'more_itertools' appears to be a setuptools-vendored copy - creating alias to 
+'setuptools._vendor.more_itertools'!
+21688 INFO: Processing standard module hook 'hook-_osx_support.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+21725 INFO: Processing pre-safe-import-module hook 'hook-packaging.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE 
+SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+22288 INFO: Processing standard module hook 'hook-setuptools._vendor.jaraco.text.py' from 'E:\\03. DESPRENDIBLES- HOJA 
+DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+22291 INFO: Processing pre-safe-import-module hook 'hook-importlib_resources.py' from 'E:\\03. DESPRENDIBLES- HOJA DE 
+VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE 
+SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+22662 INFO: Processing pre-safe-import-module hook 'hook-backports.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE 
+SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+22664 INFO: Setuptools: 'backports' appears to be a full setuptools-vendored copy - creating alias to 
+'setuptools._vendor.backports'!
+24320 INFO: Processing pre-safe-import-module hook 'hook-tomli.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+24328 INFO: Setuptools: 'tomli' appears to be a setuptools-vendored copy - creating alias to 
+'setuptools._vendor.tomli'!
+26283 INFO: Processing pre-safe-import-module hook 'hook-wheel.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\pre_safe_import_module'
+26286 INFO: Setuptools: 'wheel' appears to be a setuptools-vendored copy - creating alias to 
+'setuptools._vendor.wheel'!
+27462 INFO: Processing standard module hook 'hook-xml.etree.cElementTree.py' from 'E:\\03. DESPRENDIBLES- HOJA DE 
+VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+27721 INFO: Processing standard module hook 'hook-django.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+47639 WARNING: No django root directory could be found!
+48640 INFO: Processing standard module hook 'hook-django.db.backends.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+49685 INFO: Processing standard module hook 'hook-zoneinfo.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+50056 INFO: Processing standard module hook 'hook-django.core.cache.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+51664 INFO: Processing standard module hook 'hook-django.core.management.py' from 'E:\\03. DESPRENDIBLES- HOJA DE 
+VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+53688 INFO: Processing standard module hook 'hook-difflib.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+55572 INFO: Processing standard module hook 'hook-django.core.mail.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+58315 INFO: Analyzing hidden import 'config.settings'
+58323 INFO: Analyzing hidden import 'config.urls'
+58759 INFO: Processing standard module hook 'hook-pygments.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+64486 INFO: Processing standard module hook 'hook-xml.dom.domreg.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+66552 INFO: Processing standard module hook 'hook-pythoncom.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+66856 INFO: Processing standard module hook 'hook-pywintypes.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+69463 INFO: Processing pre-safe-import-module hook 'hook-win32com.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- 
+CARRO- APT\\10. TRABAJO - PUESTO DE 
+SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\pre_safe_import_module'
+69872 INFO: Processing standard module hook 'hook-win32com.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+71390 INFO: Analyzing hidden import 'api.migrations'
+71393 INFO: Analyzing hidden import 'api.migrations.0001_initial'
+71397 INFO: Analyzing hidden import 'rest_framework.apps'
+71404 INFO: Analyzing hidden import 'rest_framework.authentication'
+71445 INFO: Analyzing hidden import 'rest_framework.authtoken.admin'
+71454 INFO: Analyzing hidden import 'rest_framework.authtoken.apps'
+71457 INFO: Analyzing hidden import 'rest_framework.authtoken.management'
+71460 INFO: Analyzing hidden import 'rest_framework.authtoken.management.commands'
+71464 INFO: Analyzing hidden import 'rest_framework.authtoken.management.commands.drf_create_token'
+71474 INFO: Analyzing hidden import 'rest_framework.authtoken.migrations'
+71477 INFO: Analyzing hidden import 'rest_framework.authtoken.migrations.0001_initial'
+71481 INFO: Analyzing hidden import 'rest_framework.authtoken.migrations.0002_auto_20160226_1747'
+71487 INFO: Analyzing hidden import 'rest_framework.authtoken.migrations.0003_tokenproxy'
+71490 INFO: Analyzing hidden import 'rest_framework.authtoken.migrations.0004_alter_tokenproxy_options'
+71493 INFO: Analyzing hidden import 'rest_framework.authtoken.serializers'
+71497 INFO: Analyzing hidden import 'rest_framework.authtoken.views'
+71500 INFO: Analyzing hidden import 'rest_framework.filters'
+71523 INFO: Analyzing hidden import 'rest_framework.generics'
+71547 INFO: Analyzing hidden import 'rest_framework.management'
+71549 INFO: Analyzing hidden import 'rest_framework.management.commands'
+71552 INFO: Analyzing hidden import 'rest_framework.management.commands.generateschema'
+71558 INFO: Analyzing hidden import 'rest_framework.metadata'
+71567 INFO: Analyzing hidden import 'rest_framework.negotiation'
+71582 INFO: Analyzing hidden import 'rest_framework.pagination'
+71619 INFO: Analyzing hidden import 'rest_framework.permissions'
+71637 INFO: Analyzing hidden import 'rest_framework.routers'
+71674 INFO: Analyzing hidden import 'rest_framework.templatetags'
+71677 INFO: Analyzing hidden import 'rest_framework.templatetags.rest_framework'
+71694 INFO: Analyzing hidden import 'rest_framework.test'
+71727 INFO: Analyzing hidden import 'rest_framework.throttling'
+71745 INFO: Analyzing hidden import 'rest_framework.urls'
+71750 INFO: Analyzing hidden import 'rest_framework.versioning'
+71768 INFO: Analyzing hidden import 'rest_framework.viewsets'
+71784 INFO: Processing module hooks (post-graph stage)...
+71785 WARNING: Hidden import "pycparser.lextab" not found!
+71785 WARNING: Hidden import "pycparser.yacctab" not found!
+73398 INFO: Processing standard module hook 'hook-django.db.backends.mysql.base.py' from 'E:\\03. DESPRENDIBLES- HOJA 
+DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+73723 INFO: Processing standard module hook 'hook-django.db.backends.oracle.base.py' from 'E:\\03. DESPRENDIBLES- HOJA 
+DE VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+74037 INFO: Processing standard module hook 'hook-sqlite3.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+75100 WARNING: Hidden import "django.db.backends.__pycache__.base" not found!
+77142 INFO: Processing standard module hook 'hook-django.contrib.sessions.py' from 'E:\\03. DESPRENDIBLES- HOJA DE 
+VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+78886 INFO: Processing standard module hook 'hook-django.template.loaders.py' from 'E:\\03. DESPRENDIBLES- HOJA DE 
+VIDA- CARRO- APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks'
+85837 INFO: Processing standard module hook 'hook-tzdata.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\stdhooks'
+87155 WARNING: Hidden import "django.db.backends.oracle.compiler" not found!
+87290 INFO: Performing binary vs. data reclassification (4332 entries)
+88608 INFO: Looking for ctypes DLLs
+88916 INFO: Analyzing run-time hooks ...
+88933 INFO: Including run-time hook 'pyi_rth_pkgutil.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+88938 INFO: Including run-time hook 'pyi_rth_multiprocessing.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- 
+APT\\10. TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+88943 INFO: Including run-time hook 'pyi_rth_django.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+88948 INFO: Including run-time hook 'pyi_rth_inspect.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+88955 INFO: Including run-time hook 'pyi_rth_pywintypes.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+88957 INFO: Including run-time hook 'pyi_rth_pythoncom.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\_pyinstaller_hooks_contrib\\rthooks'
+88962 INFO: Including run-time hook 'pyi_rth_setuptools.py' from 'E:\\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\\10. 
+TRABAJO - PUESTO DE SALUD\\ps-informes\\.venv\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks'
+89372 INFO: Creating base_library.zip...
+89416 INFO: Looking for dynamic libraries
+93685 INFO: Extra DLL search directories (AddDllDirectory): []
+93685 INFO: Extra DLL search directories (PATH): []
+95841 INFO: Warnings written to 
+C:\Users\MALAVE~1\AppData\Local\Temp\ps-informes-build\work\Informes_PS\warn-Informes_PS.txt
+96304 INFO: Graph cross-reference written to 
+C:\Users\MALAVE~1\AppData\Local\Temp\ps-informes-build\work\Informes_PS\xref-Informes_PS.html
+96963 INFO: checking PYZ
+96964 INFO: Building PYZ because PYZ-00.toc is non existent
+96964 INFO: Building PYZ (ZlibArchive) 
+C:\Users\MALAVE~1\AppData\Local\Temp\ps-informes-build\work\Informes_PS\PYZ-00.pyz
+100100 INFO: Building PYZ (ZlibArchive) 
+C:\Users\MALAVE~1\AppData\Local\Temp\ps-informes-build\work\Informes_PS\PYZ-00.pyz completed successfully.
+100262 INFO: checking PKG
+100263 INFO: Building PKG because PKG-00.toc is non existent
+100263 INFO: Building PKG (CArchive) Informes_PS.pkg
+100359 INFO: Building PKG (CArchive) Informes_PS.pkg completed successfully.
+100363 INFO: Bootloader E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE 
+SALUD\ps-informes\.venv\Lib\site-packages\PyInstaller\bootloader\Windows-64bit-intel\runw.exe
+100364 INFO: checking EXE
+100364 INFO: Building EXE because EXE-00.toc is non existent
+100365 INFO: Building EXE from EXE-00.toc
+100366 INFO: Copying bootloader EXE to 
+C:\Users\MALAVE~1\AppData\Local\Temp\ps-informes-build\work\Informes_PS\Informes_PS.exe
+100493 INFO: Copying icon to EXE
+100631 INFO: Copying 0 resources to EXE
+100632 INFO: Embedding manifest in EXE
+100751 INFO: Appending PKG archive to EXE
+100994 INFO: Fixing EXE headers
+101854 INFO: Building EXE from EXE-00.toc completed successfully.
+101981 INFO: checking COLLECT
+101981 INFO: Building COLLECT because COLLECT-00.toc is non existent
+102038 INFO: Building COLLECT COLLECT-00.toc
+774377 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+774645 INFO: Build complete! The results are available in: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO 
+- PUESTO DE SALUD\ps-informes\dist
+Listo: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\dist\Informes_PS\Informes_PS.exe
+Versión 0.1.0, commit 33c455f, 4412 archivos, 60.4 MB
+Duración total: 13 min

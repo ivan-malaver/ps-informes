@@ -1,0 +1,14 @@
+﻿Prueba del ejecutable - 2026-12-16 13:20 - equipo MALAVER
+Windows: Microsoft Windows 11 Home 10.0.26300
+Excel: Excel.Application.16
+Programa: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\dist\Informes_PS (4412 archivos, 60.4 MB)
+
+OK    Arranque: servidor listo en 8.5 s, puerto 61976
+OK    Ventana: título: 'Asistente de Informes PS'
+OK    Versión: núcleo 0.1.0, commit 40a9661, compilado 2026-12-16 12:53, Django 6.1.4, Angular ^21.2.0
+OK    Carpeta de datos: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\dist\Informes_PS_datos (portable)
+OK    Solo 127.0.0.1: 127.0.0.1:61976
+OK    Sin acceso desde la red (172.21.144.1): conexión rechazada
+OK    Sin acceso desde la red (192.168.0.107): conexión rechazada
+OK    Rechaza nombres ajenos: Host: malicioso.example -> 400
+OK    Pantallas: index.html entregado por el servidor interno

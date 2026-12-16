@@ -1,0 +1,25 @@
+﻿Prueba del ejecutable - 2026-12-16 13:38 - equipo MALAVER
+Windows: Microsoft Windows 11 Home 10.0.26300
+Excel: Excel.Application.16
+Programa: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\dist\Informes_PS (4412 archivos, 60.4 MB)
+
+OK    Arranque: servidor listo en 3.7 s, puerto 63208
+OK    Ventana: título: 'Asistente de Informes PS'
+OK    Versión: núcleo 0.1.0, commit 33c455f, compilado 2026-12-16 13:23, Django 6.1.4, Angular 21.2.27
+OK    Carpeta de datos: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\dist\Informes_PS_datos (portable)
+OK    Solo 127.0.0.1: 127.0.0.1:63208
+OK    Sin acceso desde la red (172.21.144.1): conexión rechazada
+OK    Sin acceso desde la red (192.168.0.107): conexión rechazada
+OK    Rechaza nombres ajenos: Host: malicioso.example -> 400
+OK    Pantallas: index.html entregado por el servidor interno
+OK    Guardar perfil: guardado: 2026-12-16T13:38:56.093720-05:00
+OK    Excel: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\dist\Informes_PS_datos\prueba_excel.xlsx en 7.5 s
+OK    Cierre: el proceso terminó al cerrar la ventana
+OK    Puerto liberado: puerto 63208
+OK    Sin Excel huérfano: Excel de automatización: antes 0, después 0
+OK    Reinicio: servidor listo en 3.2 s
+OK    Datos conservados: responsable leído: PRUEBA 20261216_133856
+OK    Sin permisos: carpeta de respaldo: C:\Users\MalaverFierro\AppData\Local\Informes_PS\datos (sin permiso de escritura junto al programa: se usa la carpeta del usuario)
+OK    Sin permisos: guardar: perfil guardado en la carpeta de respaldo
+
+Total: 18 pruebas, 18 OK, 0 con falla

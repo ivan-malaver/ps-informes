@@ -1,0 +1,118 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+rootdir: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes
+configfile: pytest.ini
+testpaths: pruebas
+collected 55 items
+
+pruebas\test_excel.py ...                                                [  5%]
+pruebas\test_plantillas_reales.py .....................x.............    [ 69%]
+pruebas\test_servidor.py ......                                          [ 80%]
+pruebas\test_verificacion.py ...........                                 [100%]
+
+=================================== PASSES ====================================
+___________________ test_rechaza_nombres_de_servidor_ajenos ___________________
+---------------------------- Captured stderr call -----------------------------
+Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
+------------------------------ Captured log call ------------------------------
+ERROR    django.security.DisallowedHost:log.py:283 Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\http\request.py", line 210, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
+_____________________ test_perfil_rechaza_datos_invalidos _____________________
+---------------------------- Captured stderr call -----------------------------
+Bad Request: /api/perfil
+------------------------------ Captured log call ------------------------------
+WARNING  django.request:log.py:283 Bad Request: /api/perfil
+============================ slowest 10 durations =============================
+147.70s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls]
+57.71s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls]
+51.08s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb]
+35.91s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx]
+32.39s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls]
+29.87s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CUNDINAMARCA REGISTRO DIARIO DIGITAL VF (MK XI).xlsm]
+29.87s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx]
+28.21s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SIVISALA_NOTIFICACION_MENSUAL.xlsx]
+27.26s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REPORTE_DE__ITS.xls]
+25.24s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx]
+=========================== short test summary info ===========================
+PASSED pruebas/test_excel.py::test_escribe_y_relee
+PASSED pruebas/test_excel.py::test_pedidos_simultaneos_esperan_su_turno
+PASSED pruebas/test_excel.py::test_funciona_desde_otro_hilo
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[202 VINCULADO.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[ASESORIA PRE PRUEBA VIH.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[BAI__2026_PS_NARI\xd1O.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CANCERES NARI\xd1O.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[demanda inducida cronicos e inasistentes de cronicos 2026.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato BAI fiebre amarilla_Mod_ 26.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FORMATO MENSUAL INDIV- REPORTE MUNICIPIOS.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato_BAI_fiebre_amarilla_2026.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADORES_RESOLUCION_3280.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INFORME MENSUAL AUDITIVA Y VISUAL IPS.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_PNF_2026.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_JOVEN_2026.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_TAMIZAJE.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[MATRIZ P Y D II  TRIMESTRE NARI\xd1O.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OK INFORME MENSUAL GESTANTES HTA-DIABETES IPS.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PACIENTES_NUEVOS-CRONICOS.xls]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PAI FA.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PLANITLLA DE NOTIFICACION.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Plantilla_Carga_Masiva_Sisvan_Cundinamarca_2026.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_inscripcionv1.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_seguimientov2.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REGISTRO DIARIO CYD.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REPORTE_DE__ITS.xls]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SEGUIMIENTO_ETMIPLUS.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SIVISALA_NOTIFICACION_MENSUAL.xlsx]
+PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CUNDINAMARCA REGISTRO DIARIO DIGITAL VF (MK XI).xlsm]
+PASSED pruebas/test_servidor.py::test_rechaza_nombres_de_servidor_ajenos
+PASSED pruebas/test_servidor.py::test_estado_informa_version_y_datos
+PASSED pruebas/test_servidor.py::test_perfil_se_guarda_y_se_recupera
+PASSED pruebas/test_servidor.py::test_perfil_rechaza_datos_invalidos
+PASSED pruebas/test_servidor.py::test_sin_permiso_de_escritura_usa_carpeta_del_usuario
+PASSED pruebas/test_servidor.py::test_ruta_desconocida_devuelve_las_pantallas
+PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsx]
+PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsm]
+PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xls]
+PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsb]
+PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsx]
+PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsm]
+PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xls]
+PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsb]
+PASSED pruebas/test_verificacion.py::test_comparar_detecta_perdidas
+PASSED pruebas/test_verificacion.py::test_celda_combinada_que_no_es_la_primera_se_rechaza
+PASSED pruebas/test_verificacion.py::test_celda_bloqueada_se_rechaza_y_excel_se_cierra
+XFAIL pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OBSERVATORIO_VIH_NARI\xd1O.xls] - Hoja 'IDENTIFICACIÓN' protegida y sin celdas desbloqueadas: el administrador debe decidir cómo diligenciarla
+================= 54 passed, 1 xfailed in 1109.70s (0:18:29) ==================
+Duración: 19 min
