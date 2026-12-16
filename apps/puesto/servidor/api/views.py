@@ -7,8 +7,11 @@ from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 import nucleo
+from basecifrada import desbloqueada, llave_activa
+from nucleo.cifrado import LlaveIncorrecta, abrir_llavero, cambiar_contrasena, crear_llavero
 from nucleo.excel import escribir_celdas
 
+from .base_local import abrir_base, esperar_tras_fallo
 from .models import PerfilPuesto
 
 
@@ -28,6 +31,49 @@ def estado(request):
         "datos": str(settings.DATOS_DIR),
         "datos_modo": settings.DATOS_MODO,
     })
+
+
+@api_view(["GET"])
+def llave(request):
+    return Response({"existe": settings.LLAVERO.exists(), "desbloqueada": desbloqueada()})
+
+
+@api_view(["POST"])
+def llave_crear(request):
+    """Primera vez: crea la contraseña. Devuelve la clave de recuperación, que se muestra una sola vez."""
+    if settings.LLAVERO.exists():
+        return Response({"detail": "La contraseña ya fue creada."}, status=409)
+    try:
+        nueva, recuperacion = crear_llavero(settings.LLAVERO, request.data.get("contrasena", ""))
+    except ValueError as e:
+        return Response({"detail": str(e)}, status=400)
+    abrir_base(nueva)
+    return Response({"recuperacion": recuperacion}, status=201)
+
+
+@api_view(["POST"])
+def llave_abrir(request):
+    """Abre la base con la contraseña o con la clave de recuperación."""
+    if not settings.LLAVERO.exists():
+        return Response({"detail": "Todavía no se ha creado la contraseña."}, status=409)
+    try:
+        abierta = abrir_llavero(settings.LLAVERO, contrasena=request.data.get("contrasena"), recuperacion=request.data.get("recuperacion"))
+    except (LlaveIncorrecta, TypeError):
+        esperar_tras_fallo()
+        return Response({"detail": "Contraseña o clave de recuperación incorrecta."}, status=401)
+    abrir_base(abierta)
+    return Response({"desbloqueada": True})
+
+
+@api_view(["POST"])
+def llave_cambiar(request):
+    if not desbloqueada():
+        return Response({"detail": "La base está bloqueada: escriba la contraseña."}, status=423)
+    try:
+        cambiar_contrasena(settings.LLAVERO, llave_activa(), request.data.get("nueva", ""))
+    except ValueError as e:
+        return Response({"detail": str(e)}, status=400)
+    return Response({"cambiada": True})
 
 
 @api_view(["GET", "PUT"])

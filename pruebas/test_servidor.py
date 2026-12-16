@@ -1,6 +1,7 @@
-"""Servidor interno del puesto: estado, perfil guardado en la base local y carpeta de datos."""
+"""Servidor interno del puesto: bloqueo y llave de la base cifrada, estado, perfil y carpeta de datos."""
 
 import os
+import sqlite3
 import sys
 import tempfile
 from pathlib import Path
@@ -17,27 +18,47 @@ import django  # noqa: E402
 django.setup()
 
 from django.conf import settings  # noqa: E402
-from django.db import connection  # noqa: E402
-from django.db.migrations.executor import MigrationExecutor  # noqa: E402
+from django.db import connection, connections  # noqa: E402
 from rest_framework.test import APIClient  # noqa: E402
 
+import basecifrada  # noqa: E402
 import nucleo  # noqa: E402
+from api import base_local  # noqa: E402
 from config import settings as configuracion  # noqa: E402
+from nucleo.cifrado import es_base_sin_cifrar  # noqa: E402
+
+CONTRASENA = "Contraseña de prueba 2026"
 
 
 @pytest.fixture(scope="module")
 def cliente():
-    ejecutor = MigrationExecutor(connection)
-    ejecutor.migrate(ejecutor.loader.graph.leaf_nodes())
     return APIClient(HTTP_HOST="127.0.0.1")
 
 
-def test_arranque_prepara_la_base():
-    sys.path.insert(0, str(RAIZ / "apps" / "puesto"))
-    from arranque import preparar_base
+@pytest.fixture(scope="module")
+def desbloqueado(cliente):
+    """Crea la contraseña una vez para el módulo. Antes se deja una base sin cifrar, como la que dejó la etapa 0."""
+    ruta = Path(settings.DATABASES["default"]["NAME"])
+    antigua = sqlite3.connect(ruta)
+    antigua.execute("CREATE TABLE prueba_etapa0 (nombre TEXT)")
+    antigua.execute("INSERT INTO prueba_etapa0 VALUES ('Puesto de Salud Nariño')")
+    antigua.commit()
+    antigua.close()
 
-    preparar_base()  # se detendría con RuntimeError si las migraciones no estuvieran
+    assert cliente.get("/api/llave").json() == {"existe": False, "desbloqueada": False}
+    assert cliente.get("/api/perfil").status_code == 423  # bloqueada antes de crear la contraseña
+    respuesta = cliente.post("/api/llave/crear", {"contrasena": CONTRASENA}, format="json")
+    assert respuesta.status_code == 201
+    return respuesta.json()["recuperacion"]
+
+
+def test_la_base_antigua_quedo_cifrada_con_sus_datos(desbloqueado):
+    ruta = Path(settings.DATABASES["default"]["NAME"])
+    assert not es_base_sin_cifrar(ruta)
+    assert "Nariño".encode("utf-8") not in ruta.read_bytes()
     with connection.cursor() as cursor:
+        cursor.execute("SELECT nombre FROM prueba_etapa0")
+        assert cursor.fetchall() == [("Puesto de Salud Nariño",)]
         assert "api_perfilpuesto" in connection.introspection.table_names(cursor)
 
 
@@ -46,25 +67,52 @@ def test_rechaza_nombres_de_servidor_ajenos(cliente):
     assert cliente.get("/api/estado", HTTP_HOST="malicioso.example").status_code == 400
 
 
-def test_estado_informa_version_y_datos(cliente):
+def test_estado_responde_aun_bloqueada(cliente):
     datos = cliente.get("/api/estado").json()
     assert datos["version"] == nucleo.VERSION
     assert datos["datos"] == os.environ["PS_DATOS"]
     assert datos["django"] == django.get_version()
 
 
-def test_perfil_se_guarda_y_se_recupera(cliente):
+def test_perfil_se_guarda_y_se_recupera(cliente, desbloqueado):
     perfil = {"nombre_puesto": "Puesto de Salud Nariño", "codigo_habilitacion": "254830299025", "responsable": "Prueba"}
     assert cliente.put("/api/perfil", perfil, format="json").status_code == 200
     leido = cliente.get("/api/perfil").json()
     assert {k: leido[k] for k in perfil} == perfil
     assert leido["actualizado"]
-    assert Path(settings.DATABASES["default"]["NAME"]).is_file()
 
 
-def test_perfil_rechaza_datos_invalidos(cliente):
-    respuesta = cliente.put("/api/perfil", {"codigo_habilitacion": "x" * 50}, format="json")
-    assert respuesta.status_code == 400
+def test_perfil_rechaza_datos_invalidos(cliente, desbloqueado):
+    assert cliente.put("/api/perfil", {"codigo_habilitacion": "x" * 50}, format="json").status_code == 400
+
+
+def test_no_se_crea_dos_veces(cliente, desbloqueado):
+    assert cliente.post("/api/llave/crear", {"contrasena": "otra contraseña larga"}, format="json").status_code == 409
+
+
+def test_contrasena_equivocada_no_abre_y_no_queda_en_el_registro(cliente, desbloqueado, monkeypatch):
+    monkeypatch.setattr(base_local, "ESPERA_TRAS_FALLO", 0)
+    secreto = "CLAVE-QUE-NO-DEBE-QUEDAR-EN-EL-REGISTRO"
+    assert cliente.post("/api/llave/abrir", {"contrasena": secreto}, format="json").status_code == 401
+    registro = Path(os.environ["PS_DATOS"]) / "registro.log"
+    assert not registro.exists() or secreto not in registro.read_text(encoding="utf-8")
+
+
+def test_bloquear_y_abrir_con_contrasena_o_con_recuperacion(cliente, desbloqueado):
+    for credencial in ({"contrasena": CONTRASENA}, {"recuperacion": desbloqueado}):
+        connections.close_all()
+        basecifrada._llave = None  # como al cerrar y volver a abrir el programa
+        assert cliente.get("/api/perfil").status_code == 423
+        assert cliente.post("/api/llave/abrir", credencial, format="json").status_code == 200
+        assert cliente.get("/api/perfil").json()["nombre_puesto"] == "Puesto de Salud Nariño"
+
+
+def test_cambiar_contrasena(cliente, desbloqueado):
+    assert cliente.post("/api/llave/cambiar", {"nueva": "corta"}, format="json").status_code == 400
+    assert cliente.post("/api/llave/cambiar", {"nueva": "Nueva contraseña 2027"}, format="json").status_code == 200
+    connections.close_all()
+    basecifrada._llave = None
+    assert cliente.post("/api/llave/abrir", {"contrasena": "Nueva contraseña 2027"}, format="json").status_code == 200
 
 
 def test_sin_permiso_de_escritura_usa_carpeta_del_usuario(monkeypatch):

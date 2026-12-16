@@ -1,4 +1,5 @@
-"""Abre el programa: prepara la base local, enciende el servidor interno en un puerto libre y muestra la ventana."""
+"""Abre el programa: enciende el servidor interno en un puerto libre y muestra la ventana.
+La base local está cifrada: se prepara cuando la persona escribe la contraseña (api/base_local.py)."""
 
 import os
 import sys
@@ -16,20 +17,7 @@ from waitress import create_server
 from config.wsgi import application  # también ejecuta django.setup()
 
 
-def preparar_base():
-    """Aplica las migraciones pendientes. Se hace con el ejecutor y no con manage.py: en el .exe no hay comandos de consola."""
-    from django.db import connection
-    from django.db.migrations.executor import MigrationExecutor
-
-    ejecutor = MigrationExecutor(connection)
-    # Sin migraciones la base queda sin tablas y todo falla después con error 500: mejor detenerse aquí y decirlo.
-    if "api" not in ejecutor.loader.migrated_apps:
-        raise RuntimeError("No se encontraron las migraciones de la base local: el programa está mal empaquetado")
-    ejecutor.migrate(ejecutor.loader.graph.leaf_nodes())
-
-
 def main():
-    preparar_base()
     # Solo 127.0.0.1: nadie de la red del hospital puede entrar. Puerto 0 = Windows asigna uno libre.
     servidor = create_server(application, host="127.0.0.1", port=0)
     threading.Thread(target=servidor.run, daemon=True).start()

@@ -54,11 +54,12 @@ DEBUG = not EMPAQUETADO
 ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 
 INSTALLED_APPS = ["rest_framework", "api"]
-MIDDLEWARE = ["django.middleware.common.CommonMiddleware"]
+MIDDLEWARE = ["django.middleware.common.CommonMiddleware", "api.base_local.BloqueoMiddleware"]
 ROOT_URLCONF = "config.urls"
 WSGI_APPLICATION = "config.wsgi.application"
-# shortcut: SQLite sin cifrar; en la fase 1 se cifra con SQLCipher antes de guardar datos de pacientes.
-DATABASES = {"default": {"ENGINE": "django.db.backends.sqlite3", "NAME": DATOS_DIR / "puesto.sqlite3"}}
+# Base cifrada con SQLCipher; la llave está en el llavero, cifrada con la contraseña y con la clave de recuperación.
+DATABASES = {"default": {"ENGINE": "basecifrada", "NAME": DATOS_DIR / "puesto.sqlite3"}}
+LLAVERO = DATOS_DIR / "llavero.json"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
 TIME_ZONE = "America/Bogota"
