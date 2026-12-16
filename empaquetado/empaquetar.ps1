@@ -1,4 +1,4 @@
-# Genera dist\Informes_PS\Informes_PS.exe: una carpeta que se copia a la USB y se abre con doble clic.
+﻿# Genera dist\Informes_PS\Informes_PS.exe: una carpeta que se copia a la USB y se abre con doble clic.
 # Nunca sobrescribe una compilación anterior: la mueve a dist_anterior\ con fecha y hora.
 $ErrorActionPreference = "Stop"
 $raiz = Split-Path $PSScriptRoot -Parent
@@ -11,7 +11,7 @@ $commit = (git rev-parse --short HEAD).Trim()
 # Archivos nuevos sin registrar (registros, borradores) no entran al programa: solo cuentan los ya registrados.
 if (git status --porcelain --untracked-files=no) { $commit += "-con-cambios-sin-commit"; Write-Warning "Hay cambios sin commit: la versión quedará marcada." }
 $version = & $py -c "import nucleo; print(nucleo.VERSION)"
-$angular = (Get-Content apps\puesto\pantallas\package.json -Raw | ConvertFrom-Json).dependencies.'@angular/core'
+$angular = (Get-Content apps\puesto\pantallas\node_modules\@angular\core\package.json -Raw | ConvertFrom-Json).version
 $django = & $py -c "import django; print(django.get_version())"
 
 # 2. Conservar la compilación anterior y limpiar temporales.
@@ -31,11 +31,13 @@ $info = [ordered]@{ version = $version; commit = $commit; fecha = (Get-Date -For
 [IO.File]::WriteAllText("$trabajo\version.json", ($info | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
 
 # 5. Ejecutable. Django carga config.urls, api.views y las migraciones por nombre: PyInstaller no los ve solo.
+# Las migraciones se listan una por una: --collect-submodules api falla en silencio porque api.models necesita Django configurado.
+$migraciones = Get-ChildItem apps\puesto\servidor\api\migrations\*.py | Where-Object BaseName -ne "__init__" | ForEach-Object { "--hidden-import"; "api.migrations.$($_.BaseName)" }
 .\.venv\Scripts\pyinstaller.exe --noconfirm --clean --windowed --name Informes_PS `
     --workpath "$trabajo\work" --specpath $trabajo `
     --paths $raiz --paths "$raiz\apps\puesto\servidor" `
-    --hidden-import config.settings --hidden-import config.urls `
-    --collect-submodules api --collect-submodules rest_framework `
+    --hidden-import config.settings --hidden-import config.urls --hidden-import api.migrations @migraciones `
+    --collect-submodules rest_framework `
     --add-data "$raiz\apps\puesto\pantallas\dist\pantallas\browser;pantallas" `
     --add-data "$trabajo\version.json;." `
     apps\puesto\arranque.py

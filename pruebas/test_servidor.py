@@ -32,6 +32,15 @@ def cliente():
     return APIClient(HTTP_HOST="127.0.0.1")
 
 
+def test_arranque_prepara_la_base():
+    sys.path.insert(0, str(RAIZ / "apps" / "puesto"))
+    from arranque import preparar_base
+
+    preparar_base()  # se detendría con RuntimeError si las migraciones no estuvieran
+    with connection.cursor() as cursor:
+        assert "api_perfilpuesto" in connection.introspection.table_names(cursor)
+
+
 def test_rechaza_nombres_de_servidor_ajenos(cliente):
     # Protección contra páginas web que intenten hablarle al servidor local con otro nombre (DNS rebinding).
     assert cliente.get("/api/estado", HTTP_HOST="malicioso.example").status_code == 400

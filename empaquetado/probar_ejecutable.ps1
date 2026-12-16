@@ -1,4 +1,4 @@
-<#
+﻿<#
 Prueba de aceptación del programa empaquetado. Se puede correr en cualquier equipo Windows con Excel:
     powershell -ExecutionPolicy Bypass -File probar_ejecutable.ps1 -Programa "D:\Informes_PS"
 Opcional: -SinPermisos copia el programa a una carpeta sin permiso de escritura y comprueba que los datos

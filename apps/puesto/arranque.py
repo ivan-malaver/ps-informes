@@ -22,6 +22,9 @@ def preparar_base():
     from django.db.migrations.executor import MigrationExecutor
 
     ejecutor = MigrationExecutor(connection)
+    # Sin migraciones la base queda sin tablas y todo falla después con error 500: mejor detenerse aquí y decirlo.
+    if "api" not in ejecutor.loader.migrated_apps:
+        raise RuntimeError("No se encontraron las migraciones de la base local: el programa está mal empaquetado")
     ejecutor.migrate(ejecutor.loader.graph.leaf_nodes())
 
 
