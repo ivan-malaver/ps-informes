@@ -12,6 +12,7 @@ Piloto: Puesto de Salud Nariño (254830299025).
 | [docs/requerimientos/requerimientos.md](docs/requerimientos/requerimientos.md) | Requerimientos de referencia (línea base) |
 | [docs/arquitectura/ejecucion-local.md](docs/arquitectura/ejecucion-local.md) | Cómo funcionan Django y Angular en el equipo, sin internet; carpeta de datos; distribución |
 | [docs/arquitectura/excel.md](docs/arquitectura/excel.md) | Llenado de plantillas con Excel: verificación, requisitos y limitaciones |
+| [docs/plan-de-trabajo.md](docs/plan-de-trabajo.md) | Etapas, entregables, criterios de aceptación y decisiones pendientes |
 | [docs/etapas/etapa-0.md](docs/etapas/etapa-0.md) | Informe de la etapa 0: pruebas, errores, resultados y pendientes |
 
 ## Partes
