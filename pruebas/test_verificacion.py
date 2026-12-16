@@ -3,12 +3,13 @@
 import datetime
 import shutil
 import subprocess
+import time
 
 import pytest
 
 from nucleo.excel import excel, llenar_plantilla
 from nucleo.verificacion import ErrorDeIntegridad, comparar, inventario, verificar
-from nucleo.verificacion.celdas import comparar_celdas
+from nucleo.verificacion.celdas import FORMULA_OCULTA, _contenido, _estilo_heredado, comparar_celdas
 
 FORMATOS = {".xlsx": 51, ".xlsm": 52, ".xls": 56, ".xlsb": 50}  # FileFormat de Excel
 
@@ -117,6 +118,34 @@ def test_celdas_detecta_formato_cambiado_en_una_vecina(ejemplos, ext, tmp_path):
     danado = _danar(ejemplos[ext], tmp_path / f"d{ext}", lambda h: setattr(h.Range("B21").Interior, "Color", 255))
     diferencias = comparar_celdas(ejemplos[ext], danado, {"Datos": {"A20"}})
     assert {d["celda"] for d in diferencias} == {"B21"}
+
+
+def test_celda_ausente_hereda_formato_de_fila_luego_columna_luego_libro():
+    # Falso positivo de la etapa 0.1 (tipo A): una celda vacía no está en el XML y su formato es el heredado.
+    filas, columnas = {5: "fila5"}, [(1, 3, "colAC")]
+    assert _estilo_heredado("B5", filas, columnas, "libro") == "fila5"
+    assert _estilo_heredado("B6", filas, columnas, "libro") == "colAC"
+    assert _estilo_heredado("D6", filas, columnas, "libro") == "libro"
+
+
+def test_formulas_ocultas_en_hoja_protegida_se_leen_por_bloques():
+    # Tipo B de la etapa 0.1 en .xls/.xlsb: leer celda por celda tardaba más de 30 min con PREVALIDADOR.xlsb.
+    with excel() as app:
+        libro = app.books.add()
+        h = libro.sheets[0].api
+        h.Range("A1").Value = "título"
+        h.Range("B1:AX2000").Formula = "=ROW()"
+        h.Range("A1:AX2000").FormulaHidden = True
+        h.Range("C1:C3").Value = "visible"
+        h.Range("C1:C3").FormulaHidden = False
+        h.Protect()
+        inicio = time.monotonic()
+        contenido = _contenido(h)
+        segundos = time.monotonic() - inicio
+        libro.close()
+    assert segundos < 30
+    assert [contenido[r] for r in ("A1", "B5", "AX2000", "C2")] == [FORMULA_OCULTA] * 3 + ["visible"]
+    assert len(contenido) == 1 + 49 * 2000  # en la columna A solo A1 tiene algo
 
 
 @pytest.mark.parametrize("ext", FORMATOS)
