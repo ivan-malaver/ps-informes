@@ -8,6 +8,7 @@ __pycache__/
 apps/*/pantallas/dist/
 build/
 /dist/
+/dist_anterior/
 *.spec
 
 # Datos: nunca datos reales de pacientes en el repositorio

@@ -1,16 +1,43 @@
 from datetime import datetime
 
+import django
 from django.conf import settings
+from rest_framework import serializers
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 
 import nucleo
 from nucleo.excel import escribir_celdas
 
+from .models import PerfilPuesto
+
+
+class PerfilSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = PerfilPuesto
+        exclude = ["id"]
+        read_only_fields = ["actualizado"]
+
 
 @api_view(["GET"])
 def estado(request):
-    return Response({"version": nucleo.VERSION, "datos": str(settings.DATOS_DIR)})
+    return Response({
+        "version": nucleo.VERSION,
+        "django": django.get_version(),
+        "compilacion": settings.COMPILACION,
+        "datos": str(settings.DATOS_DIR),
+        "datos_modo": settings.DATOS_MODO,
+    })
+
+
+@api_view(["GET", "PUT"])
+def perfil(request):
+    registro = PerfilPuesto.unico()
+    if request.method == "PUT":
+        serializer = PerfilSerializer(registro, data=request.data)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+    return Response(PerfilSerializer(registro).data)
 
 
 @api_view(["POST"])

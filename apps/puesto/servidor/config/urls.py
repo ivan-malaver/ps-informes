@@ -14,6 +14,7 @@ def pantallas(request, ruta=""):
 
 urlpatterns = [
     path("api/estado", views.estado),
+    path("api/perfil", views.perfil),
     path("api/prueba-excel", views.prueba_excel),
     re_path(r"^(?P<ruta>.*)$", pantallas),
 ]

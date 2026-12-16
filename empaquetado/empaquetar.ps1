@@ -1,17 +1,45 @@
 # Genera dist\Informes_PS\Informes_PS.exe: una carpeta que se copia a la USB y se abre con doble clic.
+# Nunca sobrescribe una compilación anterior: la mueve a dist_anterior\ con fecha y hora.
 $ErrorActionPreference = "Stop"
 $raiz = Split-Path $PSScriptRoot -Parent
 Set-Location $raiz
+$py = ".\.venv\Scripts\python.exe"
+$trabajo = Join-Path $env:TEMP "ps-informes-build"  # temporales en el disco del sistema: más rápido que una USB
 
+# 1. Versión: commit de Git, aviso si hay cambios sin registrar.
+$commit = (git rev-parse --short HEAD).Trim()
+if (git status --porcelain) { $commit += "-con-cambios-sin-commit"; Write-Warning "Hay cambios sin commit: la versión quedará marcada." }
+$version = & $py -c "import nucleo; print(nucleo.VERSION)"
+$angular = (Get-Content apps\puesto\pantallas\package.json -Raw | ConvertFrom-Json).dependencies.'@angular/core'
+$django = & $py -c "import django; print(django.get_version())"
+
+# 2. Conservar la compilación anterior y limpiar temporales.
+if (Test-Path dist\Informes_PS) {
+    New-Item -ItemType Directory -Force dist_anterior | Out-Null
+    Move-Item dist\Informes_PS ("dist_anterior\Informes_PS_" + (Get-Date -Format "yyyyMMdd_HHmmss"))
+}
+Remove-Item -Recurse -Force $trabajo, build, Informes_PS.spec -ErrorAction SilentlyContinue
+New-Item -ItemType Directory -Force $trabajo | Out-Null
+
+# 3. Pantallas.
 npm --prefix apps\puesto\pantallas run build
 if ($LASTEXITCODE -ne 0) { throw "Falló la compilación de las pantallas" }
 
-# Django carga config.urls y api.views por nombre: PyInstaller no los ve solo, por eso se listan.
+# 4. version.json dentro del programa.
+$info = [ordered]@{ version = $version; commit = $commit; fecha = (Get-Date -Format "yyyy-MM-dd HH:mm"); django = $django; angular = $angular }
+[IO.File]::WriteAllText("$trabajo\version.json", ($info | ConvertTo-Json), (New-Object Text.UTF8Encoding $false))
+
+# 5. Ejecutable. Django carga config.urls, api.views y las migraciones por nombre: PyInstaller no los ve solo.
 .\.venv\Scripts\pyinstaller.exe --noconfirm --clean --windowed --name Informes_PS `
-    --paths . --paths apps\puesto\servidor `
-    --hidden-import config.settings --hidden-import config.urls --hidden-import api.views `
-    --collect-submodules rest_framework `
-    --add-data "apps\puesto\pantallas\dist\pantallas\browser;pantallas" `
+    --workpath "$trabajo\work" --specpath $trabajo `
+    --paths $raiz --paths "$raiz\apps\puesto\servidor" `
+    --hidden-import config.settings --hidden-import config.urls `
+    --collect-submodules api --collect-submodules rest_framework `
+    --add-data "$raiz\apps\puesto\pantallas\dist\pantallas\browser;pantallas" `
+    --add-data "$trabajo\version.json;." `
     apps\puesto\arranque.py
 if ($LASTEXITCODE -ne 0) { throw "Falló el empaquetado" }
+
+$archivos = Get-ChildItem dist\Informes_PS -Recurse -File
 "Listo: $raiz\dist\Informes_PS\Informes_PS.exe"
+"Versión $version, commit $commit, $($archivos.Count) archivos, $([math]::Round(($archivos | Measure-Object Length -Sum).Sum / 1MB, 1)) MB"
