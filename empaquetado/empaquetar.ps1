@@ -8,7 +8,7 @@ $trabajo = Join-Path $env:TEMP "ps-informes-build"  # temporales en el disco del
 
 # 1. Versión: commit de Git, aviso si hay cambios sin registrar.
 $commit = (git rev-parse --short HEAD).Trim()
-if (git status --porcelain) { $commit += "-con-cambios-sin-commit"; Write-Warning "Hay cambios sin commit: la versión quedará marcada." }
+if (git status --porcelain --untracked-files=no) {  # archivos nuevos sin registrar (registros, borradores) no entran al programa $commit += "-con-cambios-sin-commit"; Write-Warning "Hay cambios sin commit: la versión quedará marcada." }
 $version = & $py -c "import nucleo; print(nucleo.VERSION)"
 $angular = (Get-Content apps\puesto\pantallas\package.json -Raw | ConvertFrom-Json).dependencies.'@angular/core'
 $django = & $py -c "import django; print(django.get_version())"
