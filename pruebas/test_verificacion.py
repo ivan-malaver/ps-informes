@@ -9,7 +9,7 @@ import pytest
 
 from nucleo.excel import excel, llenar_plantilla
 from nucleo.verificacion import ErrorDeIntegridad, comparar, inventario, verificar
-from nucleo.verificacion.celdas import FORMULA_OCULTA, _contenido, _estilo_heredado, comparar_celdas
+from nucleo.verificacion.celdas import _estilo_heredado, _leer_con_excel, comparar_celdas
 
 FORMATOS = {".xlsx": 51, ".xlsm": 52, ".xls": 56, ".xlsb": 50}  # FileFormat de Excel
 
@@ -128,24 +128,29 @@ def test_celda_ausente_hereda_formato_de_fila_luego_columna_luego_libro():
     assert _estilo_heredado("D6", filas, columnas, "libro") == "libro"
 
 
-def test_formulas_ocultas_en_hoja_protegida_se_leen_por_bloques():
-    # Tipo B de la etapa 0.1 en .xls/.xlsb: leer celda por celda tardaba más de 30 min con PREVALIDADOR.xlsb.
+@pytest.mark.parametrize("ext", [".xls", ".xlsb"])
+def test_formulas_ocultas_en_hoja_protegida_binaria_se_comparan(ext, tmp_path):
+    # Tipo B de la etapa 0.1: por COM Excel no deja leer estas fórmulas, y celda por celda tardaba más de 30 min
+    # con PREVALIDADOR.xlsb. Ocultas y visibles intercaladas, como en esa plantilla.
+    ruta = tmp_path / f"oculta{ext}"
     with excel() as app:
         libro = app.books.add()
         h = libro.sheets[0].api
-        h.Range("A1").Value = "título"
+        h.Name = "Calc"
         h.Range("B1:AX2000").Formula = "=ROW()"
-        h.Range("A1:AX2000").FormulaHidden = True
+        h.Range("B1:B2000").FormulaHidden = True
+        h.Range("D1:D2000").FormulaHidden = True
         h.Range("C1:C3").Value = "visible"
-        h.Range("C1:C3").FormulaHidden = False
         h.Protect()
-        inicio = time.monotonic()
-        contenido = _contenido(h)
-        segundos = time.monotonic() - inicio
+        libro.api.SaveAs(str(ruta), FileFormat=FORMATOS[ext])
         libro.close()
-    assert segundos < 30
-    assert [contenido[r] for r in ("A1", "B5", "AX2000", "C2")] == [FORMULA_OCULTA] * 3 + ["visible"]
-    assert len(contenido) == 1 + 49 * 2000  # en la columna A solo A1 tiene algo
+    inicio = time.monotonic()
+    contenido, _ = _leer_con_excel(ruta, {})
+    assert time.monotonic() - inicio < 60
+    calc = contenido["Calc"]
+    assert calc["C2"] == ("texto", "visible")
+    assert calc["B1"][0] == calc["D1"][0] == "fórmula"  # ocultas, pero leídas
+    assert len(calc) == 49 * 2000
 
 
 @pytest.mark.parametrize("ext", FORMATOS)

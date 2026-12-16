@@ -1,17 +1,16 @@
 """Comparación celda por celda del libro generado contra la plantilla original.
 
 - Contenido (todas las celdas): texto, número o fórmula igual a la plantilla, salvo las celdas que el programa escribió.
-  En .xlsx/.xlsm se lee del XML (incluye las fórmulas que la protección oculta); en .xls/.xlsb lo lee Excel.
+  Se lee del XML (incluye las fórmulas que la protección oculta); los .xls/.xlsb, de una copia .xlsm que guarda Excel.
 - Formato en .xlsx/.xlsm (todas las celdas): el estilo completo de cada celda (formato de número, fuente, relleno,
   bordes, alineación, protección) leído del XML del archivo y comparado por su contenido, no por su número interno.
 - Formato en .xls/.xlsb (binarios, sin XML): Excel informa el formato de las celdas escritas y de sus 8 vecinas.
 """
 
+import tempfile
 import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
-
-import pywintypes
 
 from nucleo.excel import excel
 
@@ -49,46 +48,6 @@ def _vecinas(refs: set[str]) -> set[str]:
 
 
 # --- contenido -----------------------------------------------------------------------------------------------------
-
-FORMULA_OCULTA = ("fórmula oculta",)
-
-
-def _como_tabla(valores) -> tuple:
-    return valores if isinstance(valores, tuple) else ((valores,),)  # una sola celda: Excel devuelve el valor solo
-
-
-def _formulas_por_bloques(rango) -> list:
-    """(rango, fórmulas) por bloques. Si Excel no deja leer las fórmulas de un bloque (hoja protegida con fórmulas
-    ocultas), lo parte en dos; un bloque todo bloqueado y oculto queda como FORMULA_OCULTA con una sola lectura."""
-    try:
-        return [(rango, _como_tabla(rango.Formula))]
-    except pywintypes.com_error:
-        pass
-    filas, columnas = rango.Rows.Count, rango.Columns.Count
-    if (rango.Locked is True and rango.FormulaHidden is True) or filas == columnas == 1:
-        ocultas = tuple(tuple("" if v in ("", None) else FORMULA_OCULTA for v in f) for f in _como_tabla(rango.Value2))
-        return [(rango, ocultas)]
-    hoja, fila, columna = rango.Worksheet, rango.Row, rango.Column
-    if filas > 1:
-        mitad = filas // 2
-        partes = ((fila, columna, fila + mitad - 1, columna + columnas - 1), (fila + mitad, columna, fila + filas - 1, columna + columnas - 1))
-    else:
-        mitad = columnas // 2
-        partes = ((fila, columna, fila, columna + mitad - 1), (fila, columna + mitad, fila, columna + columnas - 1))
-    return [b for f1, c1, f2, c2 in partes for b in _formulas_por_bloques(hoja.Range(hoja.Cells(f1, c1), hoja.Cells(f2, c2)))]
-
-
-def _contenido(hoja) -> dict[str, object]:
-    """Contenido por Excel (.xls/.xlsb). En hojas protegidas con fórmulas ocultas Excel no deja leer la fórmula: esas
-    celdas quedan como FORMULA_OCULTA (están bloqueadas: el programa nunca escribe en ellas)."""
-    contenido = {}
-    for rango, formulas in _formulas_por_bloques(hoja.UsedRange):
-        for i, fila in enumerate(formulas):
-            for j, valor in enumerate(fila):
-                if valor not in ("", None):
-                    contenido[f"{_letras(rango.Column + j)}{rango.Row + i}"] = valor
-    return contenido
-
 
 def _contenido_xml(ruta: Path) -> dict[str, dict[str, tuple]]:
     """Contenido de .xlsx/.xlsm leído del archivo: fórmulas (también las ocultas por la protección), textos y números."""
@@ -137,17 +96,21 @@ def _formato_com(celda) -> dict:
 
 
 def _leer_con_excel(ruta: Path, formatos_de: dict[str, set[str]]) -> tuple[dict, dict]:
-    """Contenido de todas las hojas y formato (vía Excel) de las celdas pedidas por hoja. Solo para .xls/.xlsb."""
-    contenido, formatos = {}, {}
-    with excel() as app:
+    """Contenido de todas las hojas y formato (vía Excel) de las celdas pedidas por hoja. Solo para .xls/.xlsb.
+
+    El contenido sale del XML de una copia .xlsm: en hojas protegidas con fórmulas ocultas Excel no deja leer la
+    fórmula por COM, y celda por celda tardaba más de 30 min (PREVALIDADOR.xlsb, 13,8 millones de celdas)."""
+    formatos = {}
+    with excel() as app, tempfile.TemporaryDirectory() as carpeta:
         libro = app.books.open(str(Path(ruta).resolve()), update_links=False, read_only=True)
         try:
             for hoja in libro.api.Worksheets:
-                contenido[hoja.Name] = _contenido(hoja)
                 formatos[hoja.Name] = {ref: _formato_com(hoja.Range(ref)) for ref in formatos_de.get(hoja.Name, ())}
+            copia = Path(carpeta) / "copia.xlsm"
+            libro.api.SaveAs(str(copia), FileFormat=52)  # xlOpenXMLWorkbookMacroEnabled: conserva todo, también macros
         finally:
             libro.close()
-    return contenido, formatos
+        return _contenido_xml(copia), formatos
 
 
 # --- estilos desde el XML (.xlsx/.xlsm) ------------------------------------------------------------------------------
