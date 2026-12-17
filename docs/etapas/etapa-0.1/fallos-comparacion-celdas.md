@@ -1,6 +1,6 @@
 # Fallos de la comparación celda por celda — diagnóstico (etapa 0.1)
 
-- **Estado:** **resuelto** (2026-12-17). Suite completa: 98 OK y 0 fallos (sección 5). OBSERVATORIO_VIH se diligencia en la plantilla original tal como está (decisión del 2026-12-17).
+- **Estado:** **resuelto** (2026-12-17). Suite completa: 98 OK y 0 fallos (sección 5). Corrida del 2026-12-17 tras agregar el .ods: 36 de 36 plantillas y 64 de 64 pruebas del núcleo. OBSERVATORIO_VIH se diligencia en la plantilla original tal como está (decisión del 2026-12-17).
 - **Corrida analizada:** suite completa del 2026-12-16, 15:00–15:30, commit `b7e4f92`. Registro: `registros/pruebas_automaticas.txt`.
 - **Resultado:** 79 OK, 13 fallos y 1 caso para decisión (OBSERVATORIO_VIH.xls, hoja protegida sin celdas desbloqueadas). Los 13 fallos son de plantillas reales.
 
@@ -57,7 +57,7 @@ Hasta que se decida, el generador sigue la opción (a).
   - **0 con diferencias.**
   - El filtro de la corrida también tomó 4 plantillas que ya pasaban (BAI, CANCERES, MATRIZ P Y D, NOTIFICADOS ITS): siguen pasando. OBSERVATORIO_VIH: caso para decisión (xfail).
   - Libro de ejemplo y regla «un Excel a la vez» (5 pruebas, incluida la de 3 procesos): todas pasan.
-- **Después:** suite completa de las 38 plantillas para el registro oficial de la etapa 0.1.
+- **Después:** suite completa de las 35 plantillas para el registro oficial de la etapa 0.1.
 
 ## 5. Suite completa (registro oficial de la etapa 0.1)
 

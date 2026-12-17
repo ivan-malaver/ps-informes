@@ -1,0 +1,68 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes
+configfile: pytest.ini
+collecting ... collected 36 items
+
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[202 VINCULADO.xlsx] PASSED [  2%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx] PASSED [  5%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[ASESORIA PRE PRUEBA VIH.xlsx] PASSED [  8%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[BAI__2026_PS_NARI\xd1O.xlsx] PASSED [ 11%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CANCERES NARI\xd1O.xlsx] PASSED [ 13%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[demanda inducida cronicos e inasistentes de cronicos 2026.xlsx] PASSED [ 16%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb] PASSED [ 19%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato BAI fiebre amarilla_Mod_ 26.xlsx] PASSED [ 22%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FORMATO MENSUAL INDIV- REPORTE MUNICIPIOS.xlsx] PASSED [ 25%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato_BAI_fiebre_amarilla_2026.xlsx] PASSED [ 27%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls] PASSED [ 30%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls] PASSED [ 33%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADORES_RESOLUCION_3280.xlsx] PASSED [ 36%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INFORME MENSUAL AUDITIVA Y VISUAL IPS.xlsx] PASSED [ 38%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx] PASSED [ 41%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_PNF_2026.xlsx] PASSED [ 44%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_JOVEN_2026.xlsx] PASSED [ 47%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_TAMIZAJE.xlsx] PASSED [ 50%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[MATRIZ P Y D II  TRIMESTRE NARI\xd1O.xlsx] PASSED [ 52%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx] PASSED [ 55%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls] PASSED [ 58%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OBSERVATORIO_VIH_NARI\xd1O.xls] PASSED [ 61%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OK INFORME MENSUAL GESTANTES HTA-DIABETES IPS.xlsx] PASSED [ 63%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PACIENTES_NUEVOS-CRONICOS.xls] PASSED [ 66%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PAI FA.xlsx] PASSED [ 69%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PLANITLLA DE NOTIFICACION.xlsx] PASSED [ 72%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Plantilla_Carga_Masiva_Sisvan_Cundinamarca_2026.xlsx] PASSED [ 75%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_inscripcionv1.xlsx] PASSED [ 77%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_seguimientov2.xlsx] PASSED [ 80%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PRODUCTIVIDAD MEDICO NARI\xd1O NOVIEMBRE 2026.ods] PASSED [ 83%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REGISTRO DIARIO CYD.xlsx] PASSED [ 86%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REPORTE_DE__ITS.xls] PASSED [ 88%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SEGUIMIENTO_ETMIPLUS.xlsx] PASSED [ 91%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx] PASSED [ 94%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SIVISALA_NOTIFICACION_MENSUAL.xlsx] PASSED [ 97%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CUNDINAMARCA REGISTRO DIARIO DIGITAL VF (MK XI).xlsm] PASSED [100%]
+
+============================== warnings summary ===============================
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx]
+  E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\openpyxl\reader\workbook.py:118: UserWarning: Print area cannot be set to Defined name: 'Formato Seguimiento'!$1:$57.
+    warn(f"Print area cannot be set to Defined name: {defn.value}.")
+
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Plantilla_Carga_Masiva_Sisvan_Cundinamarca_2026.xlsx]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REGISTRO DIARIO CYD.xlsx]
+  E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Data Validation extension is not supported and will be removed
+    warn(msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================ slowest 10 durations =============================
+352.36s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls]
+231.33s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb]
+140.59s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx]
+109.51s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls]
+89.74s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx]
+72.14s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls]
+71.20s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PRODUCTIVIDAD MEDICO NARI\xd1O NOVIEMBRE 2026.ods]
+58.59s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx]
+58.43s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OBSERVATORIO_VIH_NARI\xd1O.xls]
+44.78s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx]
+================= 36 passed, 4 warnings in 1906.86s (0:31:46) =================

@@ -76,7 +76,7 @@ Registro completo: `etapa-0/registros/pruebas_automaticas.txt`. Resultado: **54 
 | --- | --- | --- |
 | Excel básico (`test_excel.py`) | Escribir y releer; pedidos simultáneos; desde otro hilo | 3 OK |
 | Libro de ejemplo en 4 formatos (`test_verificacion.py`) | Inventario exacto (2 áreas combinadas, comentario, hipervínculo, formato condicional, 3 celdas con lista, 2 fórmulas, forma, nombre definido, hoja protegida, oculta y muy oculta) en .xlsx, .xlsm, .xls y .xlsb; llenar sin perder nada en los 4; detección de pérdidas; rechazo de celda combinada; rechazo de celda bloqueada sin dejar Excel abierto | 11 OK |
-| Plantillas reales del puesto (`test_plantillas_reales.py`) | 30 .xlsx, 6 .xls y 1 .xlsb de `FORMATOS`, más el .xlsm de registro diario PAI | 37 OK, 1 para decisión |
+| Plantillas reales del puesto (`test_plantillas_reales.py`) | 27 .xlsx, 6 .xls y 1 .xlsb de `FORMATOS`, más el .xlsm de registro diario PAI: 35 plantillas (corregido el 2026-12-17; antes decía 30 .xlsx y 38 plantillas por un error de conteo, como muestra `registros/pruebas_automaticas.txt`) | 34 OK, 1 para decisión |
 | Servidor (`test_servidor.py`) | Arranque prepara la base; rechazo de nombres ajenos; estado y versión; perfil se guarda y recupera; datos inválidos rechazados; carpeta de respaldo sin permisos; rutas de pantallas | 7 OK |
 
 ### 5.2 Prueba de Excel con plantillas reales
@@ -85,10 +85,10 @@ En cada plantilla real se comprobó:
 
 | Comprobación | Cómo | Resultado |
 | --- | --- | --- |
-| Apertura del archivo | Excel la abre sin diálogos y sin ejecutar macros | OK en las 38 |
-| Escritura de información | Se escribe una marca en una celda libre (en hojas protegidas, en una celda desbloqueada) | OK en 37; 1 sin celdas desbloqueadas (ver 7.1) |
-| Guardado y nueva apertura | Se guarda, se vuelve a abrir y se lee la marca | OK en 37 |
-| Plantilla original intacta | Huella SHA-256 antes y después | OK en las 38 |
+| Apertura del archivo | Excel la abre sin diálogos y sin ejecutar macros | OK en las 35 |
+| Escritura de información | Se escribe una marca en una celda libre (en hojas protegidas, en una celda desbloqueada) | OK en 34; 1 sin celdas desbloqueadas según la prueba de entonces (ver 7.1) |
+| Guardado y nueva apertura | Se guarda, se vuelve a abrir y se lee la marca | OK en 34 |
+| Plantilla original intacta | Huella SHA-256 antes y después | OK en las 35 |
 | Hojas (nombre, visibilidad, protección) | Inventario antes/después | OK |
 | Imágenes y formas | Conteo de formas (Excel) e imágenes (openpyxl) | OK |
 | Listas desplegables | Celdas con validación (Excel) y validaciones (openpyxl) | OK |
@@ -178,7 +178,7 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 | --- | --- |
 | Dependencias instaladas y registradas | Cumplido |
 | Angular y Django se comunican dentro del ejecutable | Cumplido |
-| El núcleo llena las plantillas reales sin perder elementos, en .xlsx, .xls, .xlsb y .xlsm | Cumplido (38 de 38 desde la etapa 0.1; Observatorio VIH con la plantilla original, por decisión del administrador) |
+| El núcleo llena las plantillas reales sin perder elementos, en .xlsx, .xls, .xlsb y .xlsm | Cumplido (36 de 36 desde la etapa 0.1: las 35 de la etapa 0 más el .ods de productividad; Observatorio VIH con la plantilla original, por decisión del administrador) |
 | Los datos se guardan, sobreviven al cierre y se recuperan al reabrir | Cumplido |
 | Carpeta de datos fuera del programa y respaldo sin permisos | Cumplido |
 | Solo 127.0.0.1, sin acceso desde la red, puerto y procesos cerrados al salir | Cumplido |

@@ -31,7 +31,7 @@ Cada etapa se cierra con: objetivo, funcionalidades, archivos modificados, prueb
      - permisos de la carpeta de datos;
      - borrado de temporales;
      - copia de seguridad cifrada y prueba de restauración.
-  3. **Fidelidad celda por celda.** En las celdas escritas y sus vecinas se compara fuente, relleno, bordes, alineación, formato de número y protección, antes y después, en .xlsx, .xls, .xlsb y .xlsm. Se prueba con las 38 plantillas reales.
+  3. **Fidelidad celda por celda.** En las celdas escritas y sus vecinas se compara fuente, relleno, bordes, alineación, formato de número y protección, antes y después, en .xlsx, .xls, .xlsb y .xlsm. Se prueba con las 36 plantillas reales (incluido el .ods).
   4. **Análisis de cierres de Excel:**
      - revisión del registro de eventos de Windows sobre las caídas del 2026-12-16;
      - prueba de resistencia (cientos de aperturas seguidas y pedidos simultáneos);
@@ -39,7 +39,7 @@ Cada etapa se cierra con: objetivo, funcionalidades, archivos modificados, prueb
 - **Criterios de aceptación:**
   - base ilegible sin la clave;
   - 0 datos personales en los registros;
-  - 0 diferencias de formato no explicadas en las 38 plantillas;
+  - 0 diferencias de formato no explicadas en las 36 plantillas;
   - prueba de resistencia sin archivos dañados, con la tasa de caídas registrada y manejada.
 
 ## Etapa 1 — Diseño y arquitectura
