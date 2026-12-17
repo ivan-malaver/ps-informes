@@ -37,7 +37,7 @@ Tipos de salida: **X** plantilla Excel oficial · **T** archivo plano para plata
 | 17 | Kárdex PNF | KARDEX_DE_PNF_2026.xlsx | X | Sí | Solo consultas de planificación familiar |
 | 18 | Kárdex tamizaje | KARDEX_TAMIZAJE.xlsx | X | Sí | |
 | 19 | Notificados ITS | NOTIFICADOS ITS NARIÑO.xls | X | Sí | |
-| 20 | Observatorio VIH | OBSERVATORIO_VIH_NARIÑO.xls | X | Sí | Hojas protegidas con las celdas de datos desbloqueadas. **Decisión abierta:** ver la sección «Observatorio VIH» |
+| 20 | Observatorio VIH | OBSERVATORIO_VIH_NARIÑO.xls | X | Sí | Hojas protegidas con las celdas de datos desbloqueadas. Se usa la original tal como está (decidido 2026-12-17) |
 | 21 | Pacientes nuevos crónicos | PACIENTES_NUEVOS-CRONICOS.xls | X | Sí | |
 | 22 | Reporte RCV municipios (formato mensual individual) | FORMATO MENSUAL INDIV- REPORTE MUNICIPIOS.xlsx | X | Sí | |
 | 23 | Registro diario CYD | REGISTRO DIARIO CYD.xlsx | X | Sí | |
@@ -95,7 +95,7 @@ Tipos de salida: **X** plantilla Excel oficial · **T** archivo plano para plata
 - Indicador VIH-sífilis, PAI FA y Sala ERA: hoy se tratan como mensuales porque llegan con el paquete del mes.
 - 202: se entrega cada mes, pero falta confirmar si la norma pide otra periodicidad.
 
-## Observatorio VIH: cómo diligenciarlo (decisión abierta)
+## Observatorio VIH: cómo diligenciarlo (decidido 2026-12-17)
 
 **Hallazgo del 2026-12-17.** Las 5 hojas están protegidas, pero la entidad dejó desbloqueadas las celdas de diligenciamiento:
 
@@ -109,7 +109,7 @@ Tipos de salida: **X** plantilla Excel oficial · **T** archivo plano para plata
 
 La aplicación ya escribe en la plantilla **original y protegida**. La prueba con la plantilla real da 0 diferencias celda por celda. El caso de «hoja protegida sin celdas desbloqueadas» de la etapa 0 era un error de la prueba: solo revisaba la primera hoja, y en esa hoja todos los campos desbloqueados ya tenían datos.
 
-**Opciones** (el administrador decide; **no se cierra sin la decisión**):
+**Opciones evaluadas:**
 
 | Opción | Qué es | A favor | En contra |
 | --- | --- | --- | --- |
@@ -118,3 +118,5 @@ La aplicación ya escribe en la plantilla **original y protegida**. La prueba co
 | 3. Pedir a la entidad una versión desbloqueada | La entidad envía la plantilla con las celdas de diligenciamiento desbloqueadas | Solución definitiva y oficial | Depende de la entidad |
 
 **Recomendación:** escribir directamente en la plantilla original protegida, como ya lo permite la entidad. En la práctica eso equivale a la opción 3, porque la versión vigente ya trae las celdas desbloqueadas. La opción 1 queda de respaldo si alguna celda que se deba llenar resulta bloqueada. La opción 2 solo procede con la contraseña entregada por la entidad.
+
+**Decisión del administrador (2026-12-17):** usar la plantilla original tal como está. La app escribe solo en las celdas desbloqueadas, no quita la protección y no usa `OBSERVATORIO_VIH_NARINO_SIN_PROTECCION.xls`.

@@ -153,7 +153,7 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 
 ### 7.1 Decisiones del administrador
 
-- **OBSERVATORIO_VIH_NARIÑO.xls (decisión abierta):** corrección del 2026-12-17. La hoja «IDENTIFICACIÓN» **sí** tiene celdas desbloqueadas: sus 6 campos, que ya vienen diligenciados. Las hojas de datos tienen 4.032, 1.476 y 360 celdas desbloqueadas. La prueba solo miraba la primera hoja y solo buscaba celdas vacías; ya se corrigió, y la plantilla pasa con 0 diferencias sin quitarle la protección. Las tres opciones y la recomendación están en `docs/requerimientos/inventario-formatos.md`. El programa nunca la desprotegerá por su cuenta.
+- **OBSERVATORIO_VIH_NARIÑO.xls (cerrado el 2026-12-17: se usa la plantilla original tal como está):** corrección del 2026-12-17. La hoja «IDENTIFICACIÓN» **sí** tiene celdas desbloqueadas: sus 6 campos, que ya vienen diligenciados. Las hojas de datos tienen 4.032, 1.476 y 360 celdas desbloqueadas. La prueba solo miraba la primera hoja y solo buscaba celdas vacías; ya se corrigió, y la plantilla pasa con 0 diferencias sin quitarle la protección. Las tres opciones y la recomendación están en `docs/requerimientos/inventario-formatos.md`. El programa nunca la desprotegerá por su cuenta.
 
 ### 7.2 Pruebas pendientes
 
@@ -178,7 +178,7 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 | --- | --- |
 | Dependencias instaladas y registradas | Cumplido |
 | Angular y Django se comunican dentro del ejecutable | Cumplido |
-| El núcleo llena las plantillas reales sin perder elementos, en .xlsx, .xls, .xlsb y .xlsm | Cumplido (38 de 38 desde la etapa 0.1; Observatorio VIH con decisión abierta sobre la forma de diligenciarlo) |
+| El núcleo llena las plantillas reales sin perder elementos, en .xlsx, .xls, .xlsb y .xlsm | Cumplido (38 de 38 desde la etapa 0.1; Observatorio VIH con la plantilla original, por decisión del administrador) |
 | Los datos se guardan, sobreviven al cierre y se recuperan al reabrir | Cumplido |
 | Carpeta de datos fuera del programa y respaldo sin permisos | Cumplido |
 | Solo 127.0.0.1, sin acceso desde la red, puerto y procesos cerrados al salir | Cumplido |

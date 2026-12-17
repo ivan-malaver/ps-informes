@@ -1,6 +1,6 @@
 # Fallos de la comparación celda por celda — diagnóstico (etapa 0.1)
 
-- **Estado:** **resuelto** (2026-12-17). Suite completa: 98 OK y 0 fallos (sección 5). Queda abierta la decisión sobre la forma de diligenciar OBSERVATORIO_VIH (`docs/requerimientos/inventario-formatos.md`).
+- **Estado:** **resuelto** (2026-12-17). Suite completa: 98 OK y 0 fallos (sección 5). OBSERVATORIO_VIH se diligencia en la plantilla original tal como está (decisión del 2026-12-17).
 - **Corrida analizada:** suite completa del 2026-12-16, 15:00–15:30, commit `ec4a5ec`. Registro: `registros/pruebas_automaticas.txt`.
 - **Resultado:** 79 OK, 13 fallos y 1 caso para decisión (OBSERVATORIO_VIH.xls, hoja protegida sin celdas desbloqueadas). Los 13 fallos son de plantillas reales.
 
@@ -47,7 +47,7 @@ Opciones:
 
 Hasta que se decida, el generador sigue la opción (a).
 
-**Actualización 2026-12-17:** OBSERVATORIO_VIH no es un caso de celdas bloqueadas. Sus hojas de datos tienen las celdas de diligenciamiento desbloqueadas, y el xfail era un error de la prueba, ya corregido: la plantilla pasa con 0 diferencias. Las tres opciones para esta plantilla, con su recomendación, están en `docs/requerimientos/inventario-formatos.md`, y la decisión sigue abierta.
+**Actualización 2026-12-17:** OBSERVATORIO_VIH no es un caso de celdas bloqueadas. Sus hojas de datos tienen las celdas de diligenciamiento desbloqueadas, y el xfail era un error de la prueba, ya corregido: la plantilla pasa con 0 diferencias. Las tres opciones para esta plantilla, con su recomendación, están en `docs/requerimientos/inventario-formatos.md`. Decisión del 2026-12-17: plantilla original tal como está.
 
 ## 4. Corrida de verificación
 
