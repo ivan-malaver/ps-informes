@@ -16,7 +16,7 @@ Las plantillas oficiales se llenan con **el Excel instalado en el equipo**, mane
 
 ## Formatos probados (etapa 0, 2026-12-16)
 
-Se probaron las plantillas reales del puesto: 30 .xlsx, 6 .xls y 1 .xlsb de `FORMATOS`, más el único .xlsm del puesto. Resultado detallado en `docs/etapas/etapa-0.md`.
+Se probaron las plantillas reales del puesto: 27 .xlsx, 6 .xls, 1 .xlsb y 1 .ods de `FORMATOS`, más el único .xlsm del puesto (36 en total). Resultado detallado en `docs/etapas/etapa-0.md`.
 
 | Formato | Resultado | Observación |
 | --- | --- | --- |

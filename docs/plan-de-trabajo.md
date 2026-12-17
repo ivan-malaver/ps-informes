@@ -2,7 +2,7 @@
 
 Cada etapa se cierra con: objetivo, funcionalidades, archivos modificados, pruebas ejecutadas, resultados, errores pendientes, criterios de aceptación y commit. Una etapa no se da por terminada solo porque compila: se acepta con sus pruebas y sus registros.
 
-**Sesiones de trabajo acotadas.** La sesión del 2026-12-16 cubrió la propuesta, la etapa 0 y la etapa 0.1 completas, con varias horas de pruebas de Excel (cada suite con las plantillas reales tarda entre 20 y 30 minutos, y la de resistencia 35). Una sesión así es costosa y difícil de revisar. Desde la etapa 1, cada sesión se dedica a **una sola tarea** del plan (por ejemplo, «inventario de los 37 formatos» o «matriz de licencias») y termina con su commit. Las pruebas largas de Excel se lanzan una sola vez, al cerrar la tarea. El costo exacto de cada sesión lo muestra el comando `/cost` de Claude Code.
+**Sesiones de trabajo acotadas.** La sesión del 2026-12-16 cubrió la propuesta, la etapa 0 y la etapa 0.1 completas, con varias horas de pruebas de Excel (cada suite con las plantillas reales tarda entre 20 y 30 minutos, y la de resistencia 35). Una sesión así es costosa y difícil de revisar. Desde la etapa 1, cada sesión se dedica a **una sola tarea** del plan (por ejemplo, «inventario de los 42 documentos» o «matriz de licencias») y termina con su commit. Las pruebas largas de Excel se lanzan una sola vez, al cerrar la tarea. El costo exacto de cada sesión lo muestra el comando `/cost` de Claude Code.
 
 | Etapa | Estado | Depende de |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Cada etapa se cierra con: objetivo, funcionalidades, archivos modificados, prueb
 
 - **Objetivo:** dejar aprobado el diseño antes de construir módulos.
 - **Entregables (5 documentos):**
-  1. **Inventario de los 37 formatos:** nombre, finalidad, periodicidad, fuente, campos, reglas de validación, responsable, plantilla original, prioridad y estado (diseñado, configurado, probado, aprobado).
+  1. **Inventario de los 42 documentos** (hecho el 2026-12-17: `docs/requerimientos/inventario-formatos.md`; completar con fuente, campos, reglas y responsable de cada uno): nombre, finalidad, periodicidad, fuente, campos, reglas de validación, responsable, plantilla original, prioridad y estado (diseñado, configurado, probado, aprobado).
   2. **Matriz de licencias:** cada dependencia, con sus dependencias internas, su licencia y si es compatible con vender el producto. Especial atención a las librerías PDF.
   3. **Diseño del intercambio seguro:** cifrado híbrido, firma digital (separada del cifrado), gestión y rotación de claves, verificación de paquetes, cuarentena de paquetes alterados o no autorizados, paquete nominal y agregado.
   4. **Modelo de datos:** base local y central, diccionario de datos, deduplicación, versiones y estados de periodo, roles, auditoría y conservación.

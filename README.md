@@ -43,13 +43,15 @@ Recomendación: el entorno `.venv` y los temporales de compilación en un disco 
 ## Uso para desarrollo
 
 ```powershell
-.\.venv\Scripts\pytest                                       # pruebas (necesita Excel; ~19 min con las plantillas reales)
+.\.venv\Scripts\pytest                                       # pruebas (necesita Excel; ~55 min con las 36 plantillas reales)
 npm --prefix apps\puesto\pantallas run build                 # compila las pantallas
 .\.venv\Scripts\python apps\puesto\arranque.py               # abre el programa
 .\.venv\Scripts\python apps\puesto\servidor\manage.py makemigrations api   # después de cambiar modelos
 ```
 
 La prueba con plantillas reales lee `..\BIBIANA RITS\FORMATOS` (o la carpeta de la variable `PS_PLANTILLAS`) y nunca copia esas plantillas al repositorio.
+
+**No lance en paralelo corridas que usen Excel** (dos `pytest`, o `pytest` mientras el programa genera formatos). La regla «un Excel a la vez» las pone en fila: no fallan, pero tardan más. Los límites de tiempo de las pruebas solo cuentan desde que Excel queda disponible; aun así, las mediciones de tiempo (por ejemplo `pruebas/resistencia_excel.py`) se corren solas.
 
 ## Empaquetar y probar
 

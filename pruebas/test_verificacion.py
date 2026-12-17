@@ -4,10 +4,12 @@ import datetime
 import shutil
 import subprocess
 import time
+from contextlib import contextmanager
 
 import pytest
 
 from nucleo.excel import excel, llenar_plantilla
+from nucleo.verificacion import celdas
 from nucleo.verificacion import ErrorDeIntegridad, comparar, inventario, verificar
 from nucleo.verificacion.celdas import _contenido_xml, _estilo_heredado, _leer_con_excel, comparar_celdas
 
@@ -162,7 +164,7 @@ def test_formula_compartida_reagrupada_por_excel_no_es_diferencia(tmp_path):
 
 
 @pytest.mark.parametrize("ext", [".xls", ".xlsb"])
-def test_formulas_ocultas_en_hoja_protegida_binaria_se_comparan(ext, tmp_path):
+def test_formulas_ocultas_en_hoja_protegida_binaria_se_comparan(ext, tmp_path, monkeypatch):
     # Tipo B de la etapa 0.1: por COM Excel no deja leer estas fórmulas, y celda por celda tardaba más de 30 min
     # con PREVALIDADOR.xlsb. Ocultas y visibles intercaladas, como en esa plantilla.
     ruta = tmp_path / f"oculta{ext}"
@@ -177,9 +179,18 @@ def test_formulas_ocultas_en_hoja_protegida_binaria_se_comparan(ext, tmp_path):
         h.Protect()
         libro.api.SaveAs(str(ruta), FileFormat=FORMATOS[ext])
         libro.close()
-    inicio = time.monotonic()
+    # El límite mide la lectura, no la espera por el candado "un Excel a la vez" si otra corrida usa Excel.
+    inicio = []
+
+    @contextmanager
+    def excel_medido():
+        with excel() as app:
+            inicio.append(time.monotonic())
+            yield app
+
+    monkeypatch.setattr(celdas, "excel", excel_medido)
     contenido, _ = _leer_con_excel(ruta, {})
-    assert time.monotonic() - inicio < 60
+    assert time.monotonic() - inicio[0] < 60
     calc = contenido["Calc"]
     assert calc["C2"] == ("texto", "visible")
     assert calc["B1"][0] == calc["D1"][0] == "fórmula"  # ocultas, pero leídas

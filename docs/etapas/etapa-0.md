@@ -170,7 +170,7 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 | Instalador (Inno Setup) y certificado de firma de código | Etapa 5 |
 | Reducir los 4.412 archivos del paquete (traducciones de Django que no se usan) para abrir más rápido desde USB | Etapa 5 |
 | La ventana abre desplazada hacia abajo, con el cursor en «Jefe o encargado» | Etapa 5 (pantallas) |
-| Documentos solicitados que van con la fase 1: inventario de los 37 formatos, matriz de licencias, diseño del intercambio seguro, modelo y diccionario de datos, licenciamiento y actualizaciones | Antes de la etapa 1 |
+| Documentos solicitados que van con la fase 1: inventario de los 42 documentos (hecho: `docs/requerimientos/inventario-formatos.md`), matriz de licencias, diseño del intercambio seguro, modelo y diccionario de datos, licenciamiento y actualizaciones | Antes de la etapa 1 |
 
 ## 8. Criterios de aceptación de la etapa 0
 
