@@ -12,6 +12,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
+from openpyxl.formula.translate import Translator
+
 from nucleo.excel import excel
 
 _NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -59,10 +61,18 @@ def _contenido_xml(ruta: Path) -> dict[str, dict[str, tuple]]:
         resultado = {}
         for nombre, destino in _hojas_xml(z).items():
             celdas = {}
-            for c in ElementTree.fromstring(z.read(destino)).iter(f"{_NS}c"):
+            xml = ElementTree.fromstring(z.read(destino))
+            # Excel reagrupa las fórmulas compartidas al guardar: se compara el texto efectivo de cada celda, no el grupo.
+            maestras = {f.get("si"): (f.text, c.get("r")) for c in xml.iter(f"{_NS}c")
+                        if (f := c.find(f"{_NS}f")) is not None and f.get("t") == "shared" and f.text}
+            for c in xml.iter(f"{_NS}c"):
                 f, v, tipo = c.find(f"{_NS}f"), c.find(f"{_NS}v"), c.get("t")
-                if f is not None:
-                    celdas[c.get("r")] = ("fórmula", f.text or "", f.get("t"), f.get("si"), f.get("ref"))
+                if f is not None and f.get("t") == "shared":
+                    texto, origen = maestras[f.get("si")]
+                    texto = Translator("=" + texto, origin=origen).translate_formula(c.get("r"))[1:]
+                    celdas[c.get("r")] = ("fórmula", texto, None)
+                elif f is not None:
+                    celdas[c.get("r")] = ("fórmula", f.text or "", f.get("t"))
                 elif tipo == "s" and v is not None:
                     celdas[c.get("r")] = ("texto", compartidos[int(v.text)])
                 elif tipo == "inlineStr":

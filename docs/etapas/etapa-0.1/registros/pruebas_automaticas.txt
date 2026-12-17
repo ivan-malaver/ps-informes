@@ -1,714 +1,132 @@
-﻿============================= test session starts =============================
-platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Scripts\python.exe
+cachedir: .pytest_cache
 rootdir: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes
 configfile: pytest.ini
 testpaths: pruebas
-collected 93 items
+collecting ... collected 99 items
 
-pruebas\test_cifrado.py .........                                        [  9%]
-pruebas\test_excel.py ...                                                [ 12%]
-pruebas\test_plantillas_reales.py .FF..FF.......FFFF.F.x....F....FF.F    [ 50%]
-pruebas\test_privacidad.py ..........                                    [ 61%]
-pruebas\test_servidor.py ...........                                     [ 73%]
-pruebas\test_verificacion.py .........................                   [100%]
+pruebas/test_cifrado.py::test_contrasena_y_recuperacion_abren_la_misma_llave PASSED [  1%]
+pruebas/test_cifrado.py::test_llave_incorrecta PASSED                    [  2%]
+pruebas/test_cifrado.py::test_el_llavero_no_guarda_secretos_en_claro PASSED [  3%]
+pruebas/test_cifrado.py::test_contrasena_corta_se_rechaza PASSED         [  4%]
+pruebas/test_cifrado.py::test_no_sobrescribe_un_llavero PASSED           [  5%]
+pruebas/test_cifrado.py::test_cambiar_contrasena_conserva_la_llave PASSED [  6%]
+pruebas/test_cifrado.py::test_base_ilegible_sin_la_llave PASSED          [  7%]
+pruebas/test_cifrado.py::test_cifrar_base_existente_conserva_los_datos PASSED [  8%]
+pruebas/test_cifrado.py::test_llavero_es_json_con_version PASSED         [  9%]
+pruebas/test_excel.py::test_escribe_y_relee PASSED                       [ 10%]
+pruebas/test_excel.py::test_pedidos_simultaneos_esperan_su_turno PASSED  [ 11%]
+pruebas/test_excel.py::test_funciona_desde_otro_hilo PASSED              [ 12%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[202 VINCULADO.xlsx] PASSED [ 13%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx] PASSED [ 14%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[ASESORIA PRE PRUEBA VIH.xlsx] PASSED [ 15%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[BAI__2026_PS_NARI\xd1O.xlsx] PASSED [ 16%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CANCERES NARI\xd1O.xlsx] PASSED [ 17%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[demanda inducida cronicos e inasistentes de cronicos 2026.xlsx] PASSED [ 18%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb] PASSED [ 19%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato BAI fiebre amarilla_Mod_ 26.xlsx] PASSED [ 20%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FORMATO MENSUAL INDIV- REPORTE MUNICIPIOS.xlsx] PASSED [ 21%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato_BAI_fiebre_amarilla_2026.xlsx] PASSED [ 22%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls] PASSED [ 23%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls] PASSED [ 24%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADORES_RESOLUCION_3280.xlsx] PASSED [ 25%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INFORME MENSUAL AUDITIVA Y VISUAL IPS.xlsx] PASSED [ 26%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx] PASSED [ 27%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_PNF_2026.xlsx] PASSED [ 28%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_JOVEN_2026.xlsx] PASSED [ 29%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_TAMIZAJE.xlsx] PASSED [ 30%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[MATRIZ P Y D II  TRIMESTRE NARI\xd1O.xlsx] PASSED [ 31%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx] PASSED [ 32%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls] PASSED [ 33%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OBSERVATORIO_VIH_NARI\xd1O.xls] XFAIL [ 34%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OK INFORME MENSUAL GESTANTES HTA-DIABETES IPS.xlsx] PASSED [ 35%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PACIENTES_NUEVOS-CRONICOS.xls] PASSED [ 36%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PAI FA.xlsx] PASSED [ 37%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PLANITLLA DE NOTIFICACION.xlsx] PASSED [ 38%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Plantilla_Carga_Masiva_Sisvan_Cundinamarca_2026.xlsx] PASSED [ 39%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_inscripcionv1.xlsx] PASSED [ 40%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_seguimientov2.xlsx] PASSED [ 41%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REGISTRO DIARIO CYD.xlsx] PASSED [ 42%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REPORTE_DE__ITS.xls] PASSED [ 43%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SEGUIMIENTO_ETMIPLUS.xlsx] PASSED [ 44%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx] PASSED [ 45%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SIVISALA_NOTIFICACION_MENSUAL.xlsx] PASSED [ 46%]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CUNDINAMARCA REGISTRO DIARIO DIGITAL VF (MK XI).xlsm] PASSED [ 47%]
+pruebas/test_privacidad.py::test_hay_un_valor_de_prueba_por_campo_prohibido PASSED [ 48%]
+pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[contrase\xf1a] PASSED [ 49%]
+pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[clave de recuperaci\xf3n] PASSED [ 50%]
+pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[documento] PASSED [ 51%]
+pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[nombres] PASSED [ 52%]
+pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[diagn\xf3stico] PASSED [ 53%]
+pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[tel\xe9fono] PASSED [ 54%]
+pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[correo] PASSED [ 55%]
+pruebas/test_privacidad.py::test_lo_que_si_sirve_para_diagnosticar_se_conserva PASSED [ 56%]
+pruebas/test_privacidad.py::test_el_servidor_usa_el_filtro PASSED        [ 57%]
+pruebas/test_regla_un_excel.py::test_nadie_abre_excel_fuera_del_nucleo PASSED [ 58%]
+pruebas/test_regla_un_excel.py::test_varios_procesos_a_la_vez_no_fallan PASSED [ 59%]
+pruebas/test_servidor.py::test_la_base_antigua_quedo_cifrada_con_sus_datos PASSED [ 60%]
+pruebas/test_servidor.py::test_rechaza_nombres_de_servidor_ajenos PASSED [ 61%]
+pruebas/test_servidor.py::test_estado_responde_aun_bloqueada PASSED      [ 62%]
+pruebas/test_servidor.py::test_perfil_se_guarda_y_se_recupera PASSED     [ 63%]
+pruebas/test_servidor.py::test_perfil_rechaza_datos_invalidos PASSED     [ 64%]
+pruebas/test_servidor.py::test_no_se_crea_dos_veces PASSED               [ 65%]
+pruebas/test_servidor.py::test_contrasena_equivocada_no_abre_y_no_queda_en_el_registro PASSED [ 66%]
+pruebas/test_servidor.py::test_bloquear_y_abrir_con_contrasena_o_con_recuperacion PASSED [ 67%]
+pruebas/test_servidor.py::test_cambiar_contrasena PASSED                 [ 68%]
+pruebas/test_servidor.py::test_sin_permiso_de_escritura_usa_carpeta_del_usuario PASSED [ 69%]
+pruebas/test_servidor.py::test_ruta_desconocida_devuelve_las_pantallas PASSED [ 70%]
+pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsx] PASSED  [ 71%]
+pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsm] PASSED  [ 72%]
+pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xls] PASSED   [ 73%]
+pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsb] PASSED  [ 74%]
+pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsx] PASSED    [ 75%]
+pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsm] PASSED    [ 76%]
+pruebas/test_verificacion.py::test_llenar_conserva_todo[.xls] PASSED     [ 77%]
+pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsb] PASSED    [ 78%]
+pruebas/test_verificacion.py::test_comparar_detecta_perdidas PASSED      [ 79%]
+pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xlsx] PASSED [ 80%]
+pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xlsm] PASSED [ 81%]
+pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xls] PASSED [ 82%]
+pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xlsb] PASSED [ 83%]
+pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_lejos_de_lo_escrito[.xlsx] PASSED [ 84%]
+pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_lejos_de_lo_escrito[.xlsm] PASSED [ 85%]
+pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xlsx] PASSED [ 86%]
+pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xlsm] PASSED [ 87%]
+pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xls] PASSED [ 88%]
+pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xlsb] PASSED [ 89%]
+pruebas/test_verificacion.py::test_celda_ausente_hereda_formato_de_fila_luego_columna_luego_libro PASSED [ 90%]
+pruebas/test_verificacion.py::test_formula_compartida_reagrupada_por_excel_no_es_diferencia PASSED [ 91%]
+pruebas/test_verificacion.py::test_formulas_ocultas_en_hoja_protegida_binaria_se_comparan[.xls] PASSED [ 92%]
+pruebas/test_verificacion.py::test_formulas_ocultas_en_hoja_protegida_binaria_se_comparan[.xlsb] PASSED [ 93%]
+pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xlsx] PASSED [ 94%]
+pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xlsm] PASSED [ 95%]
+pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xls] PASSED [ 96%]
+pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xlsb] PASSED [ 97%]
+pruebas/test_verificacion.py::test_celda_combinada_que_no_es_la_primera_se_rechaza PASSED [ 98%]
+pruebas/test_verificacion.py::test_celda_bloqueada_se_rechaza_y_excel_se_cierra PASSED [100%]
 
-================================== FAILURES ===================================
-_ test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx] _
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    verificar(plantilla, ruta_salida, {hoja: set(celdas) for hoja, celdas in valores.items()})
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: Instructivo!A42/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Arial'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ())
-__________ test_plantilla_se_conserva[ASESORIA PRE PRUEBA VIH.xlsx] ___________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    verificar(plantilla, ruta_salida, {hoja: set(celdas) for hoja, celdas in valores.items()})
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: 2024!A51/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('yyyy\\-mm\\-dd;@', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ())
-_ test_plantilla_se_conserva[demanda inducida cronicos e inasistentes de cronicos 2026.xlsx] _
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    verificar(plantilla, ruta_salida, {hoja: set(celdas) for hoja, celdas in valores.items()})
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: inasistentes!A33/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'solid'),), (('fgColor', (('rgb', 'FFFFFFFF'),), ()), ('bgColor', (('rgb', 'FFFFFFCC'),), ()))),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ())
-__________ test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb] ___________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    verificar(plantilla, ruta_salida, {hoja: set(celdas) for hoja, celdas in valores.items()})
-nucleo\verificacion\__init__.py:131: in verificar
-    for d in comparar_celdas(plantilla, generado, escritas)]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:141: in comparar_celdas
-    contenido_a, formato_a = _leer_con_excel(plantilla, formatos_de)
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:83: in _leer_con_excel
-    contenido[hoja.Name] = _contenido(hoja)
-                           ^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:53: in _contenido
-    formulas = usado.Formula
-               ^^^^^^^^^^^^^
-.venv\Lib\site-packages\xlwings\_xlwindows.py:213: in __getattr__
-    v = getattr(self._inner, item)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-.venv\Lib\site-packages\win32com\client\__init__.py:590: in __getattr__
-    return self._ApplyTypes_(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-.venv\Lib\site-packages\win32com\client\__init__.py:581: in _ApplyTypes_
-    self._oleobj_.InvokeTypes(dispid, 0, wFlags, retType, argTypes, *args),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   pywintypes.com_error: (-2147352567, 'Ocurrió una excepción.', (0, None, None, None, 0, -2146827284), None)
-___________ test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx] ___________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:131: in verificar
-    for d in comparar_celdas(plantilla, generado, escritas)]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:141: in comparar_celdas
-    contenido_a, formato_a = _leer_con_excel(plantilla, formatos_de)
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:83: in _leer_con_excel
-    contenido[hoja.Name] = _contenido(hoja)
-                           ^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:53: in _contenido
-    formulas = usado.Formula
-               ^^^^^^^^^^^^^
-.venv\Lib\site-packages\xlwings\_xlwindows.py:213: in __getattr__
-    v = getattr(self._inner, item)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-.venv\Lib\site-packages\win32com\client\__init__.py:590: in __getattr__
-    return self._ApplyTypes_(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-.venv\Lib\site-packages\win32com\client\__init__.py:581: in _ApplyTypes_
-    self._oleobj_.InvokeTypes(dispid, 0, wFlags, retType, argTypes, *args),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   pywintypes.com_error: (-2147352567, 'Ocurrió una excepción.', (0, None, None, None, 0, -2146827284), None)
-_____________ test_plantilla_se_conserva[KARDEX_DE_PNF_2026.xlsx] _____________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: TODOS!A15/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '1'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '1'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), ('alignment', (('horizontal', 'center'),), ()), ())
-_____________ test_plantilla_se_conserva[KARDEX_JOVEN_2026.xlsx] ______________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: TODOS!A25/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), ('alignment', (('horizontal', 'center'),), ()), ())
-______________ test_plantilla_se_conserva[KARDEX_TAMIZAJE.xlsx] _______________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: TODOS!A21/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), ('alignment', (('horizontal', 'center'),), ()), ())
-________ test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx] _________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: GESTANTES!A826/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('family', (('val', '2'),), ()), ('charset', (('val', '1'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '10'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('family', (('val', '2'),), ()), ('charset', (('val', '1'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (('style', 'thin'),), (('color', (('auto', '1'),), ()),)), ('right', (('style', 'thin'),), (('color', (('auto', '1'),), ()),)), ('top', (('style', 'thin'),), (('color', (('auto', '1'),), ()),)), ('bottom', (('style', 'thin'),), (('color', (('auto', '1'),), ()),)), ('diagonal', (), ()))), ('alignment', (('horizontal', 'center'), ('vertical', 'center'), ('wrapText', '1')), ()), ())
-_ test_plantilla_se_conserva[Plantilla_Carga_Masiva_Sisvan_Cundinamarca_2026.xlsx] _
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: MENORES!A27/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('theme', '1'),), ()), ('name', (('val', 'Calibri'),), ()), ('family', (('val', '2'),), ()), ('scheme', (('val', 'minor'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 49', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('theme', '1'),), ()), ('name', (('val', 'Calibri'),), ()), ('family', (('val', '2'),), ()), ('scheme', (('val', 'minor'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ())
-____________ test_plantilla_se_conserva[SEGUIMIENTO_ETMIPLUS.xlsx] ____________
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: ETMIPLUS!A44/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '10'),), ()), ('name', (('val', 'Tahoma'),), ()), ('family', (('val', '2'),), ()), ('charset', (('val', '1'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ())
-_ test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx] _
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:133: in verificar
-    raise ErrorDeIntegridad(generado, diferencias)
-E   nucleo.verificacion.ErrorDeIntegridad: salida.xlsx: PROGRAMACION SR!A44/formato: ('integrado 0', ('font', (), (('sz', (('val', '11'),), ()), ('color', (('rgb', 'FF000000'),), ()), ('name', (('val', 'Calibri'),), ()), ('charset', (('val', '134'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ()) -> ('integrado 0', ('font', (), (('sz', (('val', '10'),), ()), ('name', (('val', 'Arial'),), ()), ('family', (('val', '2'),), ()), ('charset', (('val', '1'),), ()))), ('fill', (), (('patternFill', (('patternType', 'none'),), ()),)), ('border', (), (('left', (), ()), ('right', (), ()), ('top', (), ()), ('bottom', (), ()), ('diagonal', (), ()))), (), ())
-_ test_plantilla_se_conserva[CUNDINAMARCA REGISTRO DIARIO DIGITAL VF (MK XI).xlsm] _
-pruebas\test_plantillas_reales.py:94: in test_plantilla_se_conserva
-    salida = llenar_plantilla(plantilla, tmp_path / f"salida{plantilla.suffix}", {hoja: {celda: MARCA}})
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\excel.py:93: in llenar_plantilla
-    try:
-nucleo\verificacion\__init__.py:131: in verificar
-    for d in comparar_celdas(plantilla, generado, escritas)]
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:141: in comparar_celdas
-    contenido_a, formato_a = _leer_con_excel(plantilla, formatos_de)
-                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:83: in _leer_con_excel
-    contenido[hoja.Name] = _contenido(hoja)
-                           ^^^^^^^^^^^^^^^^
-nucleo\verificacion\celdas.py:53: in _contenido
-    formulas = usado.Formula
-               ^^^^^^^^^^^^^
-.venv\Lib\site-packages\xlwings\_xlwindows.py:213: in __getattr__
-    v = getattr(self._inner, item)
-        ^^^^^^^^^^^^^^^^^^^^^^^^^^
-.venv\Lib\site-packages\win32com\client\__init__.py:590: in __getattr__
-    return self._ApplyTypes_(*args)
-           ^^^^^^^^^^^^^^^^^^^^^^^^
-.venv\Lib\site-packages\win32com\client\__init__.py:581: in _ApplyTypes_
-    self._oleobj_.InvokeTypes(dispid, 0, wFlags, retType, argTypes, *args),
-    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-E   pywintypes.com_error: (-2147352567, 'Ocurrió una excepción.', (0, None, None, None, 0, -2146827284), None)
-=================================== PASSES ====================================
-_______________________ test_base_ilegible_sin_la_llave _______________________
----------------------------- Captured stderr call -----------------------------
-2 0 2 6 - 1 2 - 1 6   1 4 : 5 8 : 4 9 . 3 0 8 :   E R R O R   C O R E   s q l c i p h e r _ p a g e _ c i p h e r :   h m a c   c h e c k   f a i l e d   f o r   p g n o = 1 
- 2 0 2 6 - 1 2 - 1 6   1 4 : 5 8 : 4 9 . 3 0 8 :   E R R O R   C O R E   s q l i t e 3 C o d e c :   e r r o r   d e c r y p t i n g   p a g e   1   d a t a :   1 
- 2 0 2 6 - 1 2 - 1 6   1 4 : 5 8 : 4 9 . 3 0 8 :   E R R O R   C O R E   s q l c i p h e r _ c o d e c _ c t x _ s e t _ e r r o r   1 
- 
-______________ test_el_campo_no_llega_al_registro[contrase\xf1a] ______________
------------------------------- Captured log call ------------------------------
-WARNING  prueba:test_privacidad.py:45 Dato recibido contraseña=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 contraseña: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'contraseña': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar contraseña=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido contrasena=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 contrasena: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'contrasena': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar contrasena=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido password=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 password: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'password': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar password=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido nueva=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 nueva: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'nueva': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar nueva=[OCULTO]
-________ test_el_campo_no_llega_al_registro[clave de recuperaci\xf3n] _________
------------------------------- Captured log call ------------------------------
-WARNING  prueba:test_privacidad.py:45 Dato recibido clave de recuperación=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 clave de recuperación: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'clave de recuperación': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar clave de recuperación=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido clave de recuperacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 clave de recuperacion: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'clave de recuperacion': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar clave de recuperacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido clave_recuperacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 clave_recuperacion: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'clave_recuperacion': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar clave_recuperacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido recuperación=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 recuperación: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'recuperación': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar recuperación=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido recuperacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 recuperacion: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'recuperacion': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar recuperacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:53 Valor sin nombre de campo: [OCULTO]
-ERROR    prueba:test_privacidad.py:57 Fallo sin nombre de campo
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 55, in _escribir_de_todas_las_formas
-    raise RuntimeError(f"fila con {valor}")
-RuntimeError: fila con [OCULTO]
-________________ test_el_campo_no_llega_al_registro[documento] ________________
------------------------------- Captured log call ------------------------------
-WARNING  prueba:test_privacidad.py:45 Dato recibido número de documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 número de documento: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'número de documento': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar número de documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido numero de documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 numero de documento: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'numero de documento': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar numero de documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido numero_documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 numero_documento: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'numero_documento': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar numero_documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido num_documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 num_documento: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'num_documento': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar num_documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 documento: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'documento': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar documento=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido identificación=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 identificación: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'identificación': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar identificación=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido identificacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 identificacion: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'identificacion': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar identificacion=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido cédula=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 cédula: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'cédula': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar cédula=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido cedula=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 cedula: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'cedula': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar cedula=[OCULTO]
-WARNING  prueba:test_privacidad.py:53 Valor sin nombre de campo: [OCULTO]
-ERROR    prueba:test_privacidad.py:57 Fallo sin nombre de campo
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 55, in _escribir_de_todas_las_formas
-    raise RuntimeError(f"fila con {valor}")
-RuntimeError: fila con [OCULTO]
-_________________ test_el_campo_no_llega_al_registro[nombres] _________________
------------------------------- Captured log call ------------------------------
-WARNING  prueba:test_privacidad.py:45 Dato recibido nombres=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 nombres: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'nombres': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar nombres=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido nombre=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 nombre: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'nombre': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar nombre=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido apellidos=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 apellidos: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'apellidos': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar apellidos=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido apellido=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 apellido: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'apellido': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar apellido=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido paciente=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 paciente: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'paciente': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar paciente=[OCULTO]
-_____________ test_el_campo_no_llega_al_registro[diagn\xf3stico] ______________
------------------------------- Captured log call ------------------------------
-WARNING  prueba:test_privacidad.py:45 Dato recibido diagnóstico=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 diagnóstico: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'diagnóstico': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar diagnóstico=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido diagnostico=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 diagnostico: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'diagnostico': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar diagnostico=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido dx=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 dx: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'dx': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar dx=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido cie10=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 cie10: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'cie10': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar cie10=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido cie-10=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 cie-10: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'cie-10': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar cie-10=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido cie_10=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 cie_10: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'cie_10': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar cie_10=[OCULTO]
-WARNING  prueba:test_privacidad.py:53 Valor sin nombre de campo: [OCULTO]
-ERROR    prueba:test_privacidad.py:57 Fallo sin nombre de campo
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 55, in _escribir_de_todas_las_formas
-    raise RuntimeError(f"fila con {valor}")
-RuntimeError: fila con [OCULTO]
-_______________ test_el_campo_no_llega_al_registro[tel\xe9fono] _______________
------------------------------- Captured log call ------------------------------
-WARNING  prueba:test_privacidad.py:45 Dato recibido teléfono=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 teléfono: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'teléfono': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar teléfono=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido telefono=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 telefono: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'telefono': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar telefono=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido celular=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 celular: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'celular': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar celular=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido tel=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 tel: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'tel': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar tel=[OCULTO]
-WARNING  prueba:test_privacidad.py:53 Valor sin nombre de campo: [OCULTO]
-ERROR    prueba:test_privacidad.py:57 Fallo sin nombre de campo
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 55, in _escribir_de_todas_las_formas
-    raise RuntimeError(f"fila con {valor}")
-RuntimeError: fila con [OCULTO]
-_________________ test_el_campo_no_llega_al_registro[correo] __________________
------------------------------- Captured log call ------------------------------
-WARNING  prueba:test_privacidad.py:45 Dato recibido correo electrónico=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 correo electrónico: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'correo electrónico': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar correo electrónico=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido correo electronico=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 correo electronico: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'correo electronico': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar correo electronico=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido correo=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 correo: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'correo': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar correo=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido email=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 email: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'email': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar email=[OCULTO]
-WARNING  prueba:test_privacidad.py:45 Dato recibido e-mail=[OCULTO]
-WARNING  prueba:test_privacidad.py:46 e-mail: [OCULTO], siguiente campo
-WARNING  prueba:test_privacidad.py:47 Cuerpo {'e-mail': [OCULTO]}
-ERROR    prueba:test_privacidad.py:51 Fallo al procesar
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 49, in _escribir_de_todas_las_formas
-    raise ValueError(f"No se pudo procesar {etiqueta}={valor}")
-ValueError: No se pudo procesar e-mail=[OCULTO]
-WARNING  prueba:test_privacidad.py:53 Valor sin nombre de campo: [OCULTO]
-ERROR    prueba:test_privacidad.py:57 Fallo sin nombre de campo
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\pruebas\test_privacidad.py", line 55, in _escribir_de_todas_las_formas
-    raise RuntimeError(f"fila con {valor}")
-RuntimeError: fila con [OCULTO]
-______________ test_la_base_antigua_quedo_cifrada_con_sus_datos _______________
----------------------------- Captured stderr setup ----------------------------
-Locked: /api/perfil
------------------------------ Captured log setup ------------------------------
-WARNING  django.request:log.py:283 Locked: /api/perfil
-___________________ test_rechaza_nombres_de_servidor_ajenos ___________________
----------------------------- Captured stderr call -----------------------------
-Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
-    response = self.process_request(request)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
-    host = request.get_host()
-           ^^^^^^^^^^^^^^^^^^
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\http\request.py", line 210, in get_host
-    raise DisallowedHost(msg)
-django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
------------------------------- Captured log call ------------------------------
-ERROR    django.security.DisallowedHost:log.py:283 Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
-Traceback (most recent call last):
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\core\handlers\exception.py", line 56, in inner
-    response = get_response(request)
-               ^^^^^^^^^^^^^^^^^^^^^
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\utils\deprecation.py", line 441, in __call__
-    response = self.process_request(request)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\middleware\common.py", line 48, in process_request
-    host = request.get_host()
-           ^^^^^^^^^^^^^^^^^^
-  File "E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\django\http\request.py", line 210, in get_host
-    raise DisallowedHost(msg)
-django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'malicioso.example'. You may need to add 'malicioso.example' to ALLOWED_HOSTS.
-_____________________ test_perfil_rechaza_datos_invalidos _____________________
----------------------------- Captured stderr call -----------------------------
-Bad Request: /api/perfil
------------------------------- Captured log call ------------------------------
-WARNING  django.request:log.py:283 Bad Request: /api/perfil
-__________________________ test_no_se_crea_dos_veces __________________________
----------------------------- Captured stderr call -----------------------------
-Conflict: /api/llave/crear
------------------------------- Captured log call ------------------------------
-WARNING  django.request:log.py:283 Conflict: /api/llave/crear
-________ test_contrasena_equivocada_no_abre_y_no_queda_en_el_registro _________
----------------------------- Captured stderr call -----------------------------
-Unauthorized: /api/llave/abrir
------------------------------- Captured log call ------------------------------
-WARNING  django.request:log.py:283 Unauthorized: /api/llave/abrir
-___________ test_bloquear_y_abrir_con_contrasena_o_con_recuperacion ___________
----------------------------- Captured stderr call -----------------------------
-Locked: /api/perfil
-Locked: /api/perfil
------------------------------- Captured log call ------------------------------
-WARNING  django.request:log.py:283 Locked: /api/perfil
-WARNING  django.request:log.py:283 Locked: /api/perfil
-___________________________ test_cambiar_contrasena ___________________________
----------------------------- Captured stderr call -----------------------------
-Bad Request: /api/llave/cambiar
------------------------------- Captured log call ------------------------------
-WARNING  django.request:log.py:283 Bad Request: /api/llave/cambiar
+============================== warnings summary ===============================
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx]
+  E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\openpyxl\reader\workbook.py:118: UserWarning: Print area cannot be set to Defined name: 'Formato Seguimiento'!$1:$57.
+    warn(f"Print area cannot be set to Defined name: {defn.value}.")
+
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Plantilla_Carga_Masiva_Sisvan_Cundinamarca_2026.xlsx]
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REGISTRO DIARIO CYD.xlsx]
+  E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Lib\site-packages\openpyxl\worksheet\_reader.py:329: UserWarning: Data Validation extension is not supported and will be removed
+    warn(msg)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ============================ slowest 10 durations =============================
-213.17s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls]
-85.64s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls]
-70.07s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx]
-56.42s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb]
-46.17s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls]
-37.79s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SIVISALA_NOTIFICACION_MENSUAL.xlsx]
-37.28s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REPORTE_DE__ITS.xls]
-36.23s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FORMATO MENSUAL INDIV- REPORTE MUNICIPIOS.xlsx]
-35.93s call     pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xls]
-35.48s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato_BAI_fiebre_amarilla_2026.xlsx]
-=========================== short test summary info ===========================
-PASSED pruebas/test_cifrado.py::test_contrasena_y_recuperacion_abren_la_misma_llave
-PASSED pruebas/test_cifrado.py::test_llave_incorrecta
-PASSED pruebas/test_cifrado.py::test_el_llavero_no_guarda_secretos_en_claro
-PASSED pruebas/test_cifrado.py::test_contrasena_corta_se_rechaza
-PASSED pruebas/test_cifrado.py::test_no_sobrescribe_un_llavero
-PASSED pruebas/test_cifrado.py::test_cambiar_contrasena_conserva_la_llave
-PASSED pruebas/test_cifrado.py::test_base_ilegible_sin_la_llave
-PASSED pruebas/test_cifrado.py::test_cifrar_base_existente_conserva_los_datos
-PASSED pruebas/test_cifrado.py::test_llavero_es_json_con_version
-PASSED pruebas/test_excel.py::test_escribe_y_relee
-PASSED pruebas/test_excel.py::test_pedidos_simultaneos_esperan_su_turno
-PASSED pruebas/test_excel.py::test_funciona_desde_otro_hilo
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[202 VINCULADO.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[BAI__2026_PS_NARI\xd1O.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CANCERES NARI\xd1O.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato BAI fiebre amarilla_Mod_ 26.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FORMATO MENSUAL INDIV- REPORTE MUNICIPIOS.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Formato_BAI_fiebre_amarilla_2026.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADORES_RESOLUCION_3280.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INFORME MENSUAL AUDITIVA Y VISUAL IPS.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[MATRIZ P Y D II  TRIMESTRE NARI\xd1O.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OK INFORME MENSUAL GESTANTES HTA-DIABETES IPS.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PACIENTES_NUEVOS-CRONICOS.xls]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PAI FA.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[PLANITLLA DE NOTIFICACION.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_inscripcionv1.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[plantilla_seguimientov2.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REGISTRO DIARIO CYD.xlsx]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[REPORTE_DE__ITS.xls]
-PASSED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SIVISALA_NOTIFICACION_MENSUAL.xlsx]
-PASSED pruebas/test_privacidad.py::test_hay_un_valor_de_prueba_por_campo_prohibido
-PASSED pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[contrase\xf1a]
-PASSED pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[clave de recuperaci\xf3n]
-PASSED pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[documento]
-PASSED pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[nombres]
-PASSED pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[diagn\xf3stico]
-PASSED pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[tel\xe9fono]
-PASSED pruebas/test_privacidad.py::test_el_campo_no_llega_al_registro[correo]
-PASSED pruebas/test_privacidad.py::test_lo_que_si_sirve_para_diagnosticar_se_conserva
-PASSED pruebas/test_privacidad.py::test_el_servidor_usa_el_filtro
-PASSED pruebas/test_servidor.py::test_la_base_antigua_quedo_cifrada_con_sus_datos
-PASSED pruebas/test_servidor.py::test_rechaza_nombres_de_servidor_ajenos
-PASSED pruebas/test_servidor.py::test_estado_responde_aun_bloqueada
-PASSED pruebas/test_servidor.py::test_perfil_se_guarda_y_se_recupera
-PASSED pruebas/test_servidor.py::test_perfil_rechaza_datos_invalidos
-PASSED pruebas/test_servidor.py::test_no_se_crea_dos_veces
-PASSED pruebas/test_servidor.py::test_contrasena_equivocada_no_abre_y_no_queda_en_el_registro
-PASSED pruebas/test_servidor.py::test_bloquear_y_abrir_con_contrasena_o_con_recuperacion
-PASSED pruebas/test_servidor.py::test_cambiar_contrasena
-PASSED pruebas/test_servidor.py::test_sin_permiso_de_escritura_usa_carpeta_del_usuario
-PASSED pruebas/test_servidor.py::test_ruta_desconocida_devuelve_las_pantallas
-PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsx]
-PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsm]
-PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xls]
-PASSED pruebas/test_verificacion.py::test_inventario_cuenta_todo[.xlsb]
-PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsx]
-PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsm]
-PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xls]
-PASSED pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsb]
-PASSED pruebas/test_verificacion.py::test_comparar_detecta_perdidas
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xlsx]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xlsm]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xls]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_contenido_cambiado_en_celda_no_escrita[.xlsb]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_lejos_de_lo_escrito[.xlsx]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_lejos_de_lo_escrito[.xlsm]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xlsx]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xlsm]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xls]
-PASSED pruebas/test_verificacion.py::test_celdas_detecta_formato_cambiado_en_una_vecina[.xlsb]
-PASSED pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xlsx]
-PASSED pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xlsm]
-PASSED pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xls]
-PASSED pruebas/test_verificacion.py::test_escribir_una_fecha_conserva_el_formato_de_la_plantilla[.xlsb]
-PASSED pruebas/test_verificacion.py::test_celda_combinada_que_no_es_la_primera_se_rechaza
-PASSED pruebas/test_verificacion.py::test_celda_bloqueada_se_rechaza_y_excel_se_cierra
-XFAIL pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OBSERVATORIO_VIH_NARI\xd1O.xls] - Hoja 'IDENTIFICACIÓN' protegida y sin celdas desbloqueadas: el administrador debe decidir cómo diligenciarla
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Anexo1.2 GIPF18 0Formato registro indV sala ERA.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[ASESORIA PRE PRUEBA VIH.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[demanda inducida cronicos e inasistentes de cronicos 2026.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_ADULTO_MAYOR.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_DE_PNF_2026.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_JOVEN_2026.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[KARDEX_TAMIZAJE.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Plantilla_Carga_Masiva_Sisvan_Cundinamarca_2026.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[SEGUIMIENTO_ETMIPLUS.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx]
-FAILED pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[CUNDINAMARCA REGISTRO DIARIO DIGITAL VF (MK XI).xlsm]
-============ 13 failed, 79 passed, 1 xfailed in 1809.75s (0:30:09) ============
-Duración: 30 min
+1794.33s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FO-SW-0003_PREVALIDADOR.xlsb]
+218.01s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[FSEGUIMIENTO GESTANTES - 15.xls]
+125.15s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NOTIFICADOS ITS NARI\xd1O.xls]
+80.07s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[Sistemas informacion TRIMESTRAL TB Cundinamarca 2026 NARI\xd1O cada 3 meses.xlsx]
+79.53s call     pruebas/test_regla_un_excel.py::test_varios_procesos_a_la_vez_no_fallan
+59.92s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OK INFORME MENSUAL GESTANTES HTA-DIABETES IPS.xlsx]
+52.38s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[NARI_O_ESTRUCTURA_GESTANTES.xlsx]
+33.44s call     pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[INDICADOR VIH-SIFILIS GESTACIONAL 2026.xls]
+31.94s call     pruebas/test_verificacion.py::test_llenar_conserva_todo[.xls]
+31.83s call     pruebas/test_verificacion.py::test_llenar_conserva_todo[.xlsb]
+=========== 98 passed, 1 xfailed, 4 warnings in 3392.08s (0:56:32) ============

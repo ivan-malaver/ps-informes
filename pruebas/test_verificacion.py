@@ -9,7 +9,7 @@ import pytest
 
 from nucleo.excel import excel, llenar_plantilla
 from nucleo.verificacion import ErrorDeIntegridad, comparar, inventario, verificar
-from nucleo.verificacion.celdas import _estilo_heredado, _leer_con_excel, comparar_celdas
+from nucleo.verificacion.celdas import _contenido_xml, _estilo_heredado, _leer_con_excel, comparar_celdas
 
 FORMATOS = {".xlsx": 51, ".xlsm": 52, ".xls": 56, ".xlsb": 50}  # FileFormat de Excel
 
@@ -126,6 +126,39 @@ def test_celda_ausente_hereda_formato_de_fila_luego_columna_luego_libro():
     assert _estilo_heredado("B5", filas, columnas, "libro") == "fila5"
     assert _estilo_heredado("B6", filas, columnas, "libro") == "colAC"
     assert _estilo_heredado("D6", filas, columnas, "libro") == "libro"
+
+
+def _libro_con_celdas(ruta, celdas_xml):
+    from openpyxl import Workbook
+    import re, zipfile
+    libro = Workbook()
+    libro.active["A1"] = 0
+    libro.save(ruta)
+    with zipfile.ZipFile(ruta) as z:
+        partes = {n: z.read(n) for n in z.namelist()}
+    hoja = partes["xl/worksheets/sheet1.xml"].decode()
+    partes["xl/worksheets/sheet1.xml"] = re.sub(r"<sheetData>.*</sheetData>|<sheetData/>",
+                                                f"<sheetData>{celdas_xml}</sheetData>", hoja, flags=re.S).encode()
+    with zipfile.ZipFile(ruta, "w") as z:
+        for n, datos in partes.items():
+            z.writestr(n, datos)
+
+
+def test_formula_compartida_reagrupada_por_excel_no_es_diferencia(tmp_path):
+    # Formato_BAI_fiebre_amarilla_2026: Excel movió la maestra del grupo J14:J22 a J15:J22 al guardar.
+    fila = '<row r="{0}"><c r="J{0}">{1}</c></row>'
+    antes = "".join(fila.format(n, '<f t="shared" ref="J14:J16" si="0">(H14/G14)*100</f>' if n == 14 else '<f t="shared" si="0"/>')
+                    for n in (14, 15, 16))
+    despues = fila.format(14, "<f>(H14/G14)*100</f>") + "".join(
+        fila.format(n, '<f t="shared" ref="J15:J16" si="0">(H15/G15)*100</f>' if n == 15 else '<f t="shared" si="0"/>')
+        for n in (15, 16))
+    cambiado = despues.replace('<c r="J16"><f t="shared" si="0"/>', '<c r="J16"><f>(H16/G16)*10</f>')
+    for nombre, celdas in {"a": antes, "b": despues, "c": cambiado}.items():
+        _libro_con_celdas(tmp_path / f"{nombre}.xlsx", celdas)
+    a, b, c = (_contenido_xml(tmp_path / f"{n}.xlsx")["Sheet"] for n in "abc")
+    assert a == b
+    assert a["J16"] == ("fórmula", "(H16/G16)*100", None)
+    assert c["J16"] != a["J16"]
 
 
 @pytest.mark.parametrize("ext", [".xls", ".xlsb"])

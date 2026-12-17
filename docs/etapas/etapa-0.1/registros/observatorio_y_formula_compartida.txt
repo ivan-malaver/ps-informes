@@ -1,0 +1,10 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: E:\03. DESPRENDIBLES- HOJA DE VIDA- CARRO- APT\10. TRABAJO - PUESTO DE SALUD\ps-informes
+configfile: pytest.ini
+collecting ... collected 36 items / 35 deselected / 1 selected
+
+pruebas/test_plantillas_reales.py::test_plantilla_se_conserva[OBSERVATORIO_VIH_NARI\xd1O.xls] PASSED [100%]
+
+====================== 1 passed, 35 deselected in 39.72s ======================

@@ -1,6 +1,6 @@
 # Etapa 0 — Quitar riesgos
 
-- **Estado:** pruebas de desarrollo terminadas. **Pendiente de aceptación en un equipo del puesto.** No se avanza a la etapa 1 hasta esa aceptación.
+- **Estado:** **aceptada.** El administrador aceptó el funcionamiento en el equipo del puesto el 2026-12-17.
 - **Fecha del informe:** 2026-12-16
 - **Equipo de pruebas:** portátil de desarrollo, Windows 11 Home 10.0.26300, Excel 16 (Microsoft 365), proyecto en disco USB externo (E:).
 
@@ -153,11 +153,11 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 
 ### 7.1 Decisiones del administrador
 
-- **OBSERVATORIO_VIH_NARIÑO.xls**: la hoja «IDENTIFICACIÓN» está protegida y no tiene ninguna celda desbloqueada. Hay tres opciones: conseguir la contraseña de la plantilla, pedir a la entidad una versión con las celdas de diligenciamiento desbloqueadas, o diligenciarla a mano. El programa nunca la desprotegerá por su cuenta.
+- **OBSERVATORIO_VIH_NARIÑO.xls (decisión abierta):** corrección del 2026-12-17. La hoja «IDENTIFICACIÓN» **sí** tiene celdas desbloqueadas: sus 6 campos, que ya vienen diligenciados. Las hojas de datos tienen 4.032, 1.476 y 360 celdas desbloqueadas. La prueba solo miraba la primera hoja y solo buscaba celdas vacías; ya se corrigió, y la plantilla pasa con 0 diferencias sin quitarle la protección. Las tres opciones y la recomendación están en `docs/requerimientos/inventario-formatos.md`. El programa nunca la desprotegerá por su cuenta.
 
 ### 7.2 Pruebas pendientes
 
-- **Aceptación en un equipo real del puesto** (sección 10): arranque, recorrido con clics dentro de la ventana, Excel del puesto, permisos y antivirus de ese equipo.
+- ~~Aceptación en un equipo real del puesto~~: aceptada por el administrador el 2026-12-17.
 - Comparar el formato celda por celda (fuente, relleno, bordes, formato de número) en las celdas escritas (etapa 4).
 
 ### 7.3 Pendientes técnicos ya conocidos (no son de la etapa 0)
@@ -178,13 +178,13 @@ Registro: `etapa-0/registros/prueba_ejecutable.txt`. Resultado: **19 de 19 OK.**
 | --- | --- |
 | Dependencias instaladas y registradas | Cumplido |
 | Angular y Django se comunican dentro del ejecutable | Cumplido |
-| El núcleo llena las plantillas reales sin perder elementos, en .xlsx, .xls, .xlsb y .xlsm | Cumplido (37 de 38; 1 para decisión) |
+| El núcleo llena las plantillas reales sin perder elementos, en .xlsx, .xls, .xlsb y .xlsm | Cumplido (38 de 38 desde la etapa 0.1; Observatorio VIH con decisión abierta sobre la forma de diligenciarlo) |
 | Los datos se guardan, sobreviven al cierre y se recuperan al reabrir | Cumplido |
 | Carpeta de datos fuera del programa y respaldo sin permisos | Cumplido |
 | Solo 127.0.0.1, sin acceso desde la red, puerto y procesos cerrados al salir | Cumplido |
 | Ejecutable con versión, commit y fecha identificables | Cumplido |
 | Errores, soluciones y resultados registrados | Cumplido (este informe) |
-| **Funciona en un equipo real del puesto** | **Pendiente** |
+| **Funciona en un equipo real del puesto** | **Cumplido** (aceptado por el administrador, 2026-12-17) |
 
 ## 9. Regla obligatoria: un Excel a la vez
 

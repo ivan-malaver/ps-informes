@@ -1,6 +1,6 @@
 # Requerimientos del Asistente de Informes PS — línea base
 
-- **Versión:** 1.0 (2026-12-16)
+- **Versión:** 1.1 (2026-12-17). Cambios frente a la 1.0: inventario de 42 documentos generados completos, reglas v4, TXT del 202 para Fénix, carpeta 5_PLANOS, Observatorio VIH y anexos A13 a A18.
 - **Origen:** documento de requerimientos entregado por Iván Malaver Fierro, revisado e integrado con la propuesta del 2026-12-16.
 - **Marcas:** las partes que corrigen el documento original llevan **[CORREGIDO]**; las que no estaban llevan **[ANEXO]**.
 
@@ -19,6 +19,7 @@ La plataforma es una herramienta de apoyo administrativo y de calidad del dato. 
 | Operador del consolidador **[CORREGIDO]** | La ESE, en sus propios equipos. La ESE es el prestador y la misma entidad que el puesto, así que **puede recibir datos nominales**. |
 | Intercambio | Paquetes ZIP firmados y cifrados con la llave pública del consolidador de la ESE. |
 | Distribución del puesto **[CORREGIDO]** | Las dos formas: carpeta portable en USB y también instalador de Windows (Inno Setup). Es el mismo programa. |
+| Forma de trabajo del puesto **[ANEXO]** | Aplicación de escritorio o portable que hace el trabajo mensual completo que hoy se hace conversando con un asistente de IA. Ver A15. |
 | Orden de construcción | Fase 1: piloto local en Nariño. Fase 2: consolidador con 3 puestos. |
 | Operación | El puesto funciona sin internet. El consolidador funciona con lo que haya recibido. |
 | Integraciones | Preparadas mediante la puerta de comunicación (API) documentada, pero no obligatorias en la primera versión. |
@@ -58,6 +59,9 @@ La plataforma es una herramienta de apoyo administrativo y de calidad del dato. 
 | RF-007 | Cruces entre fuentes | RIPS con historias, RIPS con agenda, laboratorios con atenciones, vacunación con actividad, semanal con mensual, formatos con base. Algunos cruces son alertas para revisión humana. |
 | RF-008 | Formatos | Plantilla oficial sin alterar, versión, receta (dónde va cada dato), reglas, fórmulas documentadas, controles, fecha, periodo, puesto e identificador de versión. |
 | RF-009 | Cierre de periodo | Estados: abierto → en validación → con novedades → listo para aprobación → aprobado → cerrado → reabierto. Al cerrar se conserva el resultado aprobado y cualquier cambio posterior queda registrado. |
+| RF-018 | Formatos completos **[ANEXO]** | Genera completos todos los documentos del inventario (`inventario-formatos.md`): plantilla llena y verificada, hoja de apoyo, marcas de color y pendientes. No se entregan borradores. |
+| RF-019 | Pendientes y preguntas **[ANEXO]** | Lo que falta para cumplir una regla (tipo de documento, COP, resultado o fecha de laboratorio, nivel educativo, tensión arterial) queda en una lista de pendientes. Cada pendiente tiene paciente, dato, formato afectado, fuente consultada y la pregunta en español. La línea afectada se genera con «sin dato» si la plataforma lo admite. Si el dato bloquea el archivo, por ejemplo el tipo de documento del 202, ese archivo no se genera y la app pregunta. Al llegar el dato, el archivo se regenera. |
+| RF-020 | Logs de plataformas **[ANEXO]** | Lee el log de cargue (Fénix, SIGIRES), lista los errores CA/CE/CD/WA por registro y campo, y propone la corrección según las reglas. Un error nuevo se registra como regla candidata para que el administrador la apruebe. |
 | RF-010 | Paquete hacia el consolidador | Manifiesto (identificador, puesto, periodo, versiones de programa, esquema y reglas, archivos, huellas, entrega anterior, tipo), formatos, indicadores, validaciones, firma. Cifrado con la llave pública del consolidador. |
 
 ## 5. Aplicación central (consolidador)
@@ -81,20 +85,21 @@ La plataforma es una herramienta de apoyo administrativo y de calidad del dato. 
   - Licencia por puesto: código del puesto + fecha de vencimiento.
   - El contenido se organiza en tres niveles: nacional → departamento → puesto. El administrador de una institución solo cambia su propio nivel.
 - **A2. Asistente para agregar formatos.** Se sube la plantilla vacía, el programa propone qué dato va en cada columna y el administrador confirma. Se guarda la huella de los encabezados: si la plantilla cambia, el programa avisa y no escribe nada.
-- **A3. Todos los formatos, no solo cinco.**
-  - En la carpeta del puesto hay unos 37 formatos, con distinta periodicidad (semanal, mensual, trimestral).
+- **A3. Todos los formatos, no solo cinco. [CORREGIDO en 1.1]**
+  - Son **42 documentos** (2 semanales, 35 mensuales, 4 trimestrales y 1 consolidado estadístico a pedido). La lista completa, con periodicidad, tipo de salida y notas, está en `inventario-formatos.md`. Todos se generan completos (RF-018).
   - Hay archivos para plataformas con estructura exacta: SIGIRES en TXT con `|` y cp1252, carga masiva de SISVAN y prevalidador .xlsb.
   - Hay formatos con criterio clínico (búsqueda activa institucional, indicadores 3280) que necesitan reglas programadas.
 - **A4. Lectura de RIPS en los dos formatos:** archivos de texto (hoy) y el formato de la Resolución 948 de 2026. Los dos llegan al mismo modelo interno.
 - **A5. Documentos Word:** memorandos, soportes e informes de aclaración, con plantillas Word.
-- **A6. Reglas del puesto como requisito y como pruebas de regresión** (`REGLAS_PS_NARINO.md` v3):
+- **A6. Reglas del puesto como requisito y como pruebas de regresión** (`REGLAS_PS_NARINO.md` **v4**, 2026-12-16):
   - marcas de color y hoja «APOYO (BORRAR ANTES DE ENVIAR)»;
   - fechas AAAA-MM-DD;
   - no perder listas desplegables ni hipervínculos;
   - archivos que Excel abre sin reparar;
-  - los 17 errores que ya ocurrieron.
+  - los **31** errores que ya ocurrieron (del 22 al 31 son nuevos en la v4);
+  - las reglas de archivos planos y de coherencia de Fénix y SIGIRES (sección 4 de las reglas), con la regla del campo 84 de A17.
 - **A7. Dos entregas distintas:**
-  - el ZIP para la Secretaría: carpetas MMMAAAA/1_INFORMES, 2_FORMATOS, 3_GERENCIALES y 4_PLANES, índice y rutas de 100 caracteres o menos;
+  - el ZIP para la Secretaría: carpetas MMMAAAA/1_INFORMES, 2_FORMATOS, 3_GERENCIALES, 4_PLANES y **5_PLANOS**, índice y rutas de 100 caracteres o menos;
   - el paquete cifrado para el consolidador de la ESE.
 - **A8. Fidelidad de Excel [CORREGIDO]:** las plantillas oficiales se escriben con xlwings sobre el Excel instalado. openpyxl solo se usa para revisar, porque pierde imágenes y algunas listas desplegables y no escribe .xls ni .xlsb. El consolidador también genera las plantillas oficiales en un equipo con Excel.
 - **A9. Licencias de librerías.** Todas deben permitir vender el producto:
@@ -105,6 +110,22 @@ La plataforma es una herramienta de apoyo administrativo y de calidad del dato. 
 - **A10. Cifrado local:** la base local con SQLCipher, más BitLocker To Go recomendado para la USB.
 - **A11. Certificado de firma de código** para el ejecutable y el instalador. Evita bloqueos del antivirus y tiene un costo anual que va en el precio.
 - **A12. Aspectos legales y comerciales:** registro ante la Dirección Nacional de Derecho de Autor, contrato de encargado del tratamiento cuando aplique, soporte y precios.
+- **A13. TXT del 202 para Fénix [ANEXO].**
+  - Se genera desde el 202 VINCULADO diligenciado de cada EPS, sin las 2 columnas vacías internas (K y L).
+  - Va en ANSI (Windows-1252) sin BOM, con separador `|`, saltos CRLF, 119 campos y consecutivo de 1 a N. Nombre `254830299025_DDMMAAAA.txt`, dentro de un zip del mismo nombre que lleva solo el TXT.
+  - Antes de entregar se valida contra la tabla de coherencia de las reglas v4. Si falla una regla CA, CE o CD, no se entrega.
+  - Se entrega con el libro de ajustes (valor anterior, valor nuevo y motivo) y la lista de pendientes.
+  - Referencia: el zip del radicado 18832 (Nueva EPS, 58 registros) se cargó con estado Exitoso, 0 rechazos y 17 alertas WA. Es la prueba P-025.
+  - La lógica del generador usado en el chat (`r202_txt.py`) se pasa al núcleo.
+- **A14. Observatorio VIH [ANEXO].** La plantilla tiene las hojas protegidas, pero las celdas de datos están desbloqueadas, y la app ya escribe en la original sin quitar la protección. Las tres opciones (llenado manual con plantilla alterna, desproteger y reproteger con la contraseña de la entidad, o pedir una versión desbloqueada) y la recomendación están en `inventario-formatos.md`. **Queda abierto hasta que el administrador decida.**
+- **A15. La aplicación hace el trabajo del asistente [ANEXO].**
+  - Hoy el trabajo mensual se hace conversando con un asistente de IA: leer historias, RIPS y agenda, cruzar, llenar, verificar, entregar y preguntar lo que falta. La aplicación hace ese mismo flujo en el equipo del puesto, sin internet.
+  - Cada decisión y cada regla que hoy se acuerda en el chat queda programada como regla con versión (A6 y RF-006). Las preguntas al usuario aparecen como pendientes en español (RF-019).
+  - La aplicación no depende de un servicio de IA en línea. Si algún día se agrega un asistente de IA opcional, no se le envían datos de pacientes sin anonimizar (Ley 1581), y su uso se decide aparte.
+  - Las herramientas del chat (`apply_multi.py` con LibreOffice, `integ.py`, `r202_txt.py`) son la referencia funcional. En la app, las plantillas se escriben con Excel (A8): LibreOffice cambió fórmulas en el formato de TB (error 23).
+- **A16. Productividad de médicos en .ods [ANEXO, decisión abierta].** El archivo de productividad llega en formato OpenDocument (.ods, el de LibreOffice). La app escribe con Excel, y Excel abre y guarda .ods, pero puede cambiar formatos o fórmulas. Opciones: (a) entregar en .xlsx si la Secretaría lo acepta; (b) mantener el .ods: Excel lo guarda y se verifica celda por celda contra el original, igual que los demás. Recomendación: preguntar a la Secretaría y, mientras tanto, entregar los dos, como en noviembre.
+- **A17. Campo 84 del 202 (TSH neonatal) [ANEXO].** En personas con 2 días de edad o más va `1845-01-01` (no aplica), no `1800-01-01`. Con `1800-01-01`, Fénix da la alerta WA «Si registra Fecha TSH Neonatal, la edad debe ser menor a 2 días» (radicado 18832, 1 caso). Hay que confirmarlo con el próximo cargue y luego llevarlo a las reglas v5.
+- **A18. Novedades en estudio [ANEXO].** Las correcciones que todavía se estudian en el chat entran al sistema como reglas candidatas (RF-020). Pasan a vigentes cuando el administrador las aprueba y quedan en el registro de cambios de las reglas.
 
 ## 7. Herramientas
 
@@ -132,15 +153,18 @@ Son las pruebas P-001 a P-020 del documento original:
 
 **[ANEXO]** Se suman:
 - **P-021:** los cinco formatos de noviembre de 2026 coinciden celda por celda con lo entregado.
-- **P-022:** ninguno de los 17 errores conocidos se repite.
+- **P-022:** ninguno de los 31 errores conocidos se repite.
 - **P-023:** un paquete de actualización sin firma válida es rechazado.
 - **P-024:** una plantilla con encabezados cambiados detiene la generación.
+- **P-025:** el TXT del 202 que genera la app para Nueva EPS de noviembre es idéntico byte a byte al del radicado 18832, y su validación da 0 errores CA/CE/CD.
+- **P-026:** con un dato bloqueante faltante (tipo de documento), el 202 de esa EPS no se genera y aparece el pendiente con la pregunta.
+- **P-027:** los 42 documentos del inventario se generan completos en un mes de prueba.
 
 ## 9. Fases
 
 | Fase | Alcance | Duración estimada (un desarrollador, unas 20 h por semana) |
 | --- | --- | --- |
-| 1 | Piloto local en Nariño: núcleo (lectores, base, carga por partes, huellas, versiones, revisión), cinco formatos, periodos con cierre, ZIP para la Secretaría, portable e instalador | 16 a 18 semanas |
+| 1 | Piloto local en Nariño: núcleo (lectores, base, carga por partes, huellas, versiones, revisión), formatos del inventario por prioridad (primero los cinco de noviembre, luego el 202 con su TXT y los demás), pendientes, periodos con cierre, ZIP para la Secretaría, portable e instalador | **Por recalcular** con el inventario de 42 documentos (la estimación de 16 a 18 semanas era para cinco formatos) |
 | 2 | Consolidador de la ESE con 3 puestos: paquetes firmados y cifrados, recepción, versiones, consolidación, centro de control; firma de actualizaciones y licencias | 14 a 16 semanas |
 | 3 | Más formatos, asistente para agregar formatos, RIPS en formato de la Resolución 948, Word | 10 a 14 semanas |
 

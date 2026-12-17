@@ -29,23 +29,25 @@ def _huella(ruta):
 
 
 def _celda_libre(ruta):
-    """Primera hoja visible y una celda donde escribir sin pisar nada de la plantilla.
+    """Una hoja visible y una celda donde escribir sin pisar nada de la plantilla.
 
-    Hoja sin proteger: dos filas debajo de lo usado. Hoja protegida: la primera celda vacía desbloqueada
-    (las celdas que la plantilla deja para diligenciar); None si no tiene ninguna.
+    Primera hoja sin proteger: dos filas debajo de lo usado. Si está protegida: la primera celda vacía desbloqueada
+    de las hojas visibles (las que la plantilla deja para diligenciar); None si ninguna hoja tiene.
     """
     with excel() as app:
         libro = app.books.open(str(ruta), update_links=False, read_only=True)
         try:
-            hoja = next(h for h in libro.sheets if h.api.Visible == -1)
-            usado = hoja.api.UsedRange
-            if not hoja.api.ProtectContents:
-                return hoja.name, f"A{usado.Row + usado.Rows.Count + 1}"
-            for c in usado.Cells:
-                primera_del_area = not c.MergeCells or c.MergeArea.Cells(1, 1).Address == c.Address
-                if not c.Locked and c.Formula == "" and primera_del_area:
-                    return hoja.name, c.Address.replace("$", "")
-            return hoja.name, None
+            visibles = [h for h in libro.sheets if h.api.Visible == -1]
+            usado = visibles[0].api.UsedRange
+            if not visibles[0].api.ProtectContents:
+                return visibles[0].name, f"A{usado.Row + usado.Rows.Count + 1}"
+            # OBSERVATORIO_VIH: la primera hoja solo trae campos ya diligenciados; las de datos están más adelante.
+            for hoja in visibles:
+                for c in hoja.api.UsedRange.Cells:
+                    primera_del_area = not c.MergeCells or c.MergeArea.Cells(1, 1).Address == c.Address
+                    if (not hoja.api.ProtectContents or not c.Locked) and c.Formula == "" and primera_del_area:
+                        return hoja.name, c.Address.replace("$", "")
+            return visibles[0].name, None
         finally:
             libro.close()
 

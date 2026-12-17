@@ -1,6 +1,6 @@
 # Fallos de la comparación celda por celda — diagnóstico (etapa 0.1)
 
-- **Estado:** en diagnóstico. **La etapa 0.1 no se cierra con fallos abiertos.**
+- **Estado:** **resuelto** (2026-12-17). Suite completa: 98 OK y 0 fallos (sección 5). Queda abierta la decisión sobre la forma de diligenciar OBSERVATORIO_VIH (`docs/requerimientos/inventario-formatos.md`).
 - **Corrida analizada:** suite completa del 2026-12-16, 15:00–15:30, commit `ec4a5ec`. Registro: `registros/pruebas_automaticas.txt`.
 - **Resultado:** 79 OK, 13 fallos y 1 caso para decisión (OBSERVATORIO_VIH.xls, hoja protegida sin celdas desbloqueadas). Los 13 fallos son de plantillas reales.
 
@@ -47,6 +47,8 @@ Opciones:
 
 Hasta que se decida, el generador sigue la opción (a).
 
+**Actualización 2026-12-17:** OBSERVATORIO_VIH no es un caso de celdas bloqueadas. Sus hojas de datos tienen las celdas de diligenciamiento desbloqueadas, y el xfail era un error de la prueba, ya corregido: la plantilla pasa con 0 diferencias. Las tres opciones para esta plantilla, con su recomendación, están en `docs/requerimientos/inventario-formatos.md`, y la decisión sigue abierta.
+
 ## 4. Corrida de verificación
 
 - **Corrida:** solo las 13 plantillas que fallaron, más las pruebas del libro de ejemplo y la prueba de varios procesos.
@@ -56,3 +58,12 @@ Hasta que se decida, el generador sigue la opción (a).
   - El filtro de la corrida también tomó 4 plantillas que ya pasaban (BAI, CANCERES, MATRIZ P Y D, NOTIFICADOS ITS): siguen pasando. OBSERVATORIO_VIH: caso para decisión (xfail).
   - Libro de ejemplo y regla «un Excel a la vez» (5 pruebas, incluida la de 3 procesos): todas pasan.
 - **Después:** suite completa de las 38 plantillas para el registro oficial de la etapa 0.1.
+
+## 5. Suite completa (registro oficial de la etapa 0.1)
+
+- **Primera corrida** (2026-12-17, sobre `179e0fd`): 96 OK, 1 fallo y 1 xfail.
+  - El fallo fue `Formato_BAI_fiebre_amarilla_2026.xlsx`, en `Consolidado!J15`. El texto de la fórmula `(H15/G15)*100` era igual antes y después; solo cambió el grupo de fórmula compartida (`J14:J22` pasó a `J15:J22`).
+  - Causa: Excel reagrupa las fórmulas compartidas al guardar, y la lectura del XML comparaba el grupo en vez del texto efectivo de cada celda. Falso positivo, la tercera causa después de los tipos A y B.
+  - Corrección: `_contenido_xml` expande cada fórmula compartida al texto de su celda (`Translator` de openpyxl). La prueba `test_formula_compartida_reagrupada_por_excel_no_es_diferencia` falla con el código anterior y pasa con el nuevo. También comprueba que una fórmula cambiada dentro del grupo sí se detecta.
+- **Segunda corrida** (2026-12-17, con la corrección): **98 OK, 0 fallos**, 1 xfail, 56 min. Registro: `registros/pruebas_automaticas.txt`.
+- **OBSERVATORIO_VIH:** el xfail de esa corrida viene de la prueba anterior, que ya estaba cargada cuando se corrigió. Con la prueba corregida (busca en todas las hojas visibles), la plantilla **pasa**. Registro: `registros/observatorio_y_formula_compartida.txt`.
