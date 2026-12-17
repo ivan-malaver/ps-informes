@@ -31,9 +31,11 @@ La asignación exacta de cada plantilla a A o B se confirma con la corrida de ve
 - **Causa:** la comparación leía `UsedRange.Formula` sin tener en cuenta la protección.
 - **Corrección aplicada:**
   - **.xlsx/.xlsm:** el contenido (fórmulas, textos y números) se lee del XML del archivo, donde las fórmulas ocultas sí están. Se comparan todas las celdas, también las de hojas protegidas. Ya no se usa `UsedRange.Formula`.
-  - **.xls/.xlsb:** se lee con Excel. Si la hoja no deja leer las fórmulas, se baja fila por fila y celda por celda. Las celdas cuya fórmula está oculta quedan anotadas como «fórmula oculta» y su fórmula no se compara.
-- **Por qué es aceptable lo que no se compara en binarios:** esas celdas están bloqueadas en una hoja protegida. `llenar_plantilla` nunca escribe en celdas bloqueadas, y Excel impide modificarlas, así que no pueden cambiar.
-- **Pendiente:** contar cuántas celdas «fórmula oculta» quedan sin comparar en PREVALIDADOR.xlsb y dejarlo en el informe.
+  - **.xls/.xlsb:** Excel guarda una copia .xlsm temporal y el contenido se lee de su XML, igual que en .xlsx. Se comparan todas las celdas; ninguna queda sin comparar.
+- **Dos intentos descartados** (commits `0ca9a19` y siguiente):
+  1. Bajar a fila y celda por COM cuando Excel no deja leer la fórmula: con PREVALIDADOR.xlsb pasó de 30 min sin terminar.
+  2. Partir en bloques: la hoja «Res4505» de PREVALIDADOR (A1:EH100010, 13,8 millones de celdas, protegida) intercala celdas con fórmula oculta y visibles en las 138 columnas. Ningún bloque es uniforme y la prueba pasó de 80 min sin terminar.
+- **Con la copia .xlsm:** PREVALIDADOR pasa en 2 min 35 s.
 
 ## Sobre «desproteger y reproteger» en el generador
 
