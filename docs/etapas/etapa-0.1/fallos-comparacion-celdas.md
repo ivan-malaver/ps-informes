@@ -50,5 +50,9 @@ Hasta que se decida, el generador sigue la opción (a).
 ## 4. Corrida de verificación
 
 - **Corrida:** solo las 13 plantillas que fallaron, más las pruebas del libro de ejemplo y la prueba de varios procesos.
-- **Resultado:** se anota aquí al terminar.
+- **Resultado** (2026-12-16, commit `b4d84f9`, 11 min 6 s; registro `registros/verificacion_13_plantillas.txt`):
+  - **13 de 13 con 0 diferencias.** Tipo A: Anexo1.2 ERA, ASESORIA PRE PRUEBA VIH, demanda inducida, KARDEX_DE_PNF, KARDEX_JOVEN, KARDEX_TAMIZAJE, NARI_O_ESTRUCTURA_GESTANTES, Plantilla_Carga_Masiva_Sisvan, SEGUIMIENTO_ETMIPLUS. Tipo B: KARDEX_DE_ADULTO_MAYOR, FO-SW-0003_PREVALIDADOR.xlsb, Sistemas informacion TRIMESTRAL TB, CUNDINAMARCA REGISTRO DIARIO .xlsm.
+  - **0 con diferencias.**
+  - El filtro de la corrida también tomó 4 plantillas que ya pasaban (BAI, CANCERES, MATRIZ P Y D, NOTIFICADOS ITS): siguen pasando. OBSERVATORIO_VIH: caso para decisión (xfail).
+  - Libro de ejemplo y regla «un Excel a la vez» (5 pruebas, incluida la de 3 procesos): todas pasan.
 - **Después:** suite completa de las 38 plantillas para el registro oficial de la etapa 0.1.
