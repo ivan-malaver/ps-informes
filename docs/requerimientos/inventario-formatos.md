@@ -59,7 +59,7 @@ Tipos de salida: **X** plantilla Excel oficial · **T** archivo plano para plata
 
 | # | Documento | Tipo | En la app | Nota |
 | --- | --- | --- | --- | --- |
-| 32 | Productividad de médicos | X (.ods y .xlsx) | Sí | **Decisión abierta sobre el .ods:** ver requerimientos, A16 |
+| 32 | Productividad de médicos | X (.ods) | Sí | Se mantiene el .ods: la app lo llena con Excel y lo verifica celda por celda (A16, decidido 2026-12-17) |
 | 33 | Comparativo RIPS vs historias vs productividad | I | Sí | |
 | 34 | Informe del mes de calidad del dato | I | Sí | Incluye lista de chequeo C01-C18, base de historias, cursos de vida, estado de formatos y pendientes |
 | 35 | Memorandos y cartas por rol + cuadro de errores por rol | W + I | Sí | |

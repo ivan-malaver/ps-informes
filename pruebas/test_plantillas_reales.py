@@ -16,7 +16,7 @@ from nucleo.verificacion import inventario
 
 PUESTO = Path(__file__).resolve().parents[2] / "BIBIANA RITS"
 CARPETA = Path(os.environ.get("PS_PLANTILLAS", PUESTO / "FORMATOS"))
-EXTENSIONES = {".xlsx", ".xls", ".xlsb", ".xlsm"}
+EXTENSIONES = {".xlsx", ".xls", ".xlsb", ".xlsm", ".ods"}
 PLANTILLAS = sorted(p for p in CARPETA.glob("*") if p.suffix.lower() in EXTENSIONES) if CARPETA.is_dir() else []
 # El único .xlsm (con macros) del puesto está en la carpeta de entregados.
 PLANTILLAS += sorted((PUESTO / "DOCUEMNTACION DILIGENCIADA Y ENVIADA").glob("*.xlsm"))
