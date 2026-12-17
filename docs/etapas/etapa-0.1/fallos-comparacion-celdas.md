@@ -1,7 +1,7 @@
 # Fallos de la comparación celda por celda — diagnóstico (etapa 0.1)
 
 - **Estado:** **resuelto** (2026-12-17). Suite completa: 98 OK y 0 fallos (sección 5). OBSERVATORIO_VIH se diligencia en la plantilla original tal como está (decisión del 2026-12-17).
-- **Corrida analizada:** suite completa del 2026-12-16, 15:00–15:30, commit `ec4a5ec`. Registro: `registros/pruebas_automaticas.txt`.
+- **Corrida analizada:** suite completa del 2026-12-16, 15:00–15:30, commit `b7e4f92`. Registro: `registros/pruebas_automaticas.txt`.
 - **Resultado:** 79 OK, 13 fallos y 1 caso para decisión (OBSERVATORIO_VIH.xls, hoja protegida sin celdas desbloqueadas). Los 13 fallos son de plantillas reales.
 
 ## Fallos por tipo
@@ -32,7 +32,7 @@ La asignación exacta de cada plantilla a A o B se confirma con la corrida de ve
 - **Corrección aplicada:**
   - **.xlsx/.xlsm:** el contenido (fórmulas, textos y números) se lee del XML del archivo, donde las fórmulas ocultas sí están. Se comparan todas las celdas, también las de hojas protegidas. Ya no se usa `UsedRange.Formula`.
   - **.xls/.xlsb:** Excel guarda una copia .xlsm temporal y el contenido se lee de su XML, igual que en .xlsx. Se comparan todas las celdas; ninguna queda sin comparar.
-- **Dos intentos descartados** (commits `0ca9a19` y siguiente):
+- **Dos intentos descartados** (commits `086ec2d` y siguiente):
   1. Bajar a fila y celda por COM cuando Excel no deja leer la fórmula: con PREVALIDADOR.xlsb pasó de 30 min sin terminar.
   2. Partir en bloques: la hoja «Res4505» de PREVALIDADOR (A1:EH100010, 13,8 millones de celdas, protegida) intercala celdas con fórmula oculta y visibles en las 138 columnas. Ningún bloque es uniforme y la prueba pasó de 80 min sin terminar.
 - **Con la copia .xlsm:** PREVALIDADOR pasa en 2 min 35 s.
@@ -52,7 +52,7 @@ Hasta que se decida, el generador sigue la opción (a).
 ## 4. Corrida de verificación
 
 - **Corrida:** solo las 13 plantillas que fallaron, más las pruebas del libro de ejemplo y la prueba de varios procesos.
-- **Resultado** (2026-12-16, commit `b4d84f9`, 11 min 6 s; registro `registros/verificacion_13_plantillas.txt`):
+- **Resultado** (2026-12-16, commit `15a870a`, 11 min 6 s; registro `registros/verificacion_13_plantillas.txt`):
   - **13 de 13 con 0 diferencias.** Tipo A: Anexo1.2 ERA, ASESORIA PRE PRUEBA VIH, demanda inducida, KARDEX_DE_PNF, KARDEX_JOVEN, KARDEX_TAMIZAJE, NARI_O_ESTRUCTURA_GESTANTES, Plantilla_Carga_Masiva_Sisvan, SEGUIMIENTO_ETMIPLUS. Tipo B: KARDEX_DE_ADULTO_MAYOR, FO-SW-0003_PREVALIDADOR.xlsb, Sistemas informacion TRIMESTRAL TB, CUNDINAMARCA REGISTRO DIARIO .xlsm.
   - **0 con diferencias.**
   - El filtro de la corrida también tomó 4 plantillas que ya pasaban (BAI, CANCERES, MATRIZ P Y D, NOTIFICADOS ITS): siguen pasando. OBSERVATORIO_VIH: caso para decisión (xfail).
@@ -61,7 +61,7 @@ Hasta que se decida, el generador sigue la opción (a).
 
 ## 5. Suite completa (registro oficial de la etapa 0.1)
 
-- **Primera corrida** (2026-12-17, sobre `179e0fd`): 96 OK, 1 fallo y 1 xfail.
+- **Primera corrida** (2026-12-17, sobre `77a9d28`): 96 OK, 1 fallo y 1 xfail.
   - El fallo fue `Formato_BAI_fiebre_amarilla_2026.xlsx`, en `Consolidado!J15`. El texto de la fórmula `(H15/G15)*100` era igual antes y después; solo cambió el grupo de fórmula compartida (`J14:J22` pasó a `J15:J22`).
   - Causa: Excel reagrupa las fórmulas compartidas al guardar, y la lectura del XML comparaba el grupo en vez del texto efectivo de cada celda. Falso positivo, la tercera causa después de los tipos A y B.
   - Corrección: `_contenido_xml` expande cada fórmula compartida al texto de su celda (`Translator` de openpyxl). La prueba `test_formula_compartida_reagrupada_por_excel_no_es_diferencia` falla con el código anterior y pasa con el nuevo. También comprueba que una fórmula cambiada dentro del grupo sí se detecta.
