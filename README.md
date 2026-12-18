@@ -53,7 +53,6 @@ La prueba con plantillas reales lee la carpeta del puesto indicada en la variabl
 
 ```powershell
 $env:PS_PUESTO = "E:\ruta\de\la\carpeta\del\puesto"
-uta\la\carpeta\del\puesto"
 ```
 
 **No lance en paralelo corridas que usen Excel** (dos `pytest`, o `pytest` mientras el programa genera formatos). La regla «un Excel a la vez» las pone en fila: no fallan, pero tardan más. Los límites de tiempo de las pruebas solo cuentan desde que Excel queda disponible; aun así, las mediciones de tiempo (por ejemplo `pruebas/resistencia_excel.py`) se corren solas.
