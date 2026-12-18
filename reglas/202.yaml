@@ -1,0 +1,188 @@
+# Reglas del 202 (Res. 202 de 2021) para el TXT de Fénix. Campos numerados como el anexo técnico: 0 a 118.
+# Las de coherencia vienen de los logs de Fénix de los radicados 18829 a 18832 (requerimientos v2.0, sección 5).
+# Marcas de valor: @fecha_real, rango:MIN:MAX, re:EXPRESION, distinto:VALOR (ver nucleo/reglas).
+# Edad: a la fecha de corte, que es la fecha del nombre del archivo (DDMMAAAA).
+version: 1
+reglas:
+
+# --- Estructura ---
+- codigo: R202-119-CAMPOS
+  forma: cantidad_campos
+  cantidad: 119
+  severidad: critico
+  mensaje: La línea no tiene los 119 campos del 202
+  correccion: Revisar que la fila tenga todas las columnas de la plantilla, sin las columnas vacías K y L
+  fuente: Res. 202 de 2021, anexo técnico 1
+- codigo: R202-LISTA
+  forma: lista
+  severidad: critico
+  mensaje: Hay valores que no están en la lista del prevalidador oficial
+  correccion: Usar un valor de la lista del prevalidador para cada campo marcado
+  fuente: FO-SW-0003_PREVALIDADOR.xlsb (versión 0.18)
+- codigo: R202-FILA-SIN-DATO-REAL
+  forma: fila_con_dato_real
+  desde: 14
+  severidad: critico
+  mensaje: La fila solo tiene comodines; Fénix rechaza una fila sin ningún dato real
+  correccion: Buscar en la historia al menos una medición con fecha (peso, talla, tensión o laboratorio)
+  fuente: log Fénix (error 25 de las reglas del puesto)
+
+# --- Salud bucal: campos 76 (fecha) y 102 (COP) ---
+- codigo: R202-COP-1800
+  forma: pareja
+  campos: [76, 102]
+  si: {76: "1800-01-01"}
+  entonces: {102: ["21"]}
+  severidad: error
+  mensaje: Con fecha de salud bucal 1800-01-01 (sin dato), el COP debe ser 21
+  correccion: Poner 21 en el campo 102
+  fuente: log Fénix 18829 a 18832
+- codigo: R202-COP-1845
+  forma: pareja
+  campos: [76, 102]
+  si: {76: "1845-01-01"}
+  entonces: {102: ["0"]}
+  severidad: error
+  mensaje: Con fecha de salud bucal 1845-01-01 (no aplica), el COP debe ser 0
+  correccion: Poner 0 en el campo 102
+  fuente: log Fénix 18829 a 18832
+- codigo: R202-COP-REAL
+  forma: pareja
+  campos: [76, 102]
+  si: {76: "@fecha_real"}
+  entonces: {102: ["re:\\d{12}"]}
+  severidad: error
+  mensaje: Con fecha real de salud bucal, el COP debe ser el real, de 12 dígitos
+  correccion: Tomar el COP del registro de odontología; si no está, preguntar al odontólogo
+  fuente: log Fénix 18829 a 18832
+- codigo: R202-COP-MENOR-6M
+  forma: edad
+  campos: [76, 102]
+  edad_meses: [0, 5]
+  entonces: {76: ["1845-01-01"], 102: ["0"]}
+  severidad: error
+  mensaje: En menores de 6 meses la salud bucal no aplica (76 = 1845-01-01 y 102 = 0)
+  correccion: Poner 1845-01-01 en el campo 76 y 0 en el 102
+  fuente: log Fénix 18829 a 18832
+
+# --- Laboratorios: fecha de toma y resultado ---
+# Glicemia (105/57), LDL (72/92), HDL (111/95), triglicéridos (118/98), creatinina (106/107)
+- {codigo: R202-LAB-105-REAL, forma: pareja, campos: [105, 57], si: {105: "@fecha_real"}, entonces: {57: ["rango:0.0001:100000"]}, severidad: error, mensaje: "Glicemia con fecha real exige el resultado real", correccion: "Tomar el resultado de la historia o del laboratorio; si no está, preguntarlo", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-105-1800, forma: pareja, campos: [105, 57], si: {105: "1800-01-01"}, entonces: {57: ["998"]}, severidad: error, mensaje: "Glicemia con fecha 1800-01-01 (sin dato) exige resultado 998", correccion: "Poner 998 en el campo 57", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-105-1845, forma: pareja, campos: [105, 57], si: {105: "1845-01-01"}, entonces: {57: ["0"]}, severidad: error, mensaje: "Glicemia con fecha 1845-01-01 (no aplica) exige resultado 0", correccion: "Poner 0 en el campo 57", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-72-REAL, forma: pareja, campos: [72, 92], si: {72: "@fecha_real"}, entonces: {92: ["rango:0.0001:100000"]}, severidad: error, mensaje: "LDL con fecha real exige el resultado real", correccion: "Tomar el resultado de la historia o del laboratorio; si no está, preguntarlo", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-72-1800, forma: pareja, campos: [72, 92], si: {72: "1800-01-01"}, entonces: {92: ["998"]}, severidad: error, mensaje: "LDL con fecha 1800-01-01 (sin dato) exige resultado 998", correccion: "Poner 998 en el campo 92", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-72-1845, forma: pareja, campos: [72, 92], si: {72: "1845-01-01"}, entonces: {92: ["0"]}, severidad: error, mensaje: "LDL con fecha 1845-01-01 (no aplica) exige resultado 0", correccion: "Poner 0 en el campo 92", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-111-REAL, forma: pareja, campos: [111, 95], si: {111: "@fecha_real"}, entonces: {95: ["rango:0.0001:100000"]}, severidad: error, mensaje: "HDL con fecha real exige el resultado real", correccion: "Tomar el resultado de la historia o del laboratorio; si no está, preguntarlo", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-111-1800, forma: pareja, campos: [111, 95], si: {111: "1800-01-01"}, entonces: {95: ["998"]}, severidad: error, mensaje: "HDL con fecha 1800-01-01 (sin dato) exige resultado 998", correccion: "Poner 998 en el campo 95", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-111-1845, forma: pareja, campos: [111, 95], si: {111: "1845-01-01"}, entonces: {95: ["0"]}, severidad: error, mensaje: "HDL con fecha 1845-01-01 (no aplica) exige resultado 0", correccion: "Poner 0 en el campo 95", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-118-REAL, forma: pareja, campos: [118, 98], si: {118: "@fecha_real"}, entonces: {98: ["rango:0.0001:100000"]}, severidad: error, mensaje: "Triglicéridos con fecha real exige el resultado real", correccion: "Tomar el resultado de la historia o del laboratorio; si no está, preguntarlo", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-118-1800, forma: pareja, campos: [118, 98], si: {118: "1800-01-01"}, entonces: {98: ["998"]}, severidad: error, mensaje: "Triglicéridos con fecha 1800-01-01 (sin dato) exige resultado 998", correccion: "Poner 998 en el campo 98", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-118-1845, forma: pareja, campos: [118, 98], si: {118: "1845-01-01"}, entonces: {98: ["0"]}, severidad: error, mensaje: "Triglicéridos con fecha 1845-01-01 (no aplica) exige resultado 0", correccion: "Poner 0 en el campo 98", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-106-REAL, forma: pareja, campos: [106, 107], si: {106: "@fecha_real"}, entonces: {107: ["rango:0.0001:100000"]}, severidad: error, mensaje: "Creatinina con fecha real exige el resultado real", correccion: "Tomar el resultado de la historia o del laboratorio; si no está, preguntarlo", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-106-1800, forma: pareja, campos: [106, 107], si: {106: "1800-01-01"}, entonces: {107: ["998"]}, severidad: error, mensaje: "Creatinina con fecha 1800-01-01 (sin dato) exige resultado 998", correccion: "Poner 998 en el campo 107", fuente: "log Fénix 18829 a 18832"}
+- {codigo: R202-LAB-106-1845, forma: pareja, campos: [106, 107], si: {106: "1845-01-01"}, entonces: {107: ["0"]}, severidad: error, mensaje: "Creatinina con fecha 1845-01-01 (no aplica) exige resultado 0", correccion: "Poner 0 en el campo 107", fuente: "log Fénix 18829 a 18832"}
+
+# --- Hemoglobina: 103 (fecha) y 104 (resultado) ---
+- codigo: R202-HB-RANGO
+  forma: rango
+  campos: [103, 104]
+  si: {103: "@fecha_real"}
+  entonces: {104: ["rango:1.5:20"]}
+  severidad: error
+  mensaje: Con fecha real de hemoglobina, el resultado debe estar entre 1,5 y 20
+  correccion: Revisar el resultado en la historia o el laboratorio (g/dL)
+  fuente: log Fénix 18829 a 18832
+- codigo: R202-HB-SIN-FECHA
+  forma: pareja
+  campos: [103, 104]
+  si: {103: "re:18\\d\\d-01-01"}
+  entonces: {104: ["0"]}
+  severidad: error
+  mensaje: Sin fecha de hemoglobina, el resultado debe ser 0
+  correccion: Poner 0 en el campo 104
+  fuente: log Fénix 18829 a 18832
+
+# --- Cuello uterino: 86 a 90 ---
+- codigo: R202-CUELLO-21
+  forma: pareja
+  campos: [86, 88, 89, 90]
+  si: {86: "21"}
+  entonces: {88: ["21"], 89: ["0"], 90: ["0"]}
+  severidad: error
+  mensaje: Sin tamizaje de cuello uterino (86 = 21), los campos 88, 89 y 90 deben ser 21, 0 y 0
+  correccion: Poner 21 en el 88, 0 en el 89 y 0 en el 90
+  fuente: log Fénix 18829 a 18832
+
+# --- Gestación ---
+- codigo: R202-NO-GESTANTE
+  forma: pareja
+  campos: [14, 49]
+  si: {14: "2"}
+  entonces: {49: ["1800-01-01"]}
+  severidad: error
+  mensaje: Si no es gestante (14 = 2), la fecha de parto o cesárea (49) debe ser 1800-01-01
+  correccion: Poner 1800-01-01 en el campo 49
+  fuente: log Fénix 18829 a 18832
+
+# --- Niños de 0 a 7 años: escala de desarrollo, 43 a 46 ---
+- codigo: R202-NINOS-0-7
+  forma: edad
+  campos: [43, 44, 45, 46]
+  edad_anios: [0, 7]
+  entonces: {43: ["distinto:0"], 44: ["distinto:0"], 45: ["distinto:0"], 46: ["distinto:0"]}
+  severidad: error
+  mensaje: En niños de 0 a 7 años la escala de desarrollo no puede ir en 0; sin resultado va 21
+  correccion: Poner el resultado de la escala o 21 si no se aplicó
+  fuente: log Fénix 18829 a 18832
+
+# --- Colonoscopia: 36 (resultado) y 66 (fecha), solo de 50 a 75 años ---
+- codigo: R202-COLONOSCOPIA-EDAD
+  forma: edad
+  campos: [36, 66]
+  edad_anios: [0, 49]
+  entonces: {66: ["re:18\\d\\d-01-01"]}
+  severidad: error
+  mensaje: La colonoscopia de tamizaje solo se reporta de 50 a 75 años (edad a la fecha del archivo)
+  correccion: Poner 1845-01-01 en el campo 66 y 0 en el 36
+  fuente: log Fénix 18829 a 18832
+- codigo: R202-COLONOSCOPIA-EDAD-MAYOR
+  forma: edad
+  campos: [36, 66]
+  edad_anios: [76, 200]
+  entonces: {66: ["re:18\\d\\d-01-01"]}
+  severidad: error
+  mensaje: La colonoscopia de tamizaje solo se reporta de 50 a 75 años (edad a la fecha del archivo)
+  correccion: Poner 1845-01-01 en el campo 66 y 0 en el 36
+  fuente: log Fénix 18829 a 18832
+
+# --- TSH neonatal: 84 (fecha) y 85 (resultado). Requerimientos v2.0, sección 5 ---
+- codigo: R202-TSH-2-DIAS
+  forma: edad
+  campos: [84, 85]
+  edad_dias: [2, 100000]
+  entonces: {84: ["1845-01-01"], 85: ["0"]}
+  severidad: error
+  mensaje: Con 2 días de edad o más, la TSH neonatal no aplica (84 = 1845-01-01 y 85 = 0)
+  correccion: Poner 1845-01-01 en el campo 84 y 0 en el 85
+  fuente: log Fénix 18832 (registro 6)
+- codigo: R202-TSH-SIN-DATO
+  forma: edad
+  campos: [84, 85]
+  edad_dias: [0, 1]
+  si: {84: "1800-01-01"}
+  entonces: {85: ["21"]}
+  severidad: error
+  mensaje: En menores de 2 días sin dato de TSH (84 = 1800-01-01), el resultado debe ser 21
+  correccion: Poner 21 en el campo 85
+  fuente: Res. 202 de 2021, anexo técnico 1, campos 84 y 85
+- codigo: R202-TSH-REAL
+  forma: edad
+  campos: [84, 85]
+  edad_dias: [0, 1]
+  si: {84: "@fecha_real"}
+  entonces: {85: ["4", "5"]}
+  severidad: error
+  mensaje: En menores de 2 días con fecha real de TSH, el resultado debe ser 4 (alterado) o 5 (normal)
+  correccion: Tomar el resultado de la TSH de la historia
+  fuente: Res. 202 de 2021, anexo técnico 1, campos 84 y 85
