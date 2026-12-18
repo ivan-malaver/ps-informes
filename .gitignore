@@ -15,3 +15,6 @@ build/
 datos/
 salidas/
 *.sqlite3
+
+# Espacio de trabajo de los planes (registro de avance), no se versiona
+.superpowers/
