@@ -1,7 +1,7 @@
 """Llena una copia de cada plantilla oficial y comprueba que no se pierde nada.
 
-Las plantillas se leen desde fuera del repositorio (pueden tener datos reales): variable PS_PLANTILLAS,
-o por defecto la carpeta de formatos del puesto. Si no existe, la prueba se omite.
+Las plantillas se leen desde fuera del repositorio (pueden tener datos reales): carpeta del puesto en la variable
+PS_PUESTO (lee su FORMATOS y el .xlsm de entregados) o carpeta de plantillas en PS_PLANTILLAS. Sin ninguna, se omite.
 """
 
 import hashlib
@@ -14,12 +14,13 @@ from openpyxl import load_workbook
 from nucleo.excel import excel, llenar_plantilla
 from nucleo.verificacion import inventario
 
-PUESTO = Path(__file__).resolve().parents[2] / "BIBIANA RITS"
-CARPETA = Path(os.environ.get("PS_PLANTILLAS", PUESTO / "FORMATOS"))
+# Carpeta del puesto fuera del repositorio (el repositorio es público: ningún nombre de carpeta del puesto en el código).
+PUESTO = Path(os.environ["PS_PUESTO"]) if "PS_PUESTO" in os.environ else None
+CARPETA = Path(os.environ["PS_PLANTILLAS"]) if "PS_PLANTILLAS" in os.environ else PUESTO and PUESTO / "FORMATOS"
 EXTENSIONES = {".xlsx", ".xls", ".xlsb", ".xlsm", ".ods"}
-PLANTILLAS = sorted(p for p in CARPETA.glob("*") if p.suffix.lower() in EXTENSIONES) if CARPETA.is_dir() else []
-# El único .xlsm (con macros) del puesto está en la carpeta de entregados.
-PLANTILLAS += sorted((PUESTO / "DOCUEMNTACION DILIGENCIADA Y ENVIADA").glob("*.xlsm"))
+PLANTILLAS = sorted(p for p in CARPETA.glob("*") if p.suffix.lower() in EXTENSIONES) if CARPETA and CARPETA.is_dir() else []
+if PUESTO:  # el único .xlsm (con macros) del puesto está en la carpeta de entregados
+    PLANTILLAS += sorted((PUESTO / "DOCUEMNTACION DILIGENCIADA Y ENVIADA").glob("*.xlsm"))
 MARCA = "PRUEBA-ETAPA-0"
 TOLERANCIA_ANCHO = 0.1  # Excel ajusta los anchos a su cuadrícula de píxeles al guardar (diferencias de ~0,03)
 
@@ -83,7 +84,7 @@ def _iguales_salvo_redondeo(antes, despues):
     assert antes.keys() == despues.keys()
 
 
-@pytest.mark.skipif(not PLANTILLAS, reason=f"No hay plantillas en {CARPETA}")
+@pytest.mark.skipif(not PLANTILLAS, reason=f"Sin plantillas reales: defina PS_PUESTO o PS_PLANTILLAS (carpeta actual: {CARPETA})")
 @pytest.mark.parametrize("plantilla", PLANTILLAS, ids=lambda p: p.name)
 def test_plantilla_se_conserva(plantilla, tmp_path):
     huella_original = _huella(plantilla)
