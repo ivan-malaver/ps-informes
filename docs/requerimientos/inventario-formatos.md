@@ -4,6 +4,7 @@
 - **Origen:** entrega de noviembre de 2026, plantillas recibidas el 2026-12-01 (`FORMATOS/`) y `REGLAS_PS_NARINO.md` v4.
 - **Alcance:** la aplicación genera **completos** todos los documentos marcados «Sí». Completos quiere decir: plantilla oficial llena, verificada celda por celda, con la hoja de apoyo, las marcas de color y la lista de pendientes. No basta con un borrador.
 - **Total:** 42 documentos. Hay 2 semanales, 35 mensuales y 4 trimestrales. A eso se suma 1 consolidado estadístico con corte trimestral, semestral y anual.
+- **Plantillas (2026-12-18):** 35 archivos recibidos, 33 plantillas de entrega entre ellos y 34 en el catálogo con la del BAI por evento. La prueba de fidelidad usa 36 archivos. El detalle está en `requerimientos.md`, sección 6.
 
 Tipos de salida: **X** plantilla Excel oficial · **T** archivo plano para plataforma · **W** documento Word · **I** informe o libro propio de la aplicación.
 
