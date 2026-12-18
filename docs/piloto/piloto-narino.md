@@ -3,7 +3,7 @@
 - **Puesto:** Puesto de Salud Nariño · código de habilitación 254830299025 · ESE Hospital Universitario de La Samaritana.
 - **Versión desplegada:** 0.2.0, commit `9436120`, compilada el 2026-12-17 19:08 (Django 6.1.4, Angular 21.2.27). Es la primera versión con la base local cifrada y reemplaza a la 0.1.0 (sin cifrado, solo para validar).
 - **Forma:** carpeta portable `PILOTO_PS_NARINO\Informes_PS\` (simula la USB del puesto). Los datos quedan en `PILOTO_PS_NARINO\Informes_PS_datos\`, al lado del programa.
-- **Fecha de despliegue:** 2026-12-17.
+- **Fecha de despliegue:** 2026-12-17. Actualizado el mismo día con el commit `ff786dc` (pantallas en una sola vista, menú lateral y colores de La Samaritana; mismo núcleo, los datos y la contraseña se conservan).
 
 ## Qué se prueba en esta fase del piloto
 
