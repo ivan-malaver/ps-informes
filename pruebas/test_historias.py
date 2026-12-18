@@ -12,7 +12,7 @@ from nucleo.historias import Diagnostico, analizar_texto, leer_historias
 
 ENCABEZADO = """\
                  Hospital Universitario De La Samaritana Nº Historia Clínica 1000000001
-                                                    Fecha de Registro: 15/10/2026 15:00
+                                                    Fecha de Registro: {fecha} 15:00
                     Historia Clinica Consulta Externa
                                                     Folio:                   2
                     MEDICINA GENERAL CONSULTA EXTERNA
@@ -80,9 +80,9 @@ DX_PARTIDO = "FB56.2_M79.MIALGIA                                            Ppal
 
 
 def _texto(documento="1000000001", fecha="15/10/2026", diagnostico=DX_SIMPLE):
-    return (ENCABEZADO.format(pagina=1) + PAGINA_1.format(documento=documento, fecha=fecha)
-            + ENCABEZADO.format(pagina=2) + PAGINA_2.format(diagnostico=diagnostico)
-            + ENCABEZADO.format(pagina=3) + PAGINA_3)
+    return (ENCABEZADO.format(pagina=1, fecha=fecha) + PAGINA_1.format(documento=documento, fecha=fecha)
+            + ENCABEZADO.format(pagina=2, fecha=fecha) + PAGINA_2.format(diagnostico=diagnostico)
+            + ENCABEZADO.format(pagina=3, fecha=fecha) + PAGINA_3)
 
 
 def test_identidad_y_signos():
@@ -186,7 +186,7 @@ def test_octubre_real(puesto):
 
     causas, comparadas = collections.Counter(), 0
     for h in lectura.historias:
-        fila = esperado.get((h.documento, h.fecha_ingreso))
+        fila = esperado.get((h.documento, h.fecha_atencion))
         if fila is None:
             continue
         comparadas += 1
@@ -275,3 +275,33 @@ def test_tension_sentado_sin_barra_no_supone_diastolica():
     cronicos = "    Tensiones: A los 5 Min: Acostado: Sentado: 170 Ambos Brazos: 100\n"
     h = analizar_texto(_texto().replace(SIGNOS, cronicos), "1000000001.pdf")
     assert (h.tas, h.tad) == (170, None)
+
+
+def test_fecha_de_atencion_es_la_de_registro():
+    # El ingreso se abrió en agosto y la atención (folio) se registró el 2 de octubre: cuenta como atención de octubre.
+    texto = (_texto().replace("Fecha de Registro: 15/10/2026 15:00", "Fecha de Registro: 02/10/2026 8:00")
+             .replace("Fecha de Ingreso: 15/10/2026 14:28", "Fecha de Ingreso: 25/08/2026 9:04"))
+    h = analizar_texto(texto, "1000000001.pdf")
+    assert (h.fecha_atencion, h.hora_atencion) == ("2026-10-02", "8:00")
+    assert (h.fecha_ingreso, h.hora_ingreso) == ("2026-08-25", "9:04")
+
+
+def test_atencion_de_octubre_con_ingreso_anterior_no_se_excluye(tmp_path, monkeypatch):
+    texto = (_texto().replace("Fecha de Registro: 15/10/2026 15:00", "Fecha de Registro: 02/10/2026 8:00")
+             .replace("Fecha de Ingreso: 15/10/2026 14:28", "Fecha de Ingreso: 25/08/2026 9:04"))
+    (tmp_path / "1000000001.pdf").write_bytes(b"%PDF-1.4")
+    monkeypatch.setattr(historias, "extraer_texto", lambda pdf: texto)
+    lectura = leer_historias(tmp_path, 2026, 10)
+    assert [h.fecha_atencion for h in lectura.historias] == ["2026-10-02"] and lectura.excluidas == []
+
+
+def test_no_guarda_texto_clinico_libre():
+    # Motivo de consulta, enfermedad actual, examen físico, análisis y medicamentos no se guardan en la Historia.
+    # Sí se guardan los resultados de apoyo diagnóstico con su fecha, porque los formatos piden laboratorios.
+    from dataclasses import asdict
+    texto = (_texto().replace('"texto libre de prueba"', '"MOTIVO SECRETO"')
+             .replace("cabeza: normocéfalo", "EXAMEN SECRETO")
+             .replace("   texto libre de prueba\n", "   ANALISIS SECRETO\n"))
+    guardado = repr(asdict(analizar_texto(texto, "1000000001.pdf")))
+    for secreto in ("MOTIVO SECRETO", "EXAMEN SECRETO", "ANALISIS SECRETO", "METRONIDAZOL"):
+        assert secreto not in guardado

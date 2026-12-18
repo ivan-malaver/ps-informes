@@ -20,7 +20,7 @@ def _us(documento, sexo="F", entidad="EPSS05", tipo_usuario="2", nombres=("PRUEB
 
 def _hc(documento, fecha, sexo="F", nombre="ANA PRUEBA UNO"):
     return Historia(archivo=f"{documento}.pdf", documento=documento, nombre=nombre, sexo=sexo, nacimiento="1996-02-25",
-                    fecha_ingreso=fecha, edad_anios=30, diagnosticos=[Diagnostico("GA0Z", "N76.8", "X", True)])
+                    fecha_ingreso=fecha, fecha_atencion=fecha, edad_anios=30, diagnosticos=[Diagnostico("GA0Z", "N76.8", "X", True)])
 
 
 def _base(ac, us, hcs, ap=()):
@@ -41,7 +41,7 @@ def test_dos_consultas_misma_persona():
     hcs = [_hc("1000000001", "2026-10-10"), _hc("1000000001", "2026-10-20")]
     base = _base([_ac("1000000001", "2026-10-20"), _ac("1000000001", "2026-10-10")], [_us("1000000001")], hcs)
     assert len(base.personas) == 1
-    assert [a.historia.fecha_ingreso for a in base.personas[0].atenciones] == ["2026-10-10", "2026-10-20"]
+    assert [a.historia.fecha_atencion for a in base.personas[0].atenciones] == ["2026-10-10", "2026-10-20"]
 
 
 def test_historia_usada_una_vez():
@@ -105,9 +105,15 @@ def test_octubre_real(puesto):
     assert sum(len(p.atenciones) for p in base.personas) == 161   # consultas de medicina general
     assert conteo["urgencias"] == 37
     assert conteo["otro_mes"] == 2
-    # Diferencias con el comparativo, explicadas en docs/fase-1/registros/base_octubre.txt: esta carpeta tiene 145
-    # historias (el comparativo usó 146) y la app reporta como "fecha distinta" todo par RIPS-historia del mismo
-    # paciente con fechas diferentes; el comparativo emparejó uno de los dos casos y dejó el otro sin cruzar.
-    assert conteo["fecha_distinta"] == 2
     assert conteo["historia_sin_rips"] == 3
-    assert conteo["facturada_sin_historia"] == 19
+    assert conteo["facturada_sin_historia"] == 18
+    # El comparativo marcó 1 caso de fecha distinta; la app marca 2 porque también reporta un paciente cuya historia
+    # del 14 no se emparejó con su RIPS del 22 (detalle en docs/fase-1/registros/base_octubre.txt).
+    assert conteo["fecha_distinta"] == 2
+
+
+def test_cruza_por_fecha_de_atencion_no_de_ingreso():
+    hc = _hc("1000000001", "2026-10-02")
+    hc.fecha_ingreso = "2026-08-25"  # ingreso abierto antes; la atención es la del registro
+    base = _base([_ac("1000000001", "2026-10-02")], [_us("1000000001")], [hc])
+    assert base.personas[0].atenciones[0].historia is hc and base.hallazgos == []

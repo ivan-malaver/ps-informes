@@ -43,6 +43,9 @@ class Historia:
     nacimiento: str = ""
     fecha_ingreso: str = ""
     hora_ingreso: str = ""
+    # Día de la atención: la "Fecha de Registro" del folio. El ingreso puede haberse abierto meses antes.
+    fecha_atencion: str = ""
+    hora_atencion: str = ""
     edad_anios: int | None = None
     telefono: str = ""
     direccion: str = ""
@@ -153,6 +156,7 @@ def _resultados(lineas: list[str]) -> list[tuple[str, str]]:
 
 
 def analizar_texto(texto: str, archivo: str) -> Historia:
+    registro_folio = re.search(r"Fecha de Registro:\s*(\d{1,2}/\d{1,2}/\d{4})\s+(\d{1,2}:\d{2})", texto)  # está en el encabezado
     lineas = [linea for linea in texto.splitlines() if not _ENCABEZADO.search(linea)]
     limpio = "\n".join(lineas)
     talla = _numero(_campo(limpio, r"Talla(?: metros)?:\s*([\d.,]+)"))
@@ -168,6 +172,8 @@ def analizar_texto(texto: str, archivo: str) -> Historia:
         nacimiento=_iso(_campo(limpio, r"Fecha Nacimiento:\s*(\d{1,2}/\d{1,2}/\d{4})")),
         fecha_ingreso=_iso(ingreso[1]) if ingreso else "",
         hora_ingreso=ingreso[2] if ingreso else "",
+        fecha_atencion=_iso((registro_folio or ingreso)[1]) if (registro_folio or ingreso) else "",
+        hora_atencion=(registro_folio or ingreso)[2] if (registro_folio or ingreso) else "",
         edad_anios=_entero(_campo(limpio, r"Edad:\s*(\d+)\s*A")),
         telefono=_campo(limpio, r"^\s*Tel.fono:\s*(.*?)\s*Direcci.n Residencia:"),
         direccion=_campo(limpio, r"Direcci.n Residencia:\s*(.*?)\s*Cama:"),
@@ -227,13 +233,13 @@ def leer_historias(origen: Path, anio: int, mes: int) -> LecturaHistorias:
         documento_archivo = re.match(r"\d*", Path(nombre).stem)[0]
         if documento_archivo and documento_archivo != historia.documento:
             motivo = "Nombre de archivo distinto al documento"
-        elif not historia.fecha_ingreso.startswith(prefijo_mes):
+        elif not historia.fecha_atencion.startswith(prefijo_mes):
             motivo = "Fuera del mes"
-        elif (historia.documento, historia.fecha_ingreso) in vistas:
+        elif (historia.documento, historia.fecha_atencion) in vistas:
             motivo = "Duplicada"
         if motivo:
-            lectura.excluidas.append(Excluida(nombre, historia.documento, historia.fecha_ingreso, motivo))
+            lectura.excluidas.append(Excluida(nombre, historia.documento, historia.fecha_atencion, motivo))
             continue
-        vistas.add((historia.documento, historia.fecha_ingreso))
+        vistas.add((historia.documento, historia.fecha_atencion))
         lectura.historias.append(historia)
     return lectura

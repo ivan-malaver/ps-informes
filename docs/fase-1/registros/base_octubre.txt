@@ -2,12 +2,12 @@ Base del mes - octubre de 2026 (solo conteos)
 Fuente esperada: COMPARATIVO RIPS vs HISTORIAS vs PRODUCTIVIDAD OCTUBRE 2026.xlsx (hoja RESUMEN)
 
 Iguales al comparativo:
+- Historias de medicina de octubre: 146
 - Consultas de medicina general en RIPS: 161 (177 con código 890201/890301/890701, menos 16 de odontología facturadas con 890701, reconocidas porque todos sus diagnósticos son K00-K14)
 - Consultas de medicina facturadas como urgencias (890701): 37
 - Consultas de otro mes facturadas en octubre: 2
+- Historias sin consulta en RIPS: 3
+- Consultas facturadas sin historia: 18
 
-Distintos al comparativo, con su causa:
-- Historias leídas: 145 (el comparativo usó 146; la carpeta de prueba no tiene una de ellas)
-- Fecha distinta entre RIPS e historia del mismo paciente: 2 (comparativo: 1). La app no cruza por fechas distintas y reporta los dos casos; el comparativo emparejó uno y dejó el otro como "sin historia" e "historia sin RIPS".
-- Historias sin consulta en RIPS: 3 (comparativo: 3; uno de los casos es distinto por la causa anterior)
-- Consultas facturadas sin historia: 19 (comparativo: 18; se explica por la historia que falta en la carpeta y por el caso de fecha distinta)
+Distinto al comparativo, con su causa:
+- Fecha distinta entre RIPS e historia del mismo paciente: 2 (comparativo: 1). La app no cruza por fechas distintas y reporta los dos casos. En el segundo, el comparativo listó la consulta como "sin historia" sin señalar que el paciente tiene una historia de otra fecha del mes.

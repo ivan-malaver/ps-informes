@@ -1,14 +1,13 @@
 Lector de historias - octubre de 2026 (solo conteos)
 PDF en la carpeta: 153
-Historias de octubre leídas: 145
+Historias de octubre leídas: 146
 Excluidas - Duplicada: 2
-Excluidas - Fuera del mes: 4
+Excluidas - Fuera del mes: 3
 Excluidas - Nombre de archivo distinto al documento: 2
-Comparadas con la base entregada: 145
+Comparadas con la base entregada: 146
 Sin fila en la base entregada: 0
-Filas de la base sin historia en la carpeta: 2
+Filas de la base sin historia en la carpeta: 1
 Campos comparados: sexo, nacimiento, TAS, TAD, peso, talla y CIE-10 principal
 Diferencia - diastólica supuesta en la base entregada; el PDF solo trae la sistólica: 2
-Diferencia - la base entregada tomó otra atención del mismo día, que no está en esta carpeta: 1
 Diferencia - talla errada o vacía en la base entregada; el PDF tiene una talla válida: 1
 Diferencia - talla imposible en la base entregada (menos de 30 cm); el PDF no la tiene: 1

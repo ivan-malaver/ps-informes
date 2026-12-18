@@ -92,7 +92,7 @@ def armar_base(rips: LecturaRips, historias: LecturaHistorias, anio: int, mes: i
     base = BaseMes()
     prefijo = f"{anio:04d}-{mes:02d}-"
     usuarios = {u["documento"]: u for u in rips.us}
-    libres = {(h.documento, h.fecha_ingreso): h for h in historias.historias}
+    libres = {(h.documento, h.fecha_atencion): h for h in historias.historias}
     consultas = sorted((ac for ac in rips.ac if _es_medicina(ac)), key=lambda a: (a["documento"], a["fecha"]))
     personas: dict[str, Persona] = {}
 
@@ -131,15 +131,15 @@ def armar_base(rips: LecturaRips, historias: LecturaHistorias, anio: int, mes: i
                 continue
             otra = next((h for (d, _), h in libres.items() if d == persona.documento), None)
             if otra:  # mismo paciente con historia de otra fecha: no se cruzan, se reporta
-                libres.pop((otra.documento, otra.fecha_ingreso))
+                libres.pop((otra.documento, otra.fecha_atencion))
                 base.hallazgos.append(Hallazgo("fecha_distinta", persona.documento, atencion.fecha,
-                                               f"Los RIPS tienen fecha {atencion.fecha} y la historia {otra.fecha_ingreso}"))
+                                               f"Los RIPS tienen fecha {atencion.fecha} y la historia {otra.fecha_atencion}"))
             else:
                 base.hallazgos.append(Hallazgo("facturada_sin_historia", persona.documento, atencion.fecha,
                                                "Consulta facturada en los RIPS sin historia clínica cargada"))
 
     for historia in libres.values():
-        base.hallazgos.append(Hallazgo("historia_sin_rips", historia.documento, historia.fecha_ingreso,
+        base.hallazgos.append(Hallazgo("historia_sin_rips", historia.documento, historia.fecha_atencion,
                                        "Historia de medicina sin consulta en los RIPS del mes"))
     base.personas = sorted(personas.values(), key=lambda p: p.documento)
     for persona in base.personas:
