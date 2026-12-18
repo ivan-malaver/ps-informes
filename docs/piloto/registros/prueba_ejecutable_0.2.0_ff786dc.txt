@@ -1,0 +1,34 @@
+﻿Prueba del ejecutable - 2026-12-18 08:00 - equipo MALAVER
+Windows: Microsoft Windows 11 Home 10.0.26300
+Excel: Excel.Application.16
+Programa: C:\Users\MALAVE~1\AppData\Local\Temp\piloto_aceptacion\Informes_PS (4416 archivos, 67.1 MB)
+
+OK    Arranque: servidor listo en 3.6 s, puerto 57493
+OK    Ventana: título: 'Asistente de Informes PS'
+OK    Versión: núcleo 0.2.0, commit ff786dc, compilado 2026-12-17 20:19, Django 6.1.4, Angular 21.2.27
+OK    Carpeta de datos: C:\Users\MALAVE~1\AppData\Local\Temp\piloto_aceptacion\Informes_PS_datos (portable)
+OK    Solo 127.0.0.1: 127.0.0.1:57493
+OK    Sin acceso desde la red (192.168.0.107): conexión rechazada
+OK    Rechaza nombres ajenos: Host: malicioso.example -> 400
+OK    Pantallas: index.html entregado por el servidor interno
+OK    Primera apertura: base bloqueada al abrir: el perfil responde 423 hasta escribir la contraseña
+OK    Primera apertura: crear contraseña: clave de recuperación (equipo de prueba): (clave de prueba omitida)
+OK    Guardar perfil: guardado: 2026-12-18T08:00:59.805491-05:00
+OK    Excel: C:\Users\MalaverFierro\AppData\Local\Temp\piloto_aceptacion\Informes_PS_datos\prueba_excel.xlsx en 4.6 s
+OK    Cierre: el proceso terminó al cerrar la ventana
+OK    Puerto liberado: puerto 57493
+OK    Sin Excel huérfano: Excel de automatización: antes 0, después 0
+OK    Base cifrada en disco: el archivo no empieza como una base SQLite normal
+OK    Datos no legibles en el archivo: el responsable guardado no aparece en claro
+OK    Reinicio: servidor listo en 3.2 s
+OK    Reinicio: base bloqueada: pide la contraseña otra vez
+OK    Contraseña equivocada rechazada: código 401
+OK    Contraseña correcta abre: código 200
+OK    Datos conservados: responsable leído: PRUEBA 20261218_080059
+OK    Registro sin contraseñas: registro.log revisado
+OK    Sin permisos: carpeta de respaldo: C:\Users\MalaverFierro\AppData\Local\Informes_PS\datos (sin permiso de escritura junto al programa: se usa la carpeta del usuario)
+OK    Sin permisos: base bloqueada al abrir: el perfil responde 423 hasta escribir la contraseña
+OK    Sin permisos: crear contraseña: clave de recuperación (equipo de prueba): (clave de prueba omitida)
+OK    Sin permisos: guardar: perfil guardado en la carpeta de respaldo
+
+Total: 27 pruebas, 27 OK, 0 con falla
