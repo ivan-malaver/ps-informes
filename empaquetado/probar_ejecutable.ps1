@@ -28,7 +28,8 @@ function Anotar($prueba, $ok, $detalle) {
 function Llamar($url, $metodo = "Get", $cuerpo = $null) {
     # Devuelve código y datos sin lanzar error. El servidor responde JSON en UTF-8 sin declararlo; PowerShell 5.1
     # lo leería como Latin-1 ("NariÃ±o"), por eso se decodifica a mano.
-    $bytes = if ($null -ne $cuerpo) { [Text.Encoding]::UTF8.GetBytes(($cuerpo | ConvertTo-Json)) } else { $null }
+    # [byte[]]: un "if" de PowerShell devuelve el arreglo como Object[] y Invoke-WebRequest ya no envía los bytes.
+    [byte[]] $bytes = if ($null -ne $cuerpo) { [Text.Encoding]::UTF8.GetBytes(($cuerpo | ConvertTo-Json)) } else { $null }
     try {
         $r = Invoke-WebRequest $url -Method $metodo -UseBasicParsing -ContentType "application/json; charset=utf-8" -Body $bytes
         $codigo, $flujo = [int]$r.StatusCode, $r.RawContentStream
@@ -147,6 +148,9 @@ Anotar "Sin Excel huérfano" ((ExcelDeAutomatizacion) -le $excelAntes) "Excel de
 # 8. Base cifrada en disco (con el programa cerrado)
 if ($cifrada) {
     $archivo = Join-Path $datos "puesto.sqlite3"
+    if (-not (Test-Path $archivo)) { Anotar "Base cifrada en disco" $false "no existe $archivo (no se creó la contraseña)"; $cifrada = $false }
+}
+if ($cifrada) {
     $bytes = [IO.File]::ReadAllBytes($archivo)
     $encabezado = [Text.Encoding]::ASCII.GetString($bytes, 0, 15)
     Anotar "Base cifrada en disco" ($encabezado -ne "SQLite format 3") "el archivo no empieza como una base SQLite normal"
