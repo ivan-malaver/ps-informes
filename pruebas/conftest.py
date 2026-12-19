@@ -8,7 +8,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 
-@pytest.fixture
+@pytest.fixture(scope="session")
 def puesto() -> Path:
     """Carpeta con los datos reales del puesto (variable PS_PUESTO). Sin ella, la prueba se omite."""
     if "PS_PUESTO" not in os.environ:

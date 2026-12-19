@@ -33,11 +33,15 @@ def ejemplos(tmp_path_factory):
         h.Range("H1").Formula = "=1+1"
         h.Range("H2").Formula = "=H1*2"
         h.Shapes.AddShape(1, 300, 100, 60, 30)  # rectángulo
-        protegida = libro.sheets.add("Protegida", after=datos)
-        protegida.api.Range("B2").Locked = False
-        protegida.api.Protect()
-        libro.sheets.add("Oculta", after=protegida).api.Visible = 0
-        libro.sheets.add("MuyOculta", after=libro.sheets["Oculta"]).api.Visible = 2
+        # COM directo: sheets.add de xlwings falla si antes, en el mismo proceso, se abrió y cerró otro Excel
+        hojas = libro.api.Worksheets
+        for nombre, visible in (("Protegida", -1), ("Oculta", 0), ("MuyOculta", 2)):
+            hoja = hojas.Add(After=hojas(hojas.Count))
+            hoja.Name = nombre
+            if nombre == "Protegida":
+                hoja.Range("B2").Locked = False
+                hoja.Protect()
+            hoja.Visible = visible
         libro.api.Names.Add("Opciones", "=Datos!$G$1:$G$3")
         rutas = {}
         for ext, formato in FORMATOS.items():
@@ -225,3 +229,25 @@ def test_celda_bloqueada_se_rechaza_y_excel_se_cierra(ejemplos, tmp_path):
     with pytest.raises(PermissionError):
         llenar_plantilla(ejemplos[".xlsx"], tmp_path / "x.xlsx", {"Protegida": {"C3": "no permitido"}})
     assert _excel_abiertos() == antes, "quedó un Excel abierto en segundo plano"
+
+
+def test_bloque_se_escribe_y_verifica(ejemplos, tmp_path):
+    # Bloque de 3x3 desde A20, con texto que Excel convertiría (fecha, ceros a la izquierda) y una columna vacía.
+    from openpyxl import load_workbook
+
+    bloque = [["'2026-10-15", None, "'010203040506"], ["'NONE", None, "'1845-01-01"], ["'70.5", None, "'0"]]
+    salida = llenar_plantilla(ejemplos[".xlsx"], tmp_path / "b.xlsx", {"Datos": {"A20": bloque}})
+    hoja = load_workbook(salida)["Datos"]
+    assert [[c.value for c in fila] for fila in hoja["A20:C22"]] == [
+        ["2026-10-15", None, "010203040506"], ["NONE", None, "1845-01-01"], ["70.5", None, "0"]]
+
+
+def test_bloque_sobre_celda_bloqueada(ejemplos, tmp_path):
+    # B2 está desbloqueada y C3 bloqueada: el bloque B2:C3 se rechaza aunque solo una celda esté bloqueada.
+    with pytest.raises(PermissionError):
+        llenar_plantilla(ejemplos[".xlsx"], tmp_path / "x.xlsx", {"Protegida": {"B2": [["a", "b"], ["c", "d"]]}})
+
+
+def test_bloque_sobre_area_combinada(ejemplos, tmp_path):
+    with pytest.raises(ValueError, match="combinada"):
+        llenar_plantilla(ejemplos[".xlsx"], tmp_path / "c.xlsx", {"Datos": {"A4": [["a", "b"], ["c", "d"]]}})

@@ -182,3 +182,121 @@ def filas_202(base: BaseMes, fecha_corte: str, cop: dict[str, tuple[str, str]] |
         filas.append(fila)
         pendientes += suyos
     return filas, pendientes
+
+
+# --- 202 VINCULADO en la plantilla oficial ---
+
+GRUPOS = ("NUEVA_EPS", "OTRAS_SUBSIDIADO", "OTRAS_CONTRIBUTIVO")
+HOJA_APOYO = "APOYO (BORRAR ANTES DE ENVIAR)"
+# RF-18 (ARGB): salmón = verificar, amarillo fuerte = manual.
+SALMON = "FFF8CBAD"
+AMARILLO_FUERTE = "FFFFFF00"
+
+
+@dataclass(frozen=True)
+class Generado:
+    formato: str
+    grupo: str  # "CONSOLIDADO", uno de GRUPOS, o "REVISION" (todas las filas con colores y hoja de apoyo; no se entrega)
+    ruta: Path
+    filas: int
+    huella: str
+
+
+def disposicion(plantilla: Path) -> tuple[str, int, list[int]]:
+    """Hoja de datos, fila donde empiezan los datos (la siguiente a la última con contenido) y columna (desde 0) de cada
+    campo 0 a 118: las del encabezado con título; las vacías (K y L en la plantilla actual) se saltan."""
+    import openpyxl
+
+    libro = openpyxl.load_workbook(plantilla, read_only=True)
+    hoja = libro.sheetnames[0]
+    filas = list(libro.worksheets[0].iter_rows(values_only=True))
+    libro.close()
+    columnas = [i for i, titulo in enumerate(filas[0]) if titulo not in (None, "")]
+    if len(columnas) != 119:
+        raise ValueError(f"La plantilla del 202 tiene {len(columnas)} columnas con título; se esperaban 119")
+    ultima = max(i for i, f in enumerate(filas) if any(v not in (None, "") for v in f))
+    return hoja, ultima + 2, columnas
+
+
+def _bloque(filas: list[Fila202], columnas: list[int]) -> list[list]:
+    bloque = []
+    for numero, fila in enumerate(filas, start=1):
+        valores = {**fila.campos, 1: str(numero)}  # consecutivo propio de cada archivo
+        linea = [None] * (columnas[-1] + 1)
+        for campo, columna in enumerate(columnas):
+            linea[columna] = "'" + valores[campo]  # ' = texto: Excel no convierte fechas, códigos ni ceros a la izquierda
+        bloque.append(linea)
+    return bloque
+
+
+def _huella(ruta: Path) -> str:
+    import hashlib
+
+    return hashlib.sha256(Path(ruta).read_bytes()).hexdigest()
+
+
+def _revision(ruta: Path, filas: list[Fila202], columnas: list[int], inicio: int, pendientes: list[Pendiente]) -> None:
+    from nucleo.verificacion.celdas import _letras
+
+    preguntas = {(p.documento, p.campo): p.pregunta for p in pendientes}
+    colores, apoyo = {SALMON: [], AMARILLO_FUERTE: []}, [["Fila", "Documento", "Campo", "Valor", "Fuente", "Observación"]]
+    for i, fila in enumerate(filas):
+        avisos = {c: r.mensaje for r in fila.resultados for c in r.campos}
+        for campo, valor in fila.campos.items():
+            observacion = avisos.get(campo) or preguntas.get((fila.documento, campo), "")
+            ref = f"{_letras(columnas[campo] + 1)}{inicio + i}"
+            if fila.origen[campo] == "usuario":
+                colores[AMARILLO_FUERTE].append(ref)
+            elif observacion:
+                colores[SALMON].append(ref)
+            if fila.origen[campo] != "fijo" or observacion:
+                apoyo.append([inicio + i, fila.documento, campo, valor, fila.origen[campo], observacion])
+    _marcar_revision(ruta, colores, apoyo)
+
+
+def _marcar_revision(ruta: Path, colores: dict[str, list[str]], apoyo: list[list]) -> None:
+    """Colores y hoja de apoyo con openpyxl, después de que Excel llenó y verificó el archivo. El de revisión no se
+    entrega; hacerlo por COM dejaba a xlwings apuntando a un Excel cerrado y fallaban las siguientes aperturas."""
+    import openpyxl
+    from openpyxl.styles import PatternFill
+
+    libro = openpyxl.load_workbook(ruta)
+    hoja = libro.worksheets[0]
+    for color, refs in colores.items():
+        relleno = PatternFill("solid", fgColor=color)
+        for ref in refs:
+            hoja[ref].fill = relleno
+    hoja_apoyo = libro.create_sheet(HOJA_APOYO)
+    for fila in apoyo:
+        hoja_apoyo.append(fila)
+    libro.save(ruta)
+
+
+def generar_202(filas: list[Fila202], plantilla: Path, carpeta: Path, mes_texto: str,
+                pendientes: list[Pendiente] = ()) -> list[Generado]:
+    """Un archivo por grupo de EPS y el consolidado, cada uno verificado contra la plantilla (RF-16, RF-21). Una fila con
+    resultado crítico (por ejemplo, sin tipo de documento) no se escribe y su grupo y el consolidado no se generan.
+    Además, un archivo _REVISION con todas las filas, los colores de RF-18 y la hoja de apoyo con la fuente de cada dato."""
+    from nucleo.excel import llenar_plantilla
+
+    hoja, inicio, columnas = disposicion(plantilla)
+    base = f"202_VINCULADO_NARINO_{mes_texto}"
+    bloqueada = {f.documento for f in filas if any(r.severidad == "critico" for r in f.resultados)}
+    grupos = {"CONSOLIDADO": filas, **{g: [f for f in filas if f.grupo_eps == g] for g in GRUPOS}}
+    generados = []
+    for grupo, suyas in grupos.items():
+        if not suyas or any(f.documento in bloqueada for f in suyas):
+            continue
+        ruta = Path(carpeta) / (f"{base}.xlsx" if grupo == "CONSOLIDADO" else f"{base}_{grupo}.xlsx")
+        llenar_plantilla(plantilla, ruta, {hoja: {f"A{inicio}": _bloque(suyas, columnas)}})
+        generados.append(Generado("202", grupo, ruta, len(suyas), _huella(ruta)))
+    partes = sum(g.filas for g in generados if g.grupo in GRUPOS)
+    consolidado = next((g.filas for g in generados if g.grupo == "CONSOLIDADO"), None)
+    if consolidado is not None and consolidado != partes:
+        raise ValueError(f"RF-21: el consolidado tiene {consolidado} filas y la suma de los grupos {partes}")
+    if filas:
+        ruta = Path(carpeta) / f"{base}_REVISION.xlsx"
+        llenar_plantilla(plantilla, ruta, {hoja: {f"A{inicio}": _bloque(filas, columnas)}})
+        _revision(ruta, filas, columnas, inicio, list(pendientes))
+        generados.append(Generado("202", "REVISION", ruta, len(filas), _huella(ruta)))
+    return generados

@@ -78,9 +78,25 @@ def escribir_celdas(ruta_salida: Path, celdas: dict) -> Path:
     return ruta_salida
 
 
+def _direccion_del_bloque(ref: str, filas: list[list]) -> str:
+    from nucleo.verificacion.celdas import _letras, _partir
+
+    fila, columna = _partir(ref)
+    return f"{ref}:{_letras(columna + len(filas[0]) - 1)}{fila + len(filas) - 1}"
+
+
+def _celdas_del_bloque(ref: str, filas: list[list]) -> set[str]:
+    from nucleo.verificacion.celdas import _letras, _partir
+
+    fila, columna = _partir(ref)
+    return {f"{_letras(columna + j)}{fila + i}" for i, valores in enumerate(filas) for j in range(len(valores))}
+
+
 def llenar_plantilla(plantilla: Path, ruta_salida: Path, valores: dict) -> Path:
     """Copia la plantilla oficial (nunca la modifica), escribe {hoja: {"A1": valor}} en la copia, en su mismo formato,
-    y verifica que no se perdió nada. Si algo cambió lanza ErrorDeIntegridad y el archivo no se debe entregar."""
+    y verifica que no se perdió nada. Si algo cambió lanza ErrorDeIntegridad y el archivo no se debe entregar.
+    Un valor puede ser un bloque: {"A5": [[...], [...]]} escribe esas filas de una vez desde A5. Un texto que empieza
+    con ' queda como texto (Excel no lo vuelve fecha ni número) sin cambiar el formato de la celda."""
     from nucleo.verificacion import verificar  # aquí para evitar la importación circular (verificacion usa excel())
 
     ruta_salida = Path(ruta_salida).resolve()
@@ -93,20 +109,30 @@ def llenar_plantilla(plantilla: Path, ruta_salida: Path, valores: dict) -> Path:
         try:
             for hoja, celdas in valores.items():
                 for ref, valor in celdas.items():
-                    rango = libro.sheets[hoja].range(ref)
+                    bloque = isinstance(valor, list)
+                    if bloque and len({len(f) for f in valor}) != 1:
+                        raise ValueError(f"El bloque de {hoja}!{ref} debe tener todas las filas del mismo largo")
+                    # El rango del bloque se pide por su dirección ("A2:DQ5"), no con resize(): en la segunda apertura
+                    # de Excel del mismo programa, resize() apunta al Excel anterior, ya cerrado, y tumba el proceso.
+                    rango = libro.sheets[hoja].range(_direccion_del_bloque(ref, valor) if bloque else ref)
                     # Nunca se desprotege una plantilla oficial: se avisa para que el administrador decida.
-                    if rango.sheet.api.ProtectContents and rango.api.Locked:
+                    # En un rango, Locked es None si hay celdas bloqueadas y desbloqueadas mezcladas.
+                    if libro.sheets[hoja].api.ProtectContents and rango.api.Locked is not False:
                         raise PermissionError(f"La celda {hoja}!{ref} está bloqueada en una hoja protegida de {Path(plantilla).name}")
+                    if bloque and rango.api.MergeCells is not False:
+                        raise ValueError(f"El bloque de {hoja}!{ref} toca un área combinada")
                     # Excel descarta sin avisar lo escrito en una celda combinada que no es la primera del área.
-                    if rango.api.MergeCells and rango.api.MergeArea.Cells(1, 1).Address != rango.api.Address:
+                    if not bloque and rango.api.MergeCells and rango.api.MergeArea.Cells(1, 1).Address != rango.api.Address:
                         primera = rango.api.MergeArea.Cells(1, 1).Address.replace("$", "")
                         raise ValueError(f"La celda {hoja}!{ref} está dentro de un área combinada: se debe escribir en {primera}")
-                    formato = rango.api.NumberFormat
+                    formato = rango.api.NumberFormat  # None en un bloque con formatos mezclados: lo revisa verificar()
                     rango.value = valor
-                    if rango.api.NumberFormat != formato:  # Excel pone formato de fecha solo al escribir una fecha
+                    if formato is not None and rango.api.NumberFormat != formato:  # Excel pone formato de fecha al escribir una fecha
                         rango.api.NumberFormat = formato
             libro.save()  # guardar en sitio conserva el formato original (.xls, .xlsx, .xlsm, .xlsb)
         finally:
             libro.close()
-    verificar(plantilla, ruta_salida, {hoja: set(celdas) for hoja, celdas in valores.items()})
+    escritas = {hoja: set().union(*(_celdas_del_bloque(r, v) if isinstance(v, list) else {r} for r, v in celdas.items()))
+                for hoja, celdas in valores.items()}
+    verificar(plantilla, ruta_salida, escritas)
     return ruta_salida

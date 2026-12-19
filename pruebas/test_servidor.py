@@ -163,3 +163,13 @@ def test_modo_desarrollo_abre_sin_llavero():
 def test_sin_variable_sigue_pidiendo_contrasena():
     r = _abrir_programa_nuevo()
     assert r == {"estado": False, "llave": {"existe": False, "desbloqueada": False}, "perfil": 423}
+
+
+def test_original_se_guarda_cifrado(desbloqueado):
+    from api.archivos import guardar_original, leer_original
+
+    contenido = "AC|1000000001|PRUEBA UNO|MUÑOZ".encode("latin-1")
+    ruta = guardar_original(contenido, 2026, 10, "..\..\AC000001.txt")
+    assert ruta.parent == Path(settings.DATOS_DIR) / "originales/2026/10"  # el nombre no puede sacar el archivo de ahí
+    assert b"PRUEBA UNO" not in ruta.read_bytes() and b"1000000001" not in ruta.read_bytes()
+    assert leer_original(ruta) == contenido
