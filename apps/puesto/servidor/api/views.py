@@ -11,7 +11,7 @@ from basecifrada import desbloqueada, llave_activa
 from nucleo.cifrado import LlaveIncorrecta, abrir_llavero, cambiar_contrasena, crear_llavero
 from nucleo.excel import escribir_celdas
 
-from .base_local import abrir_base, esperar_tras_fallo
+from .base_local import abrir_base, esperar_tras_fallo, llave_desarrollo
 from .models import PerfilPuesto
 
 
@@ -30,12 +30,13 @@ def estado(request):
         "compilacion": settings.COMPILACION,
         "datos": str(settings.DATOS_DIR),
         "datos_modo": settings.DATOS_MODO,
+        "modo_desarrollo": llave_desarrollo() is not None,
     })
 
 
 @api_view(["GET"])
 def llave(request):
-    return Response({"existe": settings.LLAVERO.exists(), "desbloqueada": desbloqueada()})
+    return Response({"existe": settings.LLAVERO.exists() or llave_desarrollo() is not None, "desbloqueada": desbloqueada()})
 
 
 @api_view(["POST"])

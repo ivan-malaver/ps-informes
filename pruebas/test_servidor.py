@@ -127,3 +127,39 @@ def test_ruta_desconocida_devuelve_las_pantallas(cliente):
     if not settings.PANTALLAS_DIR.is_dir():
         pytest.skip("Pantallas sin compilar")
     assert b"<app-root" in b"".join(cliente.get("/mi-puesto").streaming_content)
+
+
+_PROGRAMA_NUEVO = """
+import os, sys, tempfile, json
+sys.path[:0] = [sys.argv[1], sys.argv[2]]
+os.environ["PS_DATOS"] = tempfile.mkdtemp(prefix="ps-datos-prueba-")
+os.environ["DJANGO_SETTINGS_MODULE"] = "config.settings"
+import django
+django.setup()
+from rest_framework.test import APIClient
+c = APIClient(HTTP_HOST="127.0.0.1")
+print(json.dumps({"estado": c.get("/api/estado").json().get("modo_desarrollo"), "llave": c.get("/api/llave").json(),
+                  "perfil": c.get("/api/perfil").status_code}))
+"""
+
+
+def _abrir_programa_nuevo(**variables) -> dict:
+    """Arranca el servidor en un proceso aparte, con carpeta de datos nueva, como al abrir el programa."""
+    import json
+    import subprocess
+
+    entorno = {k: v for k, v in os.environ.items() if k not in ("PS_DATOS", "PS_LLAVE_DESARROLLO")} | variables
+    salida = subprocess.run([sys.executable, "-c", _PROGRAMA_NUEVO, str(RAIZ / "apps/puesto/servidor"), str(RAIZ)],
+                            capture_output=True, text=True, env=entorno, timeout=300)
+    assert salida.returncode == 0, salida.stderr[-2000:]
+    return json.loads(salida.stdout.strip().splitlines()[-1])
+
+
+def test_modo_desarrollo_abre_sin_llavero():
+    r = _abrir_programa_nuevo(PS_LLAVE_DESARROLLO="ab" * 32)
+    assert r == {"estado": True, "llave": {"existe": True, "desbloqueada": True}, "perfil": 200}
+
+
+def test_sin_variable_sigue_pidiendo_contrasena():
+    r = _abrir_programa_nuevo()
+    assert r == {"estado": False, "llave": {"existe": False, "desbloqueada": False}, "perfil": 423}

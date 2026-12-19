@@ -1,5 +1,9 @@
 """Desbloqueo y preparación de la base local cifrada."""
 
+import logging
+import os
+import re
+import threading
 import time
 from pathlib import Path
 
@@ -11,6 +15,18 @@ from basecifrada import desbloquear, desbloqueada
 from nucleo.cifrado import cifrar_base_existente, es_base_sin_cifrar
 
 ESPERA_TRAS_FALLO = 2  # segundos: frena a quien intente adivinar la contraseña
+_abriendo = threading.Lock()  # dos pedidos al mismo tiempo no aplican las migraciones dos veces
+
+
+def llave_desarrollo() -> bytes | None:
+    """Solo para pruebas automáticas y desarrollo: con PS_LLAVE_DESARROLLO (64 caracteres hexadecimales) la base se abre
+    con esa llave, sin contraseña ni llavero. Sin la variable, nada cambia."""
+    texto = os.environ.get("PS_LLAVE_DESARROLLO")
+    if not texto:
+        return None
+    if not re.fullmatch(r"[0-9a-fA-F]{64}", texto):
+        raise RuntimeError("PS_LLAVE_DESARROLLO debe tener 64 caracteres hexadecimales")
+    return bytes.fromhex(texto)
 
 
 def preparar_base():
@@ -48,6 +64,11 @@ class BloqueoMiddleware:
         self.get_response = get_response
 
     def __call__(self, request):
+        if not desbloqueada() and (llave := llave_desarrollo()):
+            with _abriendo:
+                if not desbloqueada():
+                    logging.getLogger(__name__).warning("Modo desarrollo: la base se abre sin contraseña (PS_LLAVE_DESARROLLO)")
+                    abrir_base(llave)
         if request.path.startswith("/api/") and not request.path.startswith(self.LIBRES) and not desbloqueada():
             return JsonResponse({"detail": "La base está bloqueada: escriba la contraseña."}, status=423)
         return self.get_response(request)
