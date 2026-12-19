@@ -49,6 +49,7 @@ class Hallazgo:
 
 @dataclass
 class BaseMes:
+    periodo: str = ""  # AAAA-MM
     personas: list[Persona] = field(default_factory=list)
     hallazgos: list[Hallazgo] = field(default_factory=list)
 
@@ -89,8 +90,8 @@ def _es_medicina(ac: dict) -> bool:
 
 
 def armar_base(rips: LecturaRips, historias: LecturaHistorias, anio: int, mes: int) -> BaseMes:
-    base = BaseMes()
-    prefijo = f"{anio:04d}-{mes:02d}-"
+    base = BaseMes(periodo=f"{anio:04d}-{mes:02d}")
+    prefijo = f"{base.periodo}-"
     usuarios = {u["documento"]: u for u in rips.us}
     libres = {(h.documento, h.fecha_atencion): h for h in historias.historias}
     consultas = sorted((ac for ac in rips.ac if _es_medicina(ac)), key=lambda a: (a["documento"], a["fecha"]))

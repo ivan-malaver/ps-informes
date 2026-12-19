@@ -1,0 +1,198 @@
+# Receta del 202 (Res. 202 de 2021): de dónde sale cada uno de los campos 0 a 118. El porqué de cada decisión está en
+# docs/fase-1/receta-202.md. Cada campo aparece una sola vez: en `fijos`, en `datos` o en un grupo.
+#
+# Grupos: si la fuente del grupo trae el dato, se usa (aunque el grupo no aplique por edad). Si no lo trae y la persona
+# cumple `aplica`, van los valores `sin_dato` (comodín del prevalidador y su pareja) y, si el grupo tiene `pendiente`,
+# se pregunta. Si no aplica, van los valores `no_aplica`.
+# `aplica`: sexo, edad_dias, edad_meses, edad_anios (rangos con los dos extremos incluidos), gestante. La edad es a la
+# fecha de corte (la del nombre del archivo).
+# Fuentes de un grupo: peso, talla (historia), gestante (diagnóstico de la historia), control_prenatal (fecha de la
+# última atención, solo de gestantes), cop (registro de odontología) y laboratorio:<examen> (resultados de la historia).
+version: 1
+
+fijos:
+  0: "2"
+  2: "254830299025"
+  11: "6"
+  12: "9999"
+  13: "13"
+  15: "0"
+  17: "0"
+  18: "21"
+  20: "21"
+  21: "21"
+  23: "0"
+  25: "21"
+  26: "0"
+  34: "170"
+  39: "0"
+  41: "0"
+  47: "0"
+  49: "1845-01-01"
+  50: "1845-01-01"
+  52: "1800-01-01"
+  68: "1845-01-01"
+  74: "0"
+  78: "1800-01-01"
+  79: "21"
+  91: "1845-01-01"
+  93: "1845-01-01"
+  94: "0"
+  99: "1845-01-01"
+  100: "1845-01-01"
+  101: "0"
+  108: "1845-01-01"
+  112: "1845-01-01"
+  113: "4"
+  115: "0"
+  116: "0"
+
+datos:
+  1: {dato: consecutivo}
+  3:
+    dato: tipo_documento
+    pendiente: {pregunta: "¿Cuál es el tipo de documento de la persona?", fuente: RIPS (AC), responsable: Facturación, bloquea: true}
+  4: {dato: documento}
+  5: {dato: apellido1}
+  6: {dato: apellido2, vacio: "NONE"}
+  7: {dato: nombre1}
+  8: {dato: nombre2, vacio: "NONE"}
+  9:
+    dato: nacimiento
+    pendiente: {pregunta: "¿Cuál es la fecha de nacimiento (AAAA-MM-DD)?", fuente: historia clínica, responsable: Responsable de los formatos, bloquea: true}
+  10:
+    dato: sexo
+    pendiente: {pregunta: "¿Cuál es el sexo de la persona (F o M)?", fuente: RIPS (US), responsable: Facturación, bloquea: true}
+
+grupos:
+  - nombre: Peso
+    dato: {fuente: peso, 29: fecha, 30: valor}
+    aplica: {}
+    sin_dato: {29: "1800-01-01", 30: "999"}
+    no_aplica: {29: "1800-01-01", 30: "999"}
+    pendiente: {pregunta: "¿Cuál fue el peso en kilogramos y en qué fecha se tomó?", fuente: historia clínica, responsable: Médico}
+  - nombre: Talla
+    dato: {fuente: talla, 31: fecha, 32: valor}
+    aplica: {}
+    sin_dato: {31: "1800-01-01", 32: "999"}
+    no_aplica: {31: "1800-01-01", 32: "999"}
+    pendiente: {pregunta: "¿Cuál fue la talla en centímetros y en qué fecha se tomó?", fuente: historia clínica, responsable: Médico}
+
+  - nombre: Gestación
+    dato: {fuente: gestante, 14: valor}
+    aplica: {sexo: F, edad_anios: [10, 59]}
+    sin_dato: {14: "21"}
+    no_aplica: {14: "0"}
+  - nombre: Control prenatal
+    dato: {fuente: control_prenatal, 58: fecha}
+    aplica: {gestante: true}
+    sin_dato: {58: "1800-01-01"}
+    no_aplica: {58: "1845-01-01"}
+  - nombre: Seguimiento de la gestante
+    aplica: {gestante: true}
+    sin_dato: {33: "1800-01-01", 35: "21", 51: "1800-01-01", 56: "1800-01-01", 59: "21", 60: "21", 61: "21",
+               80: "1800-01-01", 81: "21", 82: "1800-01-01", 83: "21"}
+    no_aplica: {33: "1845-01-01", 35: "0", 51: "1845-01-01", 56: "1845-01-01", 59: "0", 60: "0", 61: "0",
+                80: "1845-01-01", 81: "0", 82: "1845-01-01", 83: "0"}
+  - nombre: Hemoglobina
+    dato: {fuente: "laboratorio:hemoglobina", 103: fecha, 104: valor}
+    aplica: {gestante: true}
+    sin_dato: {103: "1800-01-01", 104: "0"}
+    no_aplica: {103: "1845-01-01", 104: "0"}
+
+  - nombre: Glicemia basal
+    dato: {fuente: "laboratorio:glicemia", 105: fecha, 57: valor}
+    aplica: {edad_anios: [18, 200]}
+    sin_dato: {105: "1800-01-01", 57: "998"}
+    no_aplica: {105: "1845-01-01", 57: "0"}
+  - nombre: LDL
+    dato: {fuente: "laboratorio:ldl", 72: fecha, 92: valor}
+    aplica: {edad_anios: [18, 200]}
+    sin_dato: {72: "1800-01-01", 92: "998"}
+    no_aplica: {72: "1845-01-01", 92: "0"}
+  - nombre: HDL
+    dato: {fuente: "laboratorio:hdl", 111: fecha, 95: valor}
+    aplica: {edad_anios: [18, 200]}
+    sin_dato: {111: "1800-01-01", 95: "998"}
+    no_aplica: {111: "1845-01-01", 95: "0"}
+  - nombre: Triglicéridos
+    dato: {fuente: "laboratorio:trigliceridos", 118: fecha, 98: valor}
+    aplica: {edad_anios: [18, 200]}
+    sin_dato: {118: "1800-01-01", 98: "998"}
+    no_aplica: {118: "1845-01-01", 98: "0"}
+  - nombre: Creatinina
+    dato: {fuente: "laboratorio:creatinina", 106: fecha, 107: valor}
+    aplica: {edad_anios: [18, 200]}
+    sin_dato: {106: "1800-01-01", 107: "998"}
+    no_aplica: {106: "1845-01-01", 107: "0"}
+  - nombre: Riesgo cardiovascular y metabólico
+    aplica: {edad_anios: [18, 200]}
+    sin_dato: {114: "21", 117: "21"}
+    no_aplica: {114: "0", 117: "0"}
+
+  - nombre: Salud bucal
+    dato: {fuente: cop, 76: fecha, 102: valor}
+    aplica: {edad_meses: [6, 100000]}
+    sin_dato: {76: "1800-01-01", 102: "21"}
+    no_aplica: {76: "1845-01-01", 102: "0"}
+
+  - nombre: Tabaco
+    aplica: {edad_anios: [12, 200]}
+    sin_dato: {19: "99"}
+    no_aplica: {19: "98"}
+  - nombre: Mini-mental
+    aplica: {edad_anios: [60, 200]}
+    sin_dato: {16: "21"}
+    no_aplica: {16: "0"}
+  - nombre: Agudeza visual
+    aplica: {edad_anios: [3, 200]}
+    sin_dato: {27: "21", 28: "21", 62: "1800-01-01"}
+    no_aplica: {27: "0", 28: "0", 62: "1845-01-01"}
+  - nombre: Tamizaje VALE
+    aplica: {edad_anios: [0, 12]}
+    sin_dato: {40: "21", 63: "1800-01-01"}
+    no_aplica: {40: "0", 63: "1845-01-01"}
+  - nombre: Escala de desarrollo
+    aplica: {edad_anios: [0, 7]}
+    sin_dato: {43: "21", 44: "21", 45: "21", 46: "21"}
+    no_aplica: {43: "0", 44: "0", 45: "0", 46: "0"}
+  - nombre: Tamizajes neonatales
+    aplica: {edad_meses: [0, 11]}
+    sin_dato: {37: "21", 69: "1800-01-01", 38: "21", 75: "1800-01-01", 48: "21", 65: "1800-01-01"}
+    no_aplica: {37: "0", 69: "1845-01-01", 38: "0", 75: "1845-01-01", 48: "0", 65: "1845-01-01"}
+  - nombre: TSH neonatal
+    aplica: {edad_dias: [0, 1]}
+    sin_dato: {84: "1800-01-01", 85: "21"}
+    no_aplica: {84: "1845-01-01", 85: "0"}
+  - nombre: Fortificación casera
+    aplica: {edad_meses: [6, 23]}
+    sin_dato: {70: "21"}
+    no_aplica: {70: "0"}
+  - nombre: Vitamina A y hierro
+    aplica: {edad_meses: [24, 59]}
+    sin_dato: {71: "21", 77: "21"}
+    no_aplica: {71: "0", 77: "0"}
+  - nombre: Anticoncepción
+    aplica: {edad_anios: [10, 59]}
+    sin_dato: {53: "1800-01-01", 54: "21", 55: "1800-01-01"}
+    no_aplica: {53: "1845-01-01", 54: "0", 55: "1845-01-01"}
+  - nombre: Hepatitis C
+    aplica: {edad_anios: [50, 200]}
+    sin_dato: {42: "21", 110: "1800-01-01"}
+    no_aplica: {42: "0", 110: "1845-01-01"}
+  - nombre: Cáncer de colon
+    aplica: {edad_anios: [50, 75]}
+    sin_dato: {24: "21", 36: "21", 66: "1800-01-01", 67: "1800-01-01"}
+    no_aplica: {24: "0", 36: "0", 66: "1845-01-01", 67: "1845-01-01"}
+  - nombre: Próstata
+    aplica: {sexo: M, edad_anios: [50, 75]}
+    sin_dato: {22: "21", 64: "1800-01-01", 73: "1800-01-01", 109: "998"}
+    no_aplica: {22: "0", 64: "1845-01-01", 73: "1845-01-01", 109: "0"}
+  - nombre: Cuello uterino
+    aplica: {sexo: F, edad_anios: [25, 65]}
+    sin_dato: {86: "21", 87: "1800-01-01", 88: "21", 89: "0", 90: "0"}
+    no_aplica: {86: "0", 87: "1845-01-01", 88: "0", 89: "0", 90: "0"}
+  - nombre: Mamografía
+    aplica: {sexo: F, edad_anios: [50, 69]}
+    sin_dato: {96: "1800-01-01", 97: "21"}
+    no_aplica: {96: "1845-01-01", 97: "0"}

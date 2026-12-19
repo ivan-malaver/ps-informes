@@ -95,7 +95,7 @@ def _cumple(valor: str, esperado) -> bool:
     return False
 
 
-def _edad(nacimiento: str, corte: date) -> tuple[int, int, int] | None:
+def edad_a_corte(nacimiento: str, corte: date) -> tuple[int, int, int] | None:
     """(días, meses cumplidos, años cumplidos) a la fecha de corte."""
     if not _es_fecha_real(nacimiento):
         return None
@@ -127,7 +127,7 @@ def _valor_en_lista(valor: str, lista: dict) -> bool:
 
 def evaluar(reglas: list[Regla], fila: dict[int, str], fecha_corte: str, listas: dict[int, dict]) -> list[Resultado]:
     corte = date.fromisoformat(fecha_corte)
-    edad = _edad(fila.get(9, ""), corte)
+    edad = edad_a_corte(fila.get(9, ""), corte)
     salida = []
     for regla in reglas:
         d = regla.datos

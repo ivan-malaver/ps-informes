@@ -1,0 +1,109 @@
+202 de octubre de 2026: filas de la app frente al 202 entregado. Solo conteos; sin datos personales.
+Personas: app 149, entregado 145, en los dos 142, solo en la app 7, solo en lo entregado 3.
+Solo en la app: consultas facturadas sin historia cargada (la app las incluye y pide los datos que faltan).
+Solo en lo entregado: historias sin consulta en los RIPS (hallazgo historia_sin_rips de la base del mes).
+
+causa | campo | diferencias
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 13 | 4
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 18 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 19 | 8
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 23 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 27 | 3
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 28 | 3
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 29 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 30 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 31 | 3
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 32 | 3
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 40 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 52 | 12
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 62 | 3
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 63 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 112 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 113 | 1
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 114 | 29
+dato fuera de las fuentes: lo entregado tiene un valor que no está en los RIPS ni en la historia | 117 | 3
+error del entregado: descartó la medida que trae la historia | 31 | 1
+error del entregado: descartó la medida que trae la historia | 32 | 1
+error del entregado: no reportó el resultado que trae la historia | 57 | 3
+error del entregado: no reportó el resultado que trae la historia | 72 | 3
+error del entregado: no reportó el resultado que trae la historia | 92 | 3
+error del entregado: no reportó el resultado que trae la historia | 95 | 3
+error del entregado: no reportó el resultado que trae la historia | 98 | 3
+error del entregado: no reportó el resultado que trae la historia | 103 | 1
+error del entregado: no reportó el resultado que trae la historia | 104 | 1
+error del entregado: no reportó el resultado que trae la historia | 105 | 3
+error del entregado: no reportó el resultado que trae la historia | 106 | 4
+error del entregado: no reportó el resultado que trae la historia | 107 | 4
+error del entregado: no reportó el resultado que trae la historia | 111 | 3
+error del entregado: no reportó el resultado que trae la historia | 118 | 3
+falta dato: fecha de nacimiento (pendiente bloqueante) | 9 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 14 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 19 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 27 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 28 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 29 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 30 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 31 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 32 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 53 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 54 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 55 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 57 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 62 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 72 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 76 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 86 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 87 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 88 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 89 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 90 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 92 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 95 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 98 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 105 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 106 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 107 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 111 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 114 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 117 | 1
+falta dato: fecha de nacimiento (pendiente bloqueante) | 118 | 1
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 14 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 33 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 35 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 51 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 56 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 58 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 59 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 60 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 61 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 80 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 81 | 1
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 82 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 83 | 1
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 103 | 2
+fuentes en desacuerdo: gestación según el diagnóstico de la historia | 104 | 2
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 10 | 2
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 22 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 64 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 73 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 86 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 87 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 88 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 96 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 97 | 1
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 102 | 2
+fuentes en desacuerdo: sexo de la historia frente a los RIPS (hallazgo de identidad) | 109 | 1
+regla posterior a octubre: R202-COP-1800 (sin fecha de salud bucal el COP es 21) | 102 | 122
+regla posterior a octubre: R202-COP-REAL (fecha real exige COP real, que no está en las fuentes) | 76 | 17
+regla posterior a octubre: R202-CUELLO-21 (además 999 no está en la lista del campo 88) | 88 | 49
+regla posterior a octubre: R202-CUELLO-21 (además 999 no está en la lista del campo 88) | 89 | 49
+regla posterior a octubre: R202-CUELLO-21 (además 999 no está en la lista del campo 88) | 90 | 49
+regla posterior a octubre: R202-HB-SIN-FECHA (sin fecha de hemoglobina el resultado es 0) | 104 | 8
+regla posterior a octubre: R202-LAB (fecha real sin resultado real; era la fecha de la orden) | 72 | 5
+regla posterior a octubre: R202-LAB (fecha real sin resultado real; era la fecha de la orden) | 103 | 7
+regla posterior a octubre: R202-LAB (fecha real sin resultado real; era la fecha de la orden) | 105 | 7
+regla posterior a octubre: R202-LAB (fecha real sin resultado real; era la fecha de la orden) | 106 | 5
+regla posterior a octubre: R202-LAB (fecha real sin resultado real; era la fecha de la orden) | 111 | 5
+regla posterior a octubre: R202-LAB (fecha real sin resultado real; era la fecha de la orden) | 118 | 5
+regla posterior a octubre: R202-TSH-2-DIAS | 84 | 1
+regla posterior a octubre: R202-TSH-2-DIAS | 85 | 1

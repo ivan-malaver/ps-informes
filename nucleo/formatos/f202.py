@@ -1,0 +1,184 @@
+"""Filas del 202 (Res. 202 de 2021): una por persona atendida en medicina, con los 119 campos según recetas/202.yaml.
+Lo que ninguna fuente trae va con el comodín del prevalidador y su pareja; si la receta lo pide, queda un pendiente."""
+
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from pathlib import Path
+
+import yaml
+
+from nucleo.base_mes import BaseMes, Persona
+from nucleo.pendientes import Pendiente
+from nucleo.reglas import Resultado, cargar_listas, cargar_reglas, edad_a_corte, evaluar
+
+RAIZ = Path(__file__).resolve().parents[2]
+_GESTANTE = re.compile(r"O\d|Z3[345]|Z32\.1")  # CIE-10: capítulo O, supervisión de embarazo, embarazo confirmado
+_NUMERO = r"[\s:=]*(\d+(?:[.,]\d+)?)"
+# shortcut: expresiones sobre el texto libre de "Resultados de apoyo"; si un examen viene escrito de otra forma no se
+# toma y va el comodín. Ampliar con los textos que no se reconozcan.
+_LABORATORIOS = {
+    "hemoglobina": r"\bh\w{0,2}moglobina",  # "hemoglobina glicosilada 5.3" no cuenta: después del nombre no hay número
+    "glicemia": r"\b(?:glucosa|glicemia)(?:\s+basal)?",
+    "ldl": r"\b(?:colesterol\s+)?ldl",
+    "hdl": r"\b(?:colesterol\s+)?hdl",
+    "trigliceridos": r"\btrigl[ií]c[eé]ridos",
+    "creatinina": r"\bcreat(?:inina)?",
+}
+
+
+@dataclass
+class Fila202:
+    documento: str
+    grupo_eps: str
+    campos: dict[int, str]
+    origen: dict[int, str]  # "rips", "historia", "comodin", "usuario", "cop" o "fijo" (constante o "no aplica")
+    resultados: list[Resultado] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class Receta:
+    fijos: dict[int, str]
+    datos: dict[int, dict]
+    grupos: list[dict]
+
+    def campos(self) -> list[int]:
+        salida = list(self.fijos) + list(self.datos)
+        for grupo in self.grupos:
+            salida += list(grupo["sin_dato"])
+        return salida
+
+
+def cargar_receta(ruta: Path = RAIZ / "recetas/202.yaml") -> Receta:
+    contenido = yaml.safe_load(Path(ruta).read_text(encoding="utf-8"))
+    receta = Receta({int(k): str(v) for k, v in contenido["fijos"].items()},
+                    {int(k): v for k, v in contenido["datos"].items()}, contenido["grupos"])
+    for grupo in receta.grupos:
+        grupo["sin_dato"] = {int(k): str(v) for k, v in grupo["sin_dato"].items()}
+        grupo["no_aplica"] = {int(k): str(v) for k, v in grupo["no_aplica"].items()}
+        if set(grupo["sin_dato"]) != set(grupo["no_aplica"]):
+            raise ValueError(f"Receta del 202: el grupo {grupo['nombre']} no tiene los mismos campos en sin_dato y no_aplica")
+    campos = receta.campos()
+    if sorted(campos) != list(range(119)):
+        raise ValueError("Receta del 202: cada campo de 0 a 118 debe aparecer una sola vez")
+    return receta
+
+
+def valores_laboratorio(texto: str) -> dict[str, str]:
+    salida = {}
+    for examen, patron in _LABORATORIOS.items():
+        m = re.search(patron + _NUMERO, texto, re.IGNORECASE)
+        if m:
+            salida[examen] = m[1].replace(",", ".")
+    return salida
+
+
+def _numero(valor: float) -> str:
+    return f"{valor:g}"
+
+
+def _fuentes(persona: Persona, cop: dict) -> dict[str, dict]:
+    """Datos de la persona para los grupos de la receta: fuente -> {"fecha", "valor"}."""
+    salida = {}
+    atenciones = sorted(persona.atenciones, key=lambda a: a.fecha)
+    historias = [a.historia for a in atenciones if a.historia]
+    for h in historias:  # la última atención con dato manda
+        relleno = h.imc is not None and 0 < h.imc < 10  # "Peso 1 Kg, Talla 1,00": valores de relleno, no medidas
+        if h.peso and not relleno:
+            salida["peso"] = {"fecha": h.fecha_atencion, "valor": _numero(h.peso)}
+        if h.talla_cm and not relleno:
+            salida["talla"] = {"fecha": h.fecha_atencion, "valor": _numero(round(h.talla_cm))}
+        if any(_GESTANTE.match(d.cie10) for d in h.diagnosticos):
+            salida["gestante"] = {"valor": "1"}
+        for fecha, texto in sorted(h.resultados):
+            for examen, valor in valores_laboratorio(texto).items():
+                salida[f"laboratorio:{examen}"] = {"fecha": fecha, "valor": valor}
+    if atenciones:
+        salida["consulta"] = {"fecha": atenciones[-1].fecha}
+    if persona.documento in cop:
+        fecha, valor = cop[persona.documento]
+        salida["cop"] = {"fecha": fecha, "valor": valor}
+    return salida
+
+
+def _aplica(condicion: dict, sexo: str, edad: tuple[int, int, int] | None, gestante: bool) -> bool:
+    if "sexo" in condicion and condicion["sexo"] != sexo:
+        return False
+    if condicion.get("gestante") and not gestante:
+        return False
+    for clave, posicion in (("edad_dias", 0), ("edad_meses", 1), ("edad_anios", 2)):
+        if clave in condicion:
+            if edad is None or not condicion[clave][0] <= edad[posicion] <= condicion[clave][1]:
+                return False
+    return True
+
+
+def _origen_fuente(fuente: str) -> str:
+    return {"consulta": "rips", "cop": "cop"}.get(fuente, "historia")
+
+
+def _fila(receta: Receta, persona: Persona, consecutivo: int, corte: date, cop: dict,
+          respuestas: dict) -> tuple[Fila202, list[Pendiente]]:
+    doc = persona.documento
+    campos, origen, pendientes = {}, {}, []
+
+    def pendiente(campo: int, dato: str, p: dict):
+        pendientes.append(Pendiente(doc, campo, dato, "202", p["fuente"], p["pregunta"], p["responsable"], p.get("bloquea", False)))
+
+    for campo, valor in receta.fijos.items():
+        campos[campo], origen[campo] = valor, "fijo"
+    for campo, d in receta.datos.items():
+        valor = str(consecutivo) if d["dato"] == "consecutivo" else (getattr(persona, d["dato"]) or "")
+        campos[campo] = valor or d.get("vacio", "")
+        origen[campo] = "fijo" if d["dato"] == "consecutivo" else ("historia" if d["dato"] == "nacimiento" else "rips")
+        if not valor and "pendiente" in d:
+            pendiente(campo, d["dato"], d["pendiente"])
+
+    # Lo que la persona respondió sobre sexo, nacimiento o gestación cambia qué grupos aplican.
+    sexo = respuestas.get((doc, 10), campos[10])
+    edad = edad_a_corte(respuestas.get((doc, 9), campos[9]), corte)
+    fuentes = _fuentes(persona, cop)
+    gestante = respuestas.get((doc, 14), fuentes.get("gestante", {}).get("valor")) == "1"
+    if gestante and "consulta" in fuentes:
+        fuentes["control_prenatal"] = fuentes["consulta"]
+    for grupo in receta.grupos:
+        dato = grupo.get("dato", {})
+        encontrado = fuentes.get(dato.get("fuente"))
+        if encontrado:
+            for campo, clave in dato.items():
+                if campo != "fuente":
+                    campos[int(campo)], origen[int(campo)] = encontrado[clave], _origen_fuente(dato["fuente"])
+            for campo in set(grupo["sin_dato"]) - {int(c) for c in dato if c != "fuente"}:
+                campos[campo], origen[campo] = grupo["sin_dato"][campo], "comodin"
+        elif _aplica(grupo["aplica"], sexo, edad, gestante):
+            for campo, valor in grupo["sin_dato"].items():
+                campos[campo], origen[campo] = valor, "comodin"
+            if "pendiente" in grupo:
+                pendiente(min(grupo["sin_dato"]), grupo["nombre"], grupo["pendiente"])
+        else:
+            for campo, valor in grupo["no_aplica"].items():
+                campos[campo], origen[campo] = valor, "fijo"
+
+    for (documento, campo), valor in respuestas.items():
+        if documento == doc:
+            campos[campo], origen[campo] = valor, "usuario"
+    pendientes = [p for p in pendientes if (doc, p.campo) not in respuestas]
+    return Fila202(doc, persona.grupo_eps, dict(sorted(campos.items())), origen), pendientes
+
+
+def filas_202(base: BaseMes, fecha_corte: str, cop: dict[str, tuple[str, str]] | None = None,
+              respuestas: dict[tuple[str, int], str] | None = None) -> tuple[list[Fila202], list[Pendiente]]:
+    """cop: documento -> (fecha de la atención de salud bucal, COP de 12 dígitos).
+    respuestas: (documento, campo) -> valor que dio la persona del puesto."""
+    receta = cargar_receta()
+    reglas, listas = cargar_reglas(RAIZ / "reglas/202.yaml"), cargar_listas(RAIZ / "reglas/listas_prevalidador.yaml")
+    corte = date.fromisoformat(fecha_corte)
+    filas, pendientes = [], []
+    # Solo personas con alguna consulta del mes: la de otro mes facturada ahora ya se reportó en su mes.
+    personas = [p for p in base.personas if any(a.fecha.startswith(base.periodo) for a in p.atenciones)]
+    for numero, persona in enumerate(personas, start=1):
+        fila, suyos = _fila(receta, persona, numero, corte, cop or {}, respuestas or {})
+        fila.resultados = evaluar(reglas, fila.campos, fecha_corte, listas)
+        filas.append(fila)
+        pendientes += suyos
+    return filas, pendientes
