@@ -41,6 +41,19 @@ def test_txt_ansi_con_enie():
     assert [l.split(b"|")[1] for l in lineas[:2]] == [b"1", b"2"]
 
 
+def test_zip_fenix_cumple_regla_archivo(puesto, tmp_path):
+    from pathlib import Path
+
+    from nucleo.reglas import cargar_reglas, evaluar_archivo
+
+    reglas = cargar_reglas(Path(__file__).resolve().parents[1] / "reglas/202.yaml")
+    regla = next(r for r in reglas if r.codigo == "R202-ARCHIVO")
+    assert evaluar_archivo(regla, puesto.parent / "FORMATOS/254830299025_10122026.zip", PERFIL) == []  # aceptado
+    with pytest.raises(ValueError, match="no cumple el formato"):
+        guardar_zip_fenix(b"2|1|x\n", tmp_path, date(2026, 12, 10), PERFIL)  # LF en vez de CRLF
+    assert list(tmp_path.iterdir()) == []  # el zip malo no queda
+
+
 def test_zip_solo_txt(tmp_path):
     archivo = guardar_zip_fenix(b"2|1|x\r\n", tmp_path, date(2026, 12, 10), PERFIL)
     assert archivo.ruta.name == "254830299025_10122026.zip"

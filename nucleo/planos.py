@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 from nucleo.perfil import valor
-from nucleo.reglas import Resultado, cargar_listas, cargar_reglas, evaluar
+from nucleo.reglas import Resultado, cargar_listas, cargar_reglas, evaluar, evaluar_archivo
 
 RAIZ = Path(__file__).resolve().parents[1]
 
@@ -71,10 +71,16 @@ def validar_fenix(filas: list[list[str]], fecha_corte: str) -> list[tuple[int, R
 
 
 def guardar_zip_fenix(contenido: bytes, carpeta: Path, fecha: date, perfil: dict) -> ArchivoPlano:
+    """Guarda el zip y lo revisa con las reglas de forma `archivo` del 202; si falla, lo borra y no se entrega."""
     nombre = f"{valor(perfil, 'puesto.codigo_habilitacion')}_{fecha:%d%m%Y}"
     ruta = Path(carpeta) / f"{nombre}.zip"
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(ruta, "w", zipfile.ZIP_DEFLATED) as z:
         z.writestr(f"{nombre}.txt", contenido)
+    fallas = [r for regla in cargar_reglas(RAIZ / "reglas/202.yaml") if regla.forma == "archivo"
+              for r in evaluar_archivo(regla, ruta, perfil)]
+    if fallas:
+        ruta.unlink()
+        raise ValueError(f"{fallas[0].mensaje}. {fallas[0].correccion}.")
     datos = ruta.read_bytes()
     return ArchivoPlano(ruta, len(datos), hashlib.sha256(datos).hexdigest())

@@ -13,6 +13,23 @@ reglas:
   mensaje: La línea no tiene los 119 campos del 202
   correccion: Revisar que la fila tenga todas las columnas de la plantilla, sin las columnas vacías K y L
   fuente: Res. 202 de 2021, anexo técnico 1
+- codigo: R202-ARCHIVO
+  forma: archivo
+  exigir:
+    nombre: "re:@perfil.codigo_habilitacion_\\d{8}\\.zip"
+    zip_solo_txt: true
+    codificacion: cp1252
+    bom: false
+    separador: "|"
+    fin_linea: CRLF
+    linea_vacia_final: false
+  severidad: critico
+  mensaje: El zip para Fénix no cumple el formato del archivo
+  correccion: Volver a generar el zip con el programa; no lo abra ni lo guarde con otro programa
+  fuente: Res. 202 de 2021, anexo técnico 1; radicado 18832 aceptado por Fénix (2026-12-10)
+  nivel: nacional
+  estado: vigente
+  prueba: test_zip_fenix_cumple_regla_archivo
 - codigo: R202-LISTA
   forma: lista
   severidad: critico
