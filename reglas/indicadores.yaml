@@ -1,0 +1,1235 @@
+# Catálogo de indicadores con ficha técnica (M10). Origen: cuadro de mando y fichas técnicas del 2026-12-25.
+# Referentes: Res. 256 de 2016 y sus fichas (MinSalud 2017), Res. 3280 de 2018, Res. 1552 de 2013, archivos de Nueva EPS.
+version: 1
+vigente_desde: '2026-12-25'
+nota: 'Fichas técnicas del cuadro de mando del Puesto de Salud Nariño. Metas y fuentes se pueden ajustar en el nivel puesto. valores_referencia_2026
+  (mes: valor) es la referencia de la prueba P-18.'
+perspectivas:
+- Usuario
+- Procesos internos
+- Aprendizaje y crecimiento
+- Financiera
+indicadores:
+- codigo: RCM-01
+  nombre: Captación de personas con hipertensión arterial de 18 a 69 años
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Identificar e inscribir en el programa a los hipertensos esperados en la población afiliada.
+  numerador: Personas de 18 a 69 años con diagnóstico de HTA identificadas en el programa (Nueva EPS subsidiado)
+  denominador: Personas de 18 a 69 años esperadas con HTA (población afiliada × prevalencia de referencia 22,51 %)
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 90
+  umbral: 70
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Archivo de indicadores de Nueva EPS (Territorio 2, IPS 99837) (hoja PREVALENCIA)
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales / Enfermería (inscripción al programa)
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.2.5; meta de Nueva EPS 90 %
+  observaciones: 'En noviembre: 25 identificados de 52 esperados. Hay 11 hipertensos o diabéticos de Nueva EPS atendidos que no están inscritos.'
+  calculo: externo
+  valores_referencia_2026:
+    2: 40.0
+    3: 40.0
+    4: 35.9
+    5: 35.9
+    6: 35.9
+    8: 57.1
+    9: 49.0
+    10: 47.1
+    11: 48.1
+- codigo: RCM-02
+  nombre: Captación de personas con diabetes mellitus de 20 a 79 años
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Identificar e inscribir a los diabéticos esperados.
+  numerador: Personas de 20 a 79 años con DM identificadas
+  denominador: Personas de 20 a 79 años esperadas con DM (prevalencia de referencia 8,6 %, Circular 009 de 2024 de Nueva EPS)
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 90
+  umbral: 70
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Archivo de indicadores de Nueva EPS (Territorio 2, IPS 99837)
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales / Enfermería
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.2.7 (allí 18 a 69 años); meta de Nueva EPS 90 %
+  observaciones: 'DATO INCONSISTENTE en noviembre: Nueva EPS calcula 1,2 personas esperadas y 0 identificadas, pero el Anexo 5 trae 16 diabéticos.
+    Solicitar revisión a Nueva EPS.'
+  calculo: externo
+  valores_referencia_2026:
+    2: 44.9
+    3: 44.9
+    4: 54.8
+    5: 54.4
+    6: 53.8
+    7: 53.6
+    8: 62.7
+    9: 32.9
+    10: 71.3
+    11: 0.0
+- codigo: RCM-03
+  nombre: Captación de personas con enfermedad renal crónica de 20 años y más
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Identificar a las personas con ERC esperadas.
+  numerador: Personas de 20 años y más con diagnóstico de ERC identificadas
+  denominador: 'Personas esperadas con ERC (prevalencia de referencia 10,8 %): 33 en noviembre'
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 80
+  umbral: 60
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Archivo de indicadores de Nueva EPS (Territorio 2, IPS 99837)
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales (estadio con creatinina y microalbuminuria)
+  referencia_normativa: Meta de Nueva EPS 80 %; lineamientos de la ruta cardio-cerebro-vascular-metabólica (MinSalud)
+  observaciones: '0 % todo el año: sin creatinina y microalbuminuria registradas no se puede estadificar la función renal.'
+  calculo: externo
+  valores_referencia_2026:
+    2: 0
+    3: 0
+    4: 0
+    5: 0
+    6: 0
+    8: 0
+    9: 0
+    10: 0
+    11: 0
+- codigo: RCM-04
+  nombre: Pacientes con enfermedades precursoras con TA < 140/90 mmHg
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Controlar la tensión arterial de hipertensos y diabéticos.
+  numerador: Pacientes del programa con la última TA del semestre < 140/90
+  denominador: Pacientes del programa (precursoras de ERC) reportados
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 60
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Tendencia Fénix de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales (TA en cada control)
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.2.6 (hipertensos controlados < 140/90 en el último
+    semestre); meta de Nueva EPS 60 %
+  observaciones: 'Noviembre: 14 controlados, 6 no controlados, 1 sin dato, de 21.'
+  calculo: externo
+  valores_referencia_2026:
+    1: 0
+    2: 9.5
+    3: 4.5
+    4: 4.3
+    5: 4.5
+    6: 4.5
+    7: 5.0
+    8: 52.4
+    9: 47.8
+    10: 47.8
+    11: 66.7
+- codigo: RCM-05
+  nombre: Hipertensos de 60 años y más con TA < 150/90 mmHg
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Controlar la tensión arterial del adulto mayor hipertenso.
+  numerador: Hipertensos ≥ 60 años con la última TA < 150/90
+  denominador: Hipertensos ≥ 60 años reportados
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 60
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Tendencia Fénix de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Meta de Nueva EPS 60 %
+  observaciones: 'Noviembre: 17 de 33; 6 sin dato.'
+  calculo: externo
+  valores_referencia_2026:
+    1: 0
+    2: 8.0
+    3: 8.0
+    4: 8.3
+    5: 8.0
+    6: 8.0
+    7: 7.7
+    8: 25.0
+    9: 42.9
+    10: 44.1
+    11: 51.5
+- codigo: RCM-06
+  nombre: Diabéticos controlados (HbA1c < 7 %)
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Lograr el control glucémico de los diabéticos.
+  numerador: Diabéticos con HbA1c < 7 % en el último semestre
+  denominador: Diabéticos reportados
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 50
+  umbral: 35
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Tendencia Fénix de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales (resultado de HbA1c con fecha)
+  referencia_normativa: 'Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.2.8; meta de Nueva EPS 50 %; PDSP 2022-2031: 80 %
+    de diabetes controlada a 2031'
+  observaciones: 'Noviembre: 0 de 16; 11 SIN DATO (resultado no registrado) y 5 no controlados.'
+  calculo: externo
+  valores_referencia_2026:
+    1: 0
+    2: 7.1
+    3: 0
+    4: 0
+    5: 0
+    6: 0
+    7: 0
+    8: 18.8
+    9: 11.1
+    10: 11.1
+    11: 0
+- codigo: RCM-07
+  nombre: Calificación de metas terapéuticas – programa de hipertensión
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Cumplir el conjunto de metas clínicas del hipertenso.
+  numerador: Suma de puntos de metas cumplidas por paciente (TA 25, LDL 25, microalbuminuria 25, glicemia 5, HDL 5, triglicéridos 5, IMC 5, cintura
+    5)
+  denominador: Pacientes del programa de hipertensión
+  formula: Promedio de puntos por paciente (0 a 100)
+  unidad: puntos
+  meta: 75
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Archivo de indicadores de Nueva EPS (Territorio 2, IPS 99837) (hoja METAS TERAPEUTICAS) y Anexo 5
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales (signos, medidas y laboratorios con fecha)
+  referencia_normativa: 'Meta de Nueva EPS 75 puntos. Pesos deducidos del Anexo 5: confirmar con Nueva EPS'
+  observaciones: Una meta sin dato vigente vale 0. En noviembre nadie suma puntos de microalbuminuria (0 de 52).
+  calculo: externo
+  valores_referencia_2026:
+    6: 30
+    9: 17
+    10: 13
+    11: 20
+- codigo: RCM-08
+  nombre: Calificación de metas terapéuticas – programa de diabetes
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Cumplir el conjunto de metas clínicas del diabético.
+  numerador: Suma de puntos por paciente (HbA1c 20, LDL 20, TA 20, glicemia 4, HDL 4, triglicéridos 4, IMC 4, cintura 4; microalbuminuria 20 inferido)
+  denominador: Pacientes del programa de diabetes
+  formula: Promedio de puntos por paciente (0 a 100)
+  unidad: puntos
+  meta: 75
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Archivo de indicadores de Nueva EPS (Territorio 2, IPS 99837) y Anexo 5
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: 'Meta de Nueva EPS 75 puntos. Pesos deducidos: confirmar con Nueva EPS'
+  observaciones: Solo 3 de 52 pacientes cumplen la meta de HbA1c en el Anexo 5 de noviembre.
+  calculo: externo
+  valores_referencia_2026:
+    6: 0
+    9: 20
+    10: 20
+    11: 25
+- codigo: RCM-09
+  nombre: Personas estudiadas para enfermedad renal crónica (Nueva EPS)
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Estudiar la función renal de la población a riesgo.
+  numerador: Personas con creatinina (TFG) y microalbuminuria en el periodo
+  denominador: Población a estudiar
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 70
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Archivo de indicadores de Nueva EPS (Territorio 2, IPS 99837) (hoja ESTUDIADOS; aparece con el código antiguo 99505)
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Meta de Nueva EPS 70 %
+  observaciones: Sin dato de septiembre a noviembre en el archivo de Nueva EPS.
+  calculo: externo
+  valores_referencia_2026:
+    5: 2.1
+    6: 2.1
+    7: 0
+    8: 0
+- codigo: RCM-10
+  nombre: Hipertensos con medición de colesterol LDL en el año
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Evaluar el riesgo lipídico del hipertenso.
+  numerador: Hipertensos con al menos una medición de LDL en el año
+  denominador: Hipertensos del programa
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 80
+  umbral: 60
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: 'Mensual (ficha oficial: anual)'
+  fuente: Anexo 5 de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales (resultado con fecha)
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha P.1.14 (sin meta oficial; meta institucional 80 %)
+  observaciones: 'Noviembre: 12 de 49.'
+  calculo: externo
+  valores_referencia_2026:
+    11: 24.5
+- codigo: RCM-11
+  nombre: Diabéticos con HbA1c tomada en el último semestre
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Seguir el control glucémico.
+  numerador: Diabéticos con HbA1c en el último semestre
+  denominador: Diabéticos del programa
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 80
+  umbral: 60
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: 'Mensual (ficha oficial: anual)'
+  fuente: Anexo 5 de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha P.1.15 (meta institucional 80 %)
+  observaciones: 'Noviembre: 5 de 16.'
+  calculo: externo
+  valores_referencia_2026:
+    11: 31.3
+- codigo: RCM-12
+  nombre: Hipertensos estudiados para enfermedad renal crónica
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Detectar daño renal en el hipertenso.
+  numerador: Hipertensos con creatinina y microalbuminuria en el año
+  denominador: Hipertensos del programa
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 70
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: 'Mensual (ficha oficial: anual)'
+  fuente: Anexo 5 de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha P.1.17 (meta de Nueva EPS para estudiados 70 %)
+  observaciones: 'Noviembre: 1 de 49.'
+  calculo: externo
+  valores_referencia_2026:
+    11: 2.0
+- codigo: RCM-13
+  nombre: Diabéticos estudiados para enfermedad renal crónica
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Detectar daño renal en el diabético.
+  numerador: Diabéticos con creatinina y microalbuminuria en el año
+  denominador: Diabéticos del programa
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 70
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: 'Mensual (ficha oficial: anual)'
+  fuente: Anexo 5 de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha P.1.18
+  observaciones: 'Noviembre: 1 de 16.'
+  calculo: externo
+  valores_referencia_2026:
+    11: 6.3
+- codigo: RCM-14
+  nombre: Hipertensos con TA < 140/90 en la última consulta (todas las EPS)
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Medir el control de TA con las historias del puesto.
+  numerador: Hipertensos atendidos con la última TA < 140/90
+  denominador: Hipertensos atendidos con TA registrada
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 60
+  umbral: 50
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Trimestral
+  fuente: Historias clínicas sep–nov
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.2.6 (adaptado a la IPS)
+  observaciones: 'Sep–nov: 99 de 146.'
+  calculo: automatico
+  valores_referencia_2026:
+    11: 67.8
+- codigo: RCM-15
+  nombre: Diabéticos con HbA1c registrada en la historia (todas las EPS)
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Asegurar que el resultado quede en la historia.
+  numerador: Diabéticos atendidos con valor de HbA1c en la historia
+  denominador: Diabéticos atendidos
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 80
+  umbral: 60
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Trimestral
+  fuente: Historias clínicas sep–nov
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha P.1.15 (adaptado)
+  observaciones: 'Sep–nov: 10 de 42.'
+  calculo: automatico
+  valores_referencia_2026:
+    11: 23.8
+- codigo: RCM-16
+  nombre: Exámenes ordenados con toma registrada a 30 días
+  area: Ruta cardiometabólica
+  perspectiva: Usuario
+  objetivo: Cerrar el ciclo orden–toma–resultado.
+  numerador: Exámenes ordenados con toma en RIPS AP dentro de 30 días
+  denominador: Exámenes ordenados en la historia
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 60
+  umbral: 40
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Historia clínica + RIPS AP
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales / laboratorio
+  referencia_normativa: Plan de mitigación de riesgos (R11)
+  observaciones: 'Octubre: tamizajes de cáncer ordenados sin toma registrada.'
+  calculo: automatico
+  valores_referencia_2026:
+    10: 0
+- codigo: MAT-01
+  nombre: Gestantes con VIH, sífilis y hepatitis B registrados
+  area: Materno perinatal
+  perspectiva: Usuario
+  objetivo: Prevenir la transmisión materno-infantil.
+  numerador: Gestantes activas con los tres tamizajes del trimestre con resultado registrado
+  denominador: Gestantes activas en el periodo
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 80
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Historias clínicas, RIPS AP y SIGIRES
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales / Enfermería
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.2.1 (tamización VIH en gestantes); compromiso 4 UTAGRD
+    Nueva EPS
+  observaciones: 'Noviembre: 0 de 2 (una con órdenes sin resultado; otra sin hepatitis B).'
+  calculo: automatico
+  valores_referencia_2026:
+    11: 0
+- codigo: MAT-02
+  nombre: Puérperas con control posparto registrado
+  area: Materno perinatal
+  perspectiva: Usuario
+  objetivo: Asegurar el control del puerperio.
+  numerador: Puérperas del periodo con control posparto registrado
+  denominador: Puérperas del periodo
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 80
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Historias clínicas
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales / Enfermería
+  referencia_normativa: Res. 3280 de 2018 (ruta materno perinatal)
+  observaciones: 'Sep–nov: 1 de 2.'
+  calculo: automatico
+  valores_referencia_2026:
+    11: 50
+- codigo: MAT-03
+  nombre: Cargas semanales de SIGIRES completas y a tiempo
+  area: Materno perinatal
+  perspectiva: Procesos internos
+  objetivo: Reportar a tiempo y completo el seguimiento de gestantes.
+  numerador: Cargas semanales completas y a tiempo
+  denominador: Cargas semanales del periodo
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 80
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Semanal / mensual
+  fuente: Constancias de carga SIGIRES
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Enfermería
+  referencia_normativa: Lineamiento SIGIRES de Nueva EPS
+  observaciones: 'Noviembre: gestantes con 12 y 7 datos faltantes.'
+  calculo: externo
+  valores_referencia_2026:
+    11: 0
+- codigo: PAI-01
+  nombre: Cobertura de pentavalente 1.ª dosis en menores de 1 año
+  area: PAI
+  perspectiva: Usuario
+  objetivo: Alcanzar coberturas útiles de vacunación.
+  numerador: Niños vacunados con la dosis (acumulado desde enero)
+  denominador: Meta programática anual (17 menores de 1 año)
+  formula: Acumulado / meta anual × 100; se compara con lo esperado al corte (meta × mes / 12)
+  unidad: '%'
+  meta: 95
+  umbral: 80
+  sentido: MAYOR
+  tipo: ACUM
+  periodicidad: Mensual
+  fuente: Anexo 3 de coberturas y registro diario PAI
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha D.2.x; Lineamientos PAI (coberturas útiles ≥ 95 %)
+  observaciones: ''
+  calculo: externo
+  valores_referencia_2026:
+    1: 5.9
+    2: 17.6
+    3: 17.6
+    4: 23.5
+    5: 29.4
+    6: 35.3
+    7: 41.2
+    8: 41.2
+    9: 47.1
+    10: 58.8
+    11: 64.7
+- codigo: PAI-02
+  nombre: Cobertura de pentavalente 2.ª dosis en menores de 1 año
+  area: PAI
+  perspectiva: Usuario
+  objetivo: Alcanzar coberturas útiles de vacunación.
+  numerador: Niños vacunados con la dosis (acumulado desde enero)
+  denominador: Meta programática anual (17)
+  formula: Acumulado / meta anual × 100; se compara con lo esperado al corte (meta × mes / 12)
+  unidad: '%'
+  meta: 95
+  umbral: 80
+  sentido: MAYOR
+  tipo: ACUM
+  periodicidad: Mensual
+  fuente: Anexo 3 de coberturas y registro diario PAI
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha D.2.x; Lineamientos PAI (coberturas útiles ≥ 95 %)
+  observaciones: ''
+  calculo: externo
+  valores_referencia_2026:
+    1: 0.0
+    2: 5.9
+    3: 5.9
+    4: 17.6
+    5: 17.6
+    6: 17.6
+    7: 29.4
+    8: 29.4
+    9: 35.3
+    10: 35.3
+    11: 41.2
+- codigo: PAI-03
+  nombre: Cobertura de pentavalente 3.ª dosis en menores de 1 año (trazador)
+  area: PAI
+  perspectiva: Usuario
+  objetivo: Alcanzar coberturas útiles de vacunación.
+  numerador: Niños vacunados con la dosis (acumulado desde enero)
+  denominador: Meta programática anual (17)
+  formula: Acumulado / meta anual × 100; se compara con lo esperado al corte (meta × mes / 12)
+  unidad: '%'
+  meta: 95
+  umbral: 80
+  sentido: MAYOR
+  tipo: ACUM
+  periodicidad: Mensual
+  fuente: Anexo 3 de coberturas y registro diario PAI
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha D.2.3; Lineamientos PAI (coberturas útiles ≥ 95 %)
+  observaciones: ''
+  calculo: externo
+  valores_referencia_2026:
+    1: 5.9
+    2: 11.8
+    3: 17.6
+    4: 35.3
+    5: 47.1
+    6: 58.8
+    7: 58.8
+    8: 64.7
+    9: 64.7
+    10: 70.6
+    11: 76.5
+- codigo: PAI-04
+  nombre: Cobertura de neumococo 2.ª dosis en menores de 1 año
+  area: PAI
+  perspectiva: Usuario
+  objetivo: Alcanzar coberturas útiles de vacunación.
+  numerador: Niños vacunados con la dosis (acumulado desde enero)
+  denominador: Meta programática anual (17)
+  formula: Acumulado / meta anual × 100; se compara con lo esperado al corte (meta × mes / 12)
+  unidad: '%'
+  meta: 95
+  umbral: 80
+  sentido: MAYOR
+  tipo: ACUM
+  periodicidad: Mensual
+  fuente: Anexo 3 de coberturas y registro diario PAI
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha D.2.x; Lineamientos PAI (coberturas útiles ≥ 95 %)
+  observaciones: ''
+  calculo: externo
+  valores_referencia_2026:
+    1: 5.9
+    2: 11.8
+    3: 11.8
+    4: 23.5
+    5: 23.5
+    6: 23.5
+    7: 35.3
+    8: 35.3
+    9: 41.2
+    10: 41.2
+    11: 47.1
+- codigo: PAI-05
+  nombre: Cobertura de triple viral en niños de 1 año
+  area: PAI
+  perspectiva: Usuario
+  objetivo: Alcanzar coberturas útiles de vacunación.
+  numerador: Niños vacunados con la dosis (acumulado desde enero)
+  denominador: Meta programática anual (16 niños de 1 año)
+  formula: Acumulado / meta anual × 100; se compara con lo esperado al corte (meta × mes / 12)
+  unidad: '%'
+  meta: 95
+  umbral: 80
+  sentido: MAYOR
+  tipo: ACUM
+  periodicidad: Mensual
+  fuente: Anexo 3 de coberturas y registro diario PAI
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha D.2.5; Lineamientos PAI (coberturas útiles ≥ 95 %)
+  observaciones: ''
+  calculo: externo
+  valores_referencia_2026:
+    1: 0.0
+    2: 18.8
+    3: 25.0
+    4: 25.0
+    5: 37.5
+    6: 62.5
+    7: 75.0
+    8: 87.5
+    9: 100.0
+    10: 112.5
+    11: 118.8
+- codigo: PAI-06
+  nombre: Cobertura de DPT 2.º refuerzo en niños de 5 años
+  area: PAI
+  perspectiva: Usuario
+  objetivo: Alcanzar coberturas útiles de vacunación.
+  numerador: Niños vacunados con la dosis (acumulado desde enero)
+  denominador: Meta programática anual (21 niños de 5 años)
+  formula: Acumulado / meta anual × 100; se compara con lo esperado al corte (meta × mes / 12)
+  unidad: '%'
+  meta: 95
+  umbral: 80
+  sentido: MAYOR
+  tipo: ACUM
+  periodicidad: Mensual
+  fuente: Anexo 3 de coberturas y registro diario PAI
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha D.2.x; Lineamientos PAI (coberturas útiles ≥ 95 %)
+  observaciones: El Anexo 3 original calculaba el DPT de 5 años sobre 16 niños; corregido sobre 21.
+  calculo: externo
+  valores_referencia_2026:
+    1: 0.0
+    2: 9.5
+    3: 9.5
+    4: 9.5
+    5: 14.3
+    6: 28.6
+    7: 28.6
+    8: 28.6
+    9: 42.9
+    10: 47.6
+    11: 57.1
+- codigo: PAI-07
+  nombre: Biológicos con saldo físico igual al kárdex
+  area: PAI
+  perspectiva: Procesos internos
+  objetivo: Garantizar la cadena de frío y el inventario.
+  numerador: Biológicos con saldo físico = kárdex en el inventario
+  denominador: Biológicos inventariados
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 95
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Semanal
+  fuente: Acta de inventario con dos firmas
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Lineamientos PAI; plan de mitigación (R21)
+  observaciones: 'Sin acta de inventario. Noviembre: lote de DPT vencido usado.'
+  calculo: externo
+  valores_referencia_2026: {}
+- codigo: PAI-08
+  nombre: Menores de 6 años de Nueva EPS con esquema al día (cobertura nominal)
+  area: PAI
+  perspectiva: Usuario
+  objetivo: Seguir niño por niño el esquema.
+  numerador: Menores identificados con esquema al día para la edad
+  denominador: Menores de Nueva EPS identificados
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 90
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Registro diario PAI y base de menores de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Auxiliar vacunadora
+  referencia_normativa: Compromiso 2 UTAGRD Nueva EPS
+  observaciones: 'Noviembre: 5 de 6 (1 por verificar).'
+  calculo: externo
+  valores_referencia_2026:
+    11: 83.3
+- codigo: ACC-01
+  nombre: Oportunidad de la consulta de medicina general de primera vez
+  area: Acceso
+  perspectiva: Usuario
+  objetivo: Atender dentro del estándar.
+  numerador: Suma de días entre la solicitud y la cita de primera vez
+  denominador: Citas de primera vez asignadas
+  formula: Numerador / denominador
+  unidad: días
+  meta: 3
+  umbral: 5
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Agenda de citas
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda (fecha real de solicitud)
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.3.1 (días calendario; excluye controles); Res. 1552
+    de 2013 (3 días hábiles)
+  observaciones: 'Junio: apertura de agenda mensual (24 días).'
+  calculo: automatico
+  valores_referencia_2026:
+    5: 0.9
+    6: 24.0
+    7: 3.0
+    8: 7.5
+    9: 8.1
+    10: 1.4
+    11: 1.8
+- codigo: ACC-02
+  nombre: Oportunidad de la consulta de odontología general de primera vez
+  area: Acceso
+  perspectiva: Usuario
+  objetivo: Atender dentro del estándar.
+  numerador: Suma de días entre la solicitud y la cita de primera vez
+  denominador: Citas de primera vez asignadas
+  formula: Numerador / denominador
+  unidad: días
+  meta: 3
+  umbral: 5
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Agenda de citas
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda
+  referencia_normativa: Res. 256 de 2016 (Sistema de Información para la Calidad), ficha E.3.2; Res. 1552 de 2013
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    5: 6.2
+    6: 3.0
+    7: 1.5
+    8: 1.8
+    9: 2.2
+    10: 13.1
+    11: 1.9
+- codigo: ACC-03
+  nombre: Oportunidad de la consulta de enfermería
+  area: Acceso
+  perspectiva: Usuario
+  objetivo: Medir el acceso a enfermería.
+  numerador: Suma de días entre la solicitud y la cita
+  denominador: Citas de enfermería asignadas
+  formula: Numerador / denominador
+  unidad: días
+  meta: 3
+  umbral: 5
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Agenda de enfermería
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda / Enfermería
+  referencia_normativa: Indicador institucional
+  observaciones: 'Dato insuficiente: la agenda de enfermería casi no se registra.'
+  calculo: automatico
+  valores_referencia_2026: {}
+- codigo: ACC-04
+  nombre: Inasistencia a citas de medicina general
+  area: Acceso
+  perspectiva: Usuario
+  objetivo: Reducir las citas perdidas.
+  numerador: Citas con demanda cumplida = NO
+  denominador: Citas con registro de asistencia (SI + NO)
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 10
+  umbral: 15
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Agenda de citas
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda
+  referencia_normativa: Indicador institucional
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    5: 8.6
+    6: 14.9
+    7: 9.9
+    8: 20.5
+    9: 14.6
+    10: 18.2
+    11: 15.2
+- codigo: ACC-05
+  nombre: Inasistencia a citas de odontología
+  area: Acceso
+  perspectiva: Usuario
+  objetivo: Reducir las citas perdidas.
+  numerador: Citas con demanda cumplida = NO
+  denominador: Citas con registro de asistencia
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 10
+  umbral: 15
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Agenda de citas
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda
+  referencia_normativa: Indicador institucional
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    5: 38.5
+    6: 9.3
+    7: 32.3
+    8: 14.8
+    9: 12.5
+    10: 25.3
+    11: 20.9
+- codigo: ACC-06
+  nombre: Inasistencia a jornadas de especialistas
+  area: Acceso
+  perspectiva: Usuario
+  objetivo: Aprovechar los cupos de especialista.
+  numerador: Citas de especialista no cumplidas
+  denominador: Citas de especialista con registro de asistencia
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 10
+  umbral: 15
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Por jornada / mensual
+  fuente: ESPECIALIDADES_2026
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda
+  referencia_normativa: Indicador institucional
+  observaciones: 'Acumulado jun–dic: 18 de 159; 37 citas sin registro.'
+  calculo: automatico
+  valores_referencia_2026:
+    11: 11.3
+- codigo: ACC-07
+  nombre: Pacientes de los listados de demanda inducida gestionados
+  area: Acceso
+  perspectiva: Usuario
+  objetivo: Recuperar a los pacientes con controles o actividades pendientes.
+  numerador: Pacientes contactados con resultado registrado
+  denominador: Pacientes en los listados de demanda inducida
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 90
+  umbral: 70
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Listados de demanda inducida por EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Equipo del puesto
+  referencia_normativa: Instructivo de demanda inducida de Nueva EPS
+  observaciones: 'Inicia en diciembre: 257 pacientes.'
+  calculo: automatico
+  valores_referencia_2026: {}
+- codigo: CAL-01
+  nombre: Cumplimiento de la lista de chequeo de la historia clínica – médicos
+  area: Calidad del dato
+  perspectiva: Aprendizaje y crecimiento
+  objetivo: Registro clínico completo y correcto.
+  numerador: Ítems C04 a C13 cumplidos
+  denominador: Ítems C04 a C13 evaluados
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 95
+  umbral: 90
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Lista de chequeo al 100 % de las historias
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 1995 de 1999 (historia clínica); plan de mitigación (R24)
+  observaciones: 'Noviembre: Ortega 98,2 %, Cadena 96,3 %, Rozo 95,2 %.'
+  calculo: automatico
+  valores_referencia_2026:
+    9: 95.4
+    10: 95.1
+    11: 96.9
+- codigo: CAL-02
+  nombre: Errores de historia clínica por cada 100 historias
+  area: Calidad del dato
+  perspectiva: Aprendizaje y crecimiento
+  objetivo: Disminuir los errores de registro.
+  numerador: Errores C01 a C13
+  denominador: Historias evaluadas / 100
+  formula: Numerador / denominador
+  unidad: errores por 100
+  meta: 20
+  umbral: 35
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Lista de chequeo
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales / Admisiones y agenda
+  referencia_normativa: Indicador institucional
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    9: 37.9
+    10: 46.6
+    11: 28.3
+- codigo: CAL-03
+  nombre: Pacientes de la ruta cardiovascular sin clasificación del riesgo cardiovascular
+  area: Calidad del dato
+  perspectiva: Aprendizaje y crecimiento
+  objetivo: Clasificar el riesgo de todo paciente de la ruta.
+  numerador: Pacientes con HTA o DM sin clasificación del RCV en la historia
+  denominador: Pacientes con HTA o DM atendidos
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 20
+  umbral: 50
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Lista de chequeo (C11)
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 3280 de 2018 (clasificación del riesgo cardiovascular); plan de mitigación (R01)
+  observaciones: Meta ≤ 50 % en diciembre de 2026 y ≤ 20 % en marzo de 2027.
+  calculo: automatico
+  valores_referencia_2026:
+    9: 74.3
+    10: 58.0
+    11: 78.3
+- codigo: CAL-04
+  nombre: Adultos sin cintura y muñeca registradas
+  area: Calidad del dato
+  perspectiva: Aprendizaje y crecimiento
+  objetivo: Registrar las medidas de SISVAN y de la meta de cintura.
+  numerador: Historias de adultos sin cintura o muñeca
+  denominador: Historias de adultos
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 10
+  umbral: 30
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Lista de chequeo (C17)
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Médicos generales
+  referencia_normativa: Res. 2465 de 2016 (antropometría) y SISVAN; plan de mitigación (R02)
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    9: 86.6
+    10: 78.4
+    11: 89.2
+- codigo: CAL-05
+  nombre: Identificación completa del paciente
+  area: Calidad del dato
+  perspectiva: Procesos internos
+  objetivo: Identificar correctamente a cada paciente.
+  numerador: Historias con identificación completa
+  denominador: Historias evaluadas
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 98
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Lista de chequeo (C01)
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda
+  referencia_normativa: Seguridad del paciente (identificación correcta)
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    9: 100
+    10: 99.3
+    11: 100
+- codigo: CAL-06
+  nombre: Diferencias entre la agenda y las historias clínicas
+  area: Calidad del dato
+  perspectiva: Procesos internos
+  objetivo: Agenda fiel a lo atendido.
+  numerador: Hallazgos agenda vs historia en el mes
+  denominador: — (conteo)
+  formula: Conteo
+  unidad: hallazgos
+  meta: 120
+  umbral: 200
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Cruce agenda – historias – RIPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Admisiones y agenda
+  referencia_normativa: Plan de mitigación (R06)
+  observaciones: 'Noviembre: 66 atendidos sin agenda; 29 citas cumplidas sin historia.'
+  calculo: automatico
+  valores_referencia_2026:
+    10: 320
+    11: 402
+- codigo: CAL-07
+  nombre: Errores de identidad en los formatos entregados
+  area: Calidad del dato
+  perspectiva: Procesos internos
+  objetivo: Ningún dato de otro paciente en los reportes.
+  numerador: Filas con identidad errada
+  denominador: — (conteo)
+  formula: Conteo
+  unidad: errores
+  meta: 0
+  umbral: 1
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Verificación antes del envío
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Jefe de Enfermería
+  referencia_normativa: Reglas de diligenciamiento del puesto
+  observaciones: ''
+  calculo: externo
+  valores_referencia_2026:
+    10: 0
+    11: 0
+- codigo: FIN-01
+  nombre: Cumplimiento de la facturación (fecha, diagnóstico y CUPS)
+  area: Facturación y RIPS
+  perspectiva: Financiera
+  objetivo: Facturar lo atendido sin glosas.
+  numerador: Ítems C14 a C16 cumplidos
+  denominador: Ítems C14 a C16 evaluados
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 95
+  umbral: 90
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Comparativo RIPS vs historias
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Facturación ESE HUS
+  referencia_normativa: RIPS (Res. 3374 de 2000 y normas vigentes)
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    9: 91.1
+    10: 91.2
+    11: 93.3
+- codigo: FIN-02
+  nombre: Consultas programadas facturadas como urgencias (CUPS 890701)
+  area: Facturación y RIPS
+  perspectiva: Financiera
+  objetivo: CUPS acorde con el servicio.
+  numerador: Consultas de consulta externa facturadas con 890701
+  denominador: Consultas de medicina facturadas
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 2
+  umbral: 10
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: RIPS AC + historias
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Facturación ESE HUS
+  referencia_normativa: Clasificación Única de Procedimientos en Salud (CUPS)
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    9: 19.1
+    10: 17.6
+    11: 17.9
+- codigo: FIN-03
+  nombre: Consultas facturadas sin historia clínica
+  area: Facturación y RIPS
+  perspectiva: Financiera
+  objetivo: Toda factura con soporte.
+  numerador: Consultas en RIPS sin historia del mismo paciente y fecha
+  denominador: — (conteo)
+  formula: Conteo
+  unidad: consultas
+  meta: 0
+  umbral: 5
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Comparativo RIPS vs historias
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Facturación ESE HUS / Admisiones y agenda
+  referencia_normativa: Soporte de facturación
+  observaciones: ''
+  calculo: automatico
+  valores_referencia_2026:
+    11: 34
+- codigo: FIN-04
+  nombre: Meses con RIPS recibidos por Nueva EPS
+  area: Facturación y RIPS
+  perspectiva: Financiera
+  objetivo: Que la EPS reciba toda la producción.
+  numerador: Meses con RIPS de Nariño recibidos por Nueva EPS
+  denominador: Meses facturados desde febrero
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 90
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Acta UTAGRD / confirmación de Nueva EPS
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Facturación ESE HUS
+  referencia_normativa: Compromisos UTAGRD
+  observaciones: Nueva EPS no recibe los RIPS de Nariño desde febrero.
+  calculo: externo
+  valores_referencia_2026:
+    11: 0
+- codigo: REP-01
+  nombre: Cargue exitoso de la Res. 202 en la plataforma de Nueva EPS
+  area: Reportes
+  perspectiva: Procesos internos
+  objetivo: Reportar la Res. 202 sin rechazo.
+  numerador: Cargues exitosos
+  denominador: Cargues requeridos en el periodo
+  formula: Numerador / denominador × 100
+  unidad: '%'
+  meta: 100
+  umbral: 100
+  sentido: MAYOR
+  tipo: MES
+  periodicidad: Trimestral
+  fuente: Sistema de carga Fénix
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Jefe de Enfermería
+  referencia_normativa: Res. 202 de 2021
+  observaciones: Exitoso al 4.º intento (radicado 18832).
+  calculo: externo
+  valores_referencia_2026:
+    11: 100
+- codigo: REP-02
+  nombre: Hallazgos en el registro COP 202 de odontología
+  area: Reportes
+  perspectiva: Procesos internos
+  objetivo: Registro odontológico sin errores.
+  numerador: Hallazgos de la auditoría del COP
+  denominador: — (conteo)
+  formula: Conteo
+  unidad: hallazgos
+  meta: 0
+  umbral: 5
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Auditoría COP 202
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Odontólogo
+  referencia_normativa: Res. 202 de 2021 (variables de salud bucal)
+  observaciones: ''
+  calculo: externo
+  valores_referencia_2026:
+    11: 24
+- codigo: REP-03
+  nombre: Archivos entregados que piden reparación
+  area: Reportes
+  perspectiva: Procesos internos
+  objetivo: Formatos que abren sin error.
+  numerador: Archivos con error al abrir
+  denominador: — (conteo)
+  formula: Conteo
+  unidad: archivos
+  meta: 0
+  umbral: 1
+  sentido: MENOR
+  tipo: MES
+  periodicidad: Mensual
+  fuente: Verificación de envío
+  responsable_medir: Jefe de Enfermería
+  responsable_dato: Jefe de Enfermería
+  referencia_normativa: Reglas de diligenciamiento del puesto
+  observaciones: 'Noviembre: 1, corregido antes del envío.'
+  calculo: externo
+  valores_referencia_2026:
+    11: 1

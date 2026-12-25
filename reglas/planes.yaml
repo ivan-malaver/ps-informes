@@ -1,0 +1,11 @@
+# Planes de mejora, riesgos y acción. Origen: skill calidad-dato-riesgos-narino; tablero de planes del 2026-12-23; error 38.
+version: 1
+estados: [PENDIENTE, EN EJECUCION, CUMPLIDA, VENCIDA, SIN EVIDENCIA]
+zonas_riesgo: {BAJA: [1, 4], MODERADA: [5, 9], ALTA: [10, 14], EXTREMA: [15, 25]}
+tendencia_riesgo: [CONTROLADO, EN MEJORA, SIN MEJORA, EMPEORA, SIN SEGUIMIENTO]
+reglas:
+- {codigo: PLN-01-EVIDENCIA, forma: evidencia, campos: [accion.estado, accion.evidencia], si: {accion.estado: CUMPLIDA}, entonces: {accion.evidencia: [no_vacio]}, severidad: critico, mensaje: "Una acción cumplida necesita evidencia adjunta (acta, archivo, constancia o captura)", correccion: "Adjuntar la evidencia o dejar la acción en ejecución", fuente: "Error 38", nivel: institucion, estado: vigente, prueba: test_plan_evidencia}
+- {codigo: PLN-02-VENCIDA, forma: fechas_ordenadas, campos: [periodo.fecha_corte, accion.fecha_limite], si: {accion.estado: [PENDIENTE, EN EJECUCION]}, al_fallar: {accion.estado: VENCIDA}, severidad: advertencia, mensaje: "La acción pasó su fecha límite sin cumplirse", correccion: "Reprogramar con justificación o cumplir", fuente: "RF-63", nivel: institucion, estado: vigente, prueba: test_plan_vencida}
+- {codigo: PLN-03-RIESGO-CIFRA, forma: obligatorio, campos: [riesgo.evidencia_mes], severidad: error, mensaje: "La evidencia del riesgo debe tener la cifra real del mes", correccion: "Escribir la cifra con su fuente; nada estimado", fuente: "Skill calidad-dato-riesgos-narino", nivel: institucion, estado: vigente, prueba: test_riesgo_cifra}
+- {codigo: PLN-04-RESPONSABLE, forma: obligatorio, campos: [accion.responsable, accion.fecha_limite, accion.indicador], severidad: error, mensaje: "Cada acción necesita responsable, fecha límite e indicador", correccion: "Completar los campos", fuente: "RF-62", nivel: institucion, estado: vigente, prueba: test_plan_responsable}
+- {codigo: PLN-05-PROPUESTA, forma: obligatorio, campos: [riesgo.probabilidad, riesgo.impacto, riesgo.aprobado_por], severidad: advertencia, mensaje: "Probabilidad e impacto son una propuesta hasta que la responsable los apruebe", correccion: "Pedir la aprobación de la responsable", fuente: "Skill calidad-dato-riesgos-narino", nivel: institucion, estado: vigente, prueba: test_riesgo_propuesta}

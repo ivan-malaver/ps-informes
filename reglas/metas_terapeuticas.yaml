@@ -1,0 +1,78 @@
+# Puntaje de metas terapéuticas de la ruta cardiometabólica (RF-46). Nivel institución (EPS).
+version: 1
+estado: por_confirmar
+fuente: Deducido del Anexo 5 de Nueva EPS de noviembre de 2026; pedir la ficha oficial a la EPS
+meta_promedio: 75
+vigencia_meses: 6
+regla_clave: Una meta sin dato vigente vale 0 puntos aunque el paciente esté controlado
+programas:
+  HTA:
+  - meta: tension_arterial
+    cumple: TA < 140/90; desde 60 años < 150/90
+    puntos: 25
+    estado: observado
+  - meta: ldl
+    cumple: < 100 mg/dl
+    puntos: 25
+    estado: observado
+  - meta: microalbuminuria
+    cumple: normal (referencia < 30 mg/g)
+    puntos: 25
+    estado: observado
+  - meta: glicemia
+    cumple: referencia 70-130 mg/dl en ayunas
+    puntos: 5
+    estado: valor por confirmar
+  - meta: hdl
+    cumple: referencia > 40 hombres, > 50 mujeres
+    puntos: 5
+    estado: valor por confirmar
+  - meta: trigliceridos
+    cumple: referencia < 150 mg/dl
+    puntos: 5
+    estado: valor por confirmar
+  - meta: imc
+    cumple: referencia 18,5-24,9
+    puntos: 5
+    estado: observado; algunos con 4
+  - meta: cintura
+    cumple: referencia < 90 cm hombres, < 80 cm mujeres
+    puntos: 5
+    estado: observado
+  DM:
+  - meta: hba1c
+    cumple: < 7 %
+    puntos: 20
+    estado: observado
+  - meta: ldl
+    cumple: < 100 mg/dl
+    puntos: 20
+    estado: observado
+  - meta: tension_arterial
+    cumple: < 140/90
+    puntos: 20
+    estado: observado
+  - meta: microalbuminuria
+    cumple: normal
+    puntos: 20
+    estado: inferido
+  - meta: glicemia
+    cumple: referencia
+    puntos: 4
+    estado: por confirmar
+  - meta: hdl
+    cumple: referencia
+    puntos: 4
+    estado: por confirmar
+  - meta: trigliceridos
+    cumple: referencia
+    puntos: 4
+    estado: por confirmar
+  - meta: imc
+    cumple: referencia
+    puntos: 4
+    estado: por confirmar
+  - meta: cintura
+    cumple: referencia
+    puntos: 4
+    estado: por confirmar

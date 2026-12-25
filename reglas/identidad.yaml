@@ -1,0 +1,118 @@
+# Identidad y cruce de fuentes. Nivel nacional/puesto. Campos según docs/reglas/diccionario-datos.md.
+# Origen: REGLAS_PS_NARINO.md v4 (reglas de oro 3 a 6, sección 3 Identidad) y errores 3, 4 y 15.
+version: 1
+reglas:
+- codigo: IDE-01-CRUCE
+  forma: cruce
+  campos: [atencion.documento, atencion.fecha]
+  con: historia
+  clave: [documento, fecha_atencion]
+  severidad: critico
+  mensaje: Cada fila se llena solo con la historia del mismo documento y la misma fecha
+  correccion: No llenar datos clínicos de la fila hasta encontrar la historia de ese paciente en esa fecha
+  fuente: Reglas del puesto, regla de oro 4
+  nivel: nacional
+  estado: vigente
+  prueba: test_identidad_cruce
+- codigo: IDE-02-HISTORIA-UNA-VEZ
+  forma: unico
+  campos: [historia.archivo]
+  dentro_de: base_mes
+  severidad: critico
+  mensaje: La misma historia quedó asignada a dos atenciones
+  correccion: Dejar la historia solo en la atención de su fecha; la otra queda facturada sin historia
+  fuente: Reglas del puesto, regla de oro 4; error 3
+  nivel: nacional
+  estado: vigente
+  prueba: test_historia_una_vez
+- codigo: IDE-03-NOMBRE
+  forma: cruce
+  campos: [persona.nombre_completo]
+  con: [historia.nombre, rips_us.nombre]
+  comparar: sin_tildes_y_sin_orden
+  severidad: error
+  mensaje: El nombre de la historia no coincide con el de los RIPS (US)
+  correccion: Usar el nombre de la historia en el formato y reportar la diferencia a admisiones o facturación
+  responsable: admisiones
+  fuente: Reglas del puesto, sección 3 Identidad; error 4
+  nivel: nacional
+  estado: vigente
+  prueba: test_identidad_nombre
+- codigo: IDE-04-SEXO
+  forma: cruce
+  campos: [persona.sexo]
+  con: [historia.sexo, rips_us.sexo]
+  severidad: error
+  mensaje: El sexo de la historia no coincide con el de los RIPS
+  correccion: Tomar el de la historia y reportar la incoherencia del sistema para que la corrijan
+  responsable: admisiones
+  fuente: Reglas del puesto, sección 3 Identidad
+  nivel: nacional
+  estado: vigente
+  prueba: test_identidad_sexo
+- codigo: IDE-05-NACIMIENTO
+  forma: cruce
+  campos: [persona.nacimiento]
+  con: [historia.nacimiento]
+  severidad: error
+  mensaje: La fecha de nacimiento del formato no coincide con la de la historia
+  correccion: Tomar la de la historia y reportar la diferencia
+  responsable: admisiones
+  fuente: Reglas del puesto, sección 3 Identidad
+  nivel: nacional
+  estado: vigente
+  prueba: test_identidad_nacimiento
+- codigo: IDE-06-TIPO-DOC-EDAD
+  forma: clasificacion
+  campos: [persona.tipo_documento, atencion.edad_anios]
+  tabla:
+  - {si: "edad_anios < 7", esperado: [RC, CN, MS, PE, PT, SC, CE, PA]}
+  - {si: "7 <= edad_anios < 18", esperado: [TI, PE, PT, SC, CE, PA]}
+  - {si: "edad_anios >= 18", esperado: [CC, AS, PE, PT, SC, CE, PA, CD, DE]}
+  severidad: advertencia
+  mensaje: El tipo de documento no corresponde a la edad del paciente
+  correccion: Revisar con admisiones si el documento está actualizado; no cambiarlo sin soporte
+  responsable: admisiones
+  fuente: Lista de chequeo C02; tipos de documento del prevalidador 202. Rangos por confirmar con la Registraduría
+  nivel: nacional
+  estado: candidata
+  prueba: test_tipo_documento_edad
+- codigo: IDE-07-NOMBRES-DIVIDIDOS
+  forma: clasificacion
+  campos: [persona.nombre1, persona.nombre2, persona.apellido1, persona.apellido2]
+  tabla:
+  - {si: "existe rips_us", valor: "tomar de US"}
+  - {si: "nombre contiene ' DE '", valor: "... APELLIDO1 DE APELLIDO2"}
+  - {si: "4 palabras", valor: "2 nombres + 2 apellidos"}
+  - {si: "3 palabras", valor: VERIFICAR}
+  severidad: advertencia
+  mensaje: Los nombres divididos no salen del US y la división es dudosa
+  correccion: Confirmar con el documento de identidad o con admisiones
+  responsable: admisiones
+  fuente: Skill formatos-ps-narino, criterios de identidad
+  nivel: puesto
+  estado: vigente
+  prueba: test_nombres_divididos
+- codigo: IDE-08-ARCHIVO-PACIENTE
+  forma: cruce
+  campos: [historia.archivo, historia.documento]
+  comparar: documento_al_inicio_del_nombre
+  severidad: error
+  mensaje: El nombre del archivo PDF no corresponde al documento del paciente de la historia
+  correccion: Revisar el archivo; la historia se excluye hasta confirmar a quién pertenece
+  fuente: RF-07
+  nivel: nacional
+  estado: vigente
+  prueba: test_archivo_paciente
+- codigo: IDE-09-DEDUPLICAR
+  forma: unico
+  campos: [historia.documento, historia.fecha_atencion, historia.tipo_historia]
+  dentro_de: lectura_historias
+  conservar: la_cargada_mas_recientemente
+  severidad: advertencia
+  mensaje: Hay dos versiones de la misma historia (mismo documento, fecha y tipo)
+  correccion: Se usa la cargada más recientemente; si difieren, revisar cuál es la firmada
+  fuente: Skill formatos-ps-narino, fuentes 1; ajuste AJ-02 y AJ-03
+  nivel: nacional
+  estado: vigente
+  prueba: test_deduplicar_historias

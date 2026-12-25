@@ -1,0 +1,72 @@
+# Tablas de decisión que asignan un valor. Se evalúan en orden; gana la primera fila que cumple.
+# Códigos CIE-10 como prefijos o rangos. Origen: REGLAS_PS_NARINO.md v4 sección 3, Res. 3280 de 2018 y decisiones del 2026-12-22.
+version: 1
+tablas:
+- codigo: CLA-01-SERVICIO
+  forma: clasificacion
+  campo_resultado: atencion.servicio
+  filas:
+  - {si: {atencion.cups: ["890201", "890301"]}, valor: MEDICINA}
+  - {si: {atencion.cups: ["890701"], todos_dx: "re:K0\\d|K1[0-4]"}, valor: ODONTOLOGIA, nota: "Odontología facturada como urgencias: hallazgo de facturación"}
+  - {si: {atencion.cups: ["890701"]}, valor: MEDICINA, nota: "Consulta facturada como urgencias: hallazgo C16"}
+  - {si: {atencion.cups: ["890203"]}, valor: ODONTOLOGIA}
+  - {si: {atencion.cups: ["890205"]}, valor: ENFERMERIA}
+  - {si: {procedimiento.cups: ["997002", "997301", "990203"]}, valor: ODONTOLOGIA_PROCEDIMIENTO}
+  - {sino: OTRO}
+  fuente: Reglas del puesto, sección 2; RIPS Res. 3374 de 2000
+  nivel: nacional
+  estado: vigente
+- codigo: CLA-02-CURSO-VIDA
+  forma: clasificacion
+  campo_resultado: atencion.curso_vida
+  edad_a: atencion.fecha
+  filas:
+  - {si: "edad_anios <= 5", valor: Primera infancia}
+  - {si: "edad_anios <= 11", valor: Infancia}
+  - {si: "edad_anios <= 17", valor: Adolescencia}
+  - {si: "edad_anios <= 28", valor: Juventud}
+  - {si: "edad_anios <= 59", valor: Adultez}
+  - {sino: Vejez}
+  fuente: Res. 3280 de 2018
+  nivel: nacional
+  estado: vigente
+- codigo: CLA-03-PROGRAMA-RIAS
+  forma: clasificacion
+  campo_resultado: atencion.programa
+  descripcion: Orden de prioridad del puesto. Se mira el diagnóstico principal y los relacionados.
+  filas:
+  - {si: {estado_materno: [GESTANTE, PUERPERA]}, valor: MATERNO PERINATAL}
+  - {si: {dx_cualquiera: ["I10-I15", "E10-E14", "N18"]}, valor: RIESGO CARDIOVASCULAR Y METABOLICO}
+  - {si: {dx_cualquiera: ["F00-F99"]}, valor: SALUD MENTAL}
+  - {si: {dx_principal: ["Z00-Z01", "Z30", "Z31", "Z12", "Z13"]}, valor: PROMOCION Y MANTENIMIENTO, nota: "Incluye preconcepcional (no es materno)"}
+  - {sino: MORBILIDAD GENERAL}
+  fuente: Reglas del puesto, sección 3 (orden de prioridad); decisión del 2026-12-22 sobre la consulta preconcepcional
+  nivel: puesto
+  estado: vigente
+- codigo: CLA-04-ESTADO-MATERNO
+  forma: clasificacion
+  campo_resultado: historia.estado_materno
+  descripcion: Solo mujeres. Si dos filas se contradicen, el estado queda DUDOSO y se pregunta a la responsable.
+  filas:
+  - {si: {texto_historia: "re:PRECONCEPCIONAL"}, valor: PRECONCEPCIONAL, nota: "Aunque tenga Z34 codificado: se reporta el código mal usado (error 32)"}
+  - {si: {fecha_parto: "dias_hasta_atencion <= 42"}, valor: PUERPERA, nota: "Incluye parto domiciliario registrado en la historia"}
+  - {si: {dx_cualquiera: ["Z39"]}, valor: PUERPERA}
+  - {si: {dx_cualquiera: ["Z34-Z36", "O00-O99"], tiene: [fum_o_fpp]}, valor: GESTANTE}
+  - {si: {dx_cualquiera: ["Z34-Z36", "O00-O99"]}, valor: DUDOSO, pregunta: "¿La paciente está embarazada? La historia tiene código de gestación pero no FUM ni FPP"}
+  - {si: {dx_cualquiera: ["Z32"], texto_historia: "re:POSITIV"}, valor: GESTANTE, nota: "Prueba de embarazo positiva: confirmar FUM en el siguiente control"}
+  - {sino: NO APLICA}
+  fuente: Reglas del puesto (gestante = Z34-Z36 o capítulo O; preconcepcional no cuenta); corrección del 2026-12-22
+  nivel: puesto
+  estado: vigente
+- codigo: CLA-05-GRUPO-EPS
+  forma: clasificacion
+  campo_resultado: persona.grupo_eps
+  descripcion: Las entidades y grupos salen del perfil del puesto (config/puestos/<codigo>.yaml, clave eps). Nunca del código.
+  filas:
+  - {si: {persona.entidad: "@perfil.eps[].codigos_rips"}, valor: "@perfil.eps[].grupo"}
+  - {si: {persona.regimen: Contributivo}, valor: OTRAS_CONTRIBUTIVO}
+  - {si: {persona.regimen: Subsidiado}, valor: OTRAS_SUBSIDIADO}
+  - {sino: SIN_GRUPO, nota: "Vinculado, particular u otro: hallazgo para revisar (ajuste AJ-05)"}
+  fuente: Reglas del puesto (por EPS y régimen); RF-73
+  nivel: puesto
+  estado: vigente

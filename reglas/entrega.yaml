@@ -1,0 +1,18 @@
+# Entrega del periodo. Origen: REGLAS_PS_NARINO.md v4 secciones 5 y 6; errores 19, 20, 26.
+version: 1
+carpetas: [1_INFORMES, 2_FORMATOS, 3_GERENCIALES, 4_PLANES, 5_PLANOS]
+colores:
+  corregido: FFF2CC
+  verificar: F8CBAD
+  manual: FFFF99
+  nuevo_rips: DDEBF7
+  incoherente: FF0000
+reglas:
+- {codigo: ENT-01-RUTA-CORTA, forma: archivo, exigir: {largo_maximo_ruta: 100}, severidad: critico, mensaje: "Una ruta dentro del zip pasa de 100 caracteres (Windows falla al descomprimir)", correccion: "Usar nombres cortos y registrar el original en 00_INDICE_DE_ARCHIVOS.txt", fuente: "Error 19", nivel: puesto, estado: vigente, prueba: test_ruta_corta}
+- {codigo: ENT-02-INDICE, forma: obligatorio, campos: [entrega.indice], severidad: error, mensaje: "Falta el índice nombre corto ↔ plantilla original", correccion: "Generar 00_INDICE_DE_ARCHIVOS.txt", fuente: "Reglas del puesto sección 6", nivel: puesto, estado: vigente, prueba: test_indice}
+- {codigo: ENT-03-SIN-APOYO, forma: texto_prohibido, aplica_a: [copia_envio], buscar: ["APOYO (BORRAR ANTES DE ENVIAR)"], donde: nombres_de_hojas, severidad: critico, mensaje: "La copia de envío tiene una hoja de apoyo con datos de pacientes", correccion: "Generar la copia de envío sin hojas de apoyo", fuente: "Error 20", nivel: nacional, estado: vigente, prueba: test_sin_apoyo}
+- {codigo: ENT-04-HOJA-APOYO, forma: obligatorio, aplica_a: [copia_interna], campos: [formato.hoja_apoyo], severidad: error, mensaje: "Cada formato interno lleva la hoja APOYO (BORRAR ANTES DE ENVIAR) con la fuente de cada dato", correccion: "Agregar la hoja de apoyo", fuente: "Reglas del puesto sección 5", nivel: puesto, estado: vigente, prueba: test_hoja_apoyo}
+- {codigo: ENT-05-FECHAS, forma: lista, aplica_a: [todos], campos: [celdas_fecha], valores: "re:^\\d{4}-\\d{2}-\\d{2}$", severidad: error, mensaje: "Fecha que no está en formato AAAA-MM-DD", correccion: "Escribir la fecha como AAAA-MM-DD", fuente: "Regla de oro 7; error 8", nivel: puesto, estado: vigente, prueba: test_fechas_iso}
+- {codigo: ENT-06-HUELLA, forma: archivo, exigir: {mostrar: [tamano, sha256]}, severidad: advertencia, mensaje: "Compare el tamaño y la huella antes de subir para no cargar un zip viejo", correccion: "Borrar los zips viejos de Descargas y comprobar el tamaño", fuente: "Error 26", nivel: nacional, estado: vigente, prueba: test_huella}
+- {codigo: ENT-07-TODOS-LOS-FORMATOS, forma: cruce, campos: [entrega.archivos], con: "@catalogo.formatos_del_periodo", severidad: error, mensaje: "La entrega no tiene todos los formatos del periodo (también los ya entregados, verificados)", correccion: "Generar los que faltan o dejarlos en pendientes con el motivo", fuente: "Reglas del puesto sección 6", nivel: puesto, estado: vigente, prueba: test_todos_formatos}
+- {codigo: ENT-08-INFORME-DEL-MES, forma: cruce, campos: [entrega.archivos], con: informe_mes.estado_formatos, severidad: error, mensaje: "Cada documento de la entrega debe estar en RESUMEN, ESTADO FORMATOS y PENDIENTES del informe del mes", correccion: "Actualizar el informe del mes", fuente: "Reglas del puesto sección 6", nivel: puesto, estado: vigente, prueba: test_informe_mes}

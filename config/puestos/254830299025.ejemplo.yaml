@@ -1,0 +1,41 @@
+# Perfil del puesto (RF-73). Ejemplo del piloto. El perfil real vive en la carpeta de datos del equipo
+# (Informes_PS_datos/config/), no en el repositorio: documento y teléfono de la responsable se escriben allá.
+version: 1
+puesto:
+  codigo_habilitacion: "254830299025"
+  nombre: Puesto de Salud Nariño
+  municipio: NARIÑO
+  departamento: CUNDINAMARCA
+  dane_municipio: "25483"
+  institucion: ESE Hospital Universitario de La Samaritana
+  nit_prestador: "899999032"
+  municipio_kardex: NARIÑO
+responsable_formatos:
+  nombre: ALBA BIBIANA GIL MUÑOZ
+  cargo: Jefe de Enfermería
+  documento: ""        # se completa en el equipo
+  telefono: ""         # se completa en el equipo
+  correo: HSRGNARINO@HUS.ORG.CO
+profesionales:       # nombre como aparece en las historias; rol para hallazgos y pendientes
+- {nombre: MARIA PAULA ORTEGA RODRIGUEZ, rol: medico}
+- {nombre: SANTIAGO CADENA LUNA, rol: medico}
+- {nombre: JULIAN MAURICIO ROZO PRIETO, rol: medico}
+- {nombre: JUAN GUILLERMO CHAVEZ REMOLINA, rol: odontologo}
+- {nombre: TERESITA CARDENAS, rol: vacunadora}
+eps:                 # códigos RIPS por régimen y grupo para formatos por EPS (CLA-05)
+- {nombre: NUEVA EPS, grupo: NUEVA_EPS, codigos_rips: {contributivo: [EPS037, EPS041], subsidiado: [EPSS37, EPSS41]}, codigo_sigires: EPS041, archivo_propio: true}
+- {nombre: SANITAS, grupo: SANITAS, codigos_rips: {contributivo: [EPS005], subsidiado: [EPSS05]}, archivo_propio: false}
+- {nombre: SALUD TOTAL, grupo: SALUD_TOTAL, codigos_rips: {contributivo: [EPS002], subsidiado: [EPSS02]}, archivo_propio: false}
+grupos_formatos_por_eps: [NUEVA_EPS, OTRAS_SUBSIDIADO, OTRAS_CONTRIBUTIVO]   # inscripción v1, seguimiento v2, 202
+metas_pai:           # meta programática anual por cohorte (Anexo 3)
+  menor_1_anio: 17
+  un_anio: 16
+  cinco_anios: 21
+indicadores:
+  catalogo: reglas/indicadores.yaml
+  ajustes_puesto: {}   # ejemplo: {RCM-01: {meta: 90}}
+calendario:
+  sigires: semanal
+  mensual_dia_limite: 10
+  trimestral_meses: [3, 6, 9, 12]
+plantillas: Informes_PS_datos/plantillas/254830299025/

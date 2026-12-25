@@ -1,0 +1,205 @@
+# Laboratorios: orden (historia), toma (RIPS AP) y resultado (historia), con fecha.
+# Origen: REGLAS_PS_NARINO.md v4 sección 3 Laboratorios; skill formatos-ps-narino; Res. 256 de 2016 (vigencias de indicadores).
+version: 1
+catalogo_cups:   # códigos vistos en las historias y RIPS del puesto (sep-nov 2026)
+  glicemia: ["903841"]
+  hba1c: ["903426"]
+  colesterol_total: ["903818"]
+  hdl: ["903815"]
+  ldl: ["903817", "903816"]
+  trigliceridos: ["903868"]
+  creatinina: ["903895"]
+  microalbuminuria: ["903026"]
+  uroanalisis: ["907106"]
+  hemograma: ["902210"]
+  bun: ["903856"]
+  tsh: ["904904"]
+  t4_libre: ["904921"]
+  psa: ["906610"]
+  vih: ["906249"]
+  sifilis_treponemica: ["906039"]
+  hepatitis_b: ["906317"]
+  prueba_embarazo: ["904508"]
+  vph: ["908890"]
+  sangre_oculta: ["907012"]
+sin_dato_por_formato:   # decisión pendiente 1 (AJ-09): confirmar con cada instructivo
+  "202": {fecha: "1800-01-01", resultado: "998", no_aplica_fecha: "1845-01-01", no_aplica_resultado: "0"}
+  seguimiento_v2: {fecha: "1800-01-01", resultado: "999", uroanalisis: "22", estado: por_confirmar}
+  kardex_adulto_mayor: {fecha: "1800-01-01", resultado: "999", estado: por_confirmar}
+reglas:
+- codigo: LAB-01-ORDENADO
+  forma: cruce
+  campos: [laboratorio.fecha_orden]
+  con: historia.examenes_ordenados
+  severidad: advertencia
+  mensaje: Examen ordenado en la historia
+  correccion: Se registra como ordenado; la fecha de toma sale de los RIPS AP
+  fuente: Reglas del puesto, laboratorios
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_ordenado
+- codigo: LAB-02-TOMA-AP
+  forma: cruce
+  campos: [laboratorio.fecha_toma]
+  con: rips_ap
+  clave: [documento, cups]
+  severidad: advertencia
+  mensaje: La fecha de toma sale de los RIPS AP (procedimiento realizado)
+  correccion: Escribir la fecha del AP y marcar la celda en azul (dato nuevo de los RIPS)
+  fuente: Reglas del puesto v1 (2026-11-04)
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_toma_ap
+- codigo: LAB-03-TOMA-ULTIMA-ATENCION
+  forma: clasificacion
+  campos: [laboratorio.atencion]
+  tabla:
+  - {si: "persona con varias atenciones en el mes", valor: "ultima atencion del mes"}
+  severidad: error
+  mensaje: Las tomas del mes deben quedar en la última atención de la persona
+  correccion: Mover las tomas a la última atención (ajuste AJ-01)
+  fuente: Skill formatos-ps-narino, laboratorios
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_ultima_atencion
+- codigo: LAB-04-RESULTADO-CON-FECHA
+  forma: obligatorio
+  campos: [laboratorio.fecha_resultado]
+  si: {laboratorio.valor: no_vacio}
+  severidad: error
+  mensaje: Hay un resultado sin fecha
+  correccion: Marcar en salmón para verificar; buscar la fecha en la tabla del Programa de Crónicos o en Resultados de apoyo diagnóstico
+  responsable: medico
+  fuente: Reglas del puesto, laboratorios
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_resultado_fecha
+- codigo: LAB-05-TOMADO-SIN-RESULTADO
+  forma: obligatorio
+  campos: [laboratorio.valor]
+  si: {laboratorio.fecha_toma: "@fecha_real"}
+  severidad: advertencia
+  mensaje: El examen se tomó (RIPS AP) pero el resultado no está en la historia
+  correccion: Se deja el código de sin dato del formato y se pide el resultado
+  responsable: medico
+  fuente: RF-10; regla de oro 3
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_tomado_sin_resultado
+- codigo: LAB-06-FECHAS-ORDENADAS
+  forma: fechas_ordenadas
+  campos: [laboratorio.fecha_orden, laboratorio.fecha_toma, laboratorio.fecha_resultado, periodo.fecha_corte]
+  permitir_iguales: true
+  severidad: error
+  mensaje: Las fechas del examen no siguen el orden orden ≤ toma ≤ resultado ≤ corte
+  correccion: Revisar la fecha en la historia; marcar para verificar
+  fuente: Coherencia del dato (decisión 3.0)
+  nivel: nacional
+  estado: vigente
+  prueba: test_lab_fechas_ordenadas
+- codigo: LAB-07-PLAUSIBLE
+  forma: plausibilidad
+  campos: [laboratorio.valor]
+  rangos:   # límites de valores posibles, no de normalidad
+    glicemia: [20, 1000]
+    hba1c: [3, 20]
+    colesterol_total: [50, 600]
+    hdl: [5, 150]
+    ldl: [10, 500]
+    trigliceridos: [20, 3000]
+    creatinina: [0.2, 15]
+    microalbuminuria: [0, 5000]
+    hemoglobina: [1.5, 20]
+  severidad: error
+  mensaje: El resultado no es un valor posible; puede ser un error de digitación o columnas corridas
+  correccion: Marcar como dudoso y no usarlo en cálculos hasta verificar
+  responsable: medico
+  fuente: Error 14 (columnas de laboratorio corridas); 202 hemoglobina 1,5-20
+  nivel: nacional
+  estado: vigente
+  prueba: test_lab_plausible
+- codigo: LAB-08-TFG
+  forma: pareja
+  campos: [laboratorio.creatinina.estado, historia.tfg]
+  si: {laboratorio.creatinina.estado: dudoso}
+  entonces: {historia.tfg: [vacio]}
+  severidad: error
+  mensaje: No se calcula la TFG con una creatinina dudosa
+  correccion: Dejar la TFG vacía y pedir la creatinina confirmada
+  fuente: Reglas del puesto, laboratorios; error 14
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_tfg
+- codigo: LAB-09-VIGENCIA
+  forma: clasificacion
+  campos: [laboratorio.fecha_toma, periodo.fecha_corte]
+  vigencia_meses: {hba1c: 6, ldl: 12, creatinina: 12, microalbuminuria: 12, glicemia: 12}
+  tabla:
+  - {si: "meses desde la toma <= vigencia", valor: vigente}
+  - {si: "meses desde la toma > vigencia", valor: vencido}
+  - {sino: sin dato}
+  severidad: advertencia
+  mensaje: Estado del examen para los indicadores y el seguimiento nominal
+  correccion: Los vencidos y sin dato pasan a la demanda inducida de la ruta cardiometabólica
+  fuente: Res. 256 de 2016 fichas P.1.14 y P.1.15; Anexo 5 de Nueva EPS (últimos 6 meses)
+  nivel: nacional
+  estado: vigente
+  prueba: test_lab_vigencia
+- codigo: LAB-10-SIN-DATO-POR-FORMATO
+  forma: clasificacion
+  campos: [laboratorio.valor, laboratorio.fecha_toma]
+  tabla_desde: sin_dato_por_formato
+  severidad: error
+  mensaje: El código de sin dato depende del formato (998 en el 202, 999 en los del puesto que lo piden)
+  correccion: Usar el código de la tabla sin_dato_por_formato de este archivo
+  fuente: 202.yaml (log Fénix 18829-18832); skill formatos-ps-narino; decisión pendiente 1
+  nivel: nacional
+  estado: vigente
+  prueba: test_lab_sin_dato_formato
+- codigo: LAB-11-NO-APLICA
+  forma: pareja
+  campos: [laboratorio.fecha_orden, laboratorio.fecha_toma]
+  si: {laboratorio.fecha_orden: vacio, laboratorio.fecha_toma: vacio}
+  entonces: {laboratorio.codigo_formato: ["no_aplica"]}
+  severidad: advertencia
+  mensaje: Examen no ordenado ni tomado
+  correccion: Usar el código de no aplica del formato (1845-01-01 / 0 en el 202)
+  fuente: Skill formatos-ps-narino, laboratorios
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_no_aplica
+- codigo: LAB-12-BUSCAR-TODAS-LAS-FUENTES
+  forma: obligatorio
+  campos: [laboratorio.valor]
+  buscar_en: [historia.resultados, historia.tabla_cronicos, historia.creatinina_tfg, meses_anteriores]
+  severidad: error
+  mensaje: Antes de dejar un resultado como sin dato hay que buscarlo en todas las fuentes
+  correccion: El programa busca en la tabla del Programa de Crónicos, Resultados de apoyo diagnóstico, creatinina/TFG y meses anteriores
+  fuente: Regla de oro 6; error 5
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_buscar_fuentes
+- codigo: LAB-13-UROANALISIS
+  forma: pareja
+  campos: [laboratorio.uroanalisis.valor]
+  si: {laboratorio.uroanalisis.valor: vacio, laboratorio.uroanalisis.fecha_toma: "@fecha_real"}
+  entonces: {laboratorio.uroanalisis.codigo_formato: ["22"]}
+  aplica_a: [seguimiento_v2]
+  severidad: advertencia
+  mensaje: Uroanálisis tomado sin resultado registrado
+  correccion: Usar el código 22 del instructivo y pedir el resultado
+  fuente: Skill formatos-ps-narino (22 en uroanálisis)
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_uroanalisis
+- codigo: LAB-14-DESTINOS
+  forma: cruce
+  campos: [laboratorio.valor, laboratorio.fecha_resultado]
+  destinos: [seguimiento_v2, kardex_adulto_mayor, "202", productividad]
+  severidad: error
+  mensaje: Un resultado de la historia no pasó a todos los formatos que lo usan
+  correccion: Escribir el resultado con su fecha en los cuatro formatos
+  fuente: Reglas del puesto, 2026-12-02
+  nivel: puesto
+  estado: vigente
+  prueba: test_lab_destinos
