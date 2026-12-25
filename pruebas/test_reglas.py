@@ -1,12 +1,14 @@
 """Motor de reglas y reglas del 202 (requerimientos v2.0, sección 5). Campos numerados como el anexo técnico: 0 a 118.
 Las filas son sintéticas; la extracción del prevalidador usa el archivo real de PS_PUESTO."""
 
+import zipfile
 from pathlib import Path
 
 import pytest
 import yaml
 
-from nucleo.reglas import cargar_listas, cargar_reglas, evaluar, extraer_listas_prevalidador
+from nucleo.reglas import (cargar_listas, cargar_reglas, evaluar, evaluar_archivo, evaluar_unico,
+                           extraer_listas_prevalidador)
 
 RAIZ = Path(__file__).resolve().parents[1]
 REGLAS = cargar_reglas(RAIZ / "reglas/202.yaml")
@@ -153,3 +155,75 @@ def test_radicado_18832_aceptado_por_fenix(puesto):
                 for r in evaluar(REGLAS, dict(enumerate(linea.split("|"))), CORTE, LISTAS)]
     assert len(txt.splitlines()) == 58
     assert hallados == [(6, "R202-TSH-2-DIAS", "error")]
+
+
+# --- Formas nuevas de la 3.0 (fase 1): obligatorio, unico y archivo; ciclo de vida ---
+
+def _reglas_de(tmp_path, *reglas) -> list:
+    base = {"severidad": "error", "mensaje": "m", "correccion": "c", "fuente": "prueba"}
+    archivo = tmp_path / "reglas.yaml"
+    archivo.write_text(yaml.safe_dump({"reglas": [{**base, **r} for r in reglas]}, allow_unicode=True), encoding="utf-8")
+    return cargar_reglas(archivo)
+
+
+def test_obligatorio_con_condicion_y_valores(tmp_path):
+    reglas = _reglas_de(tmp_path,
+                        {"codigo": "C17", "forma": "obligatorio", "campos": ["historia.cintura", "historia.muneca"],
+                         "si": {"atencion.edad_anios": "rango:18:200"}},
+                        {"codigo": "SIG-06", "forma": "obligatorio", "campos": ["persona.nivel_educativo"], "valores": "rango:1:13"})
+    adulto = {"atencion.edad_anios": "40", "historia.cintura": "90", "persona.nivel_educativo": "4"}
+    assert [(r.codigo, r.campos) for r in evaluar(reglas, adulto, CORTE, {})] == [("C17", ("historia.muneca",))]
+    nino = {"atencion.edad_anios": "5", "persona.nivel_educativo": "20"}
+    assert [(r.codigo, r.campos) for r in evaluar(reglas, nino, CORTE, {})] == [("SIG-06", ("persona.nivel_educativo",))]
+
+
+def test_obligatorio_en_el_202(tmp_path):
+    reglas = _reglas_de(tmp_path, {"codigo": "FOR-03", "forma": "obligatorio", "campos": [3], "severidad": "critico"})
+    assert [r.severidad for r in evaluar(reglas, _fila(c3=""), CORTE, LISTAS)] == ["critico"]
+    assert evaluar(reglas, _fila(), CORTE, LISTAS) == []
+
+
+def test_unico(tmp_path):
+    regla, = _reglas_de(tmp_path, {"codigo": "FOR-02", "forma": "unico", "campos": [3, 4]})
+    filas = [_fila(), _fila(c4="1000000002"), _fila(), _fila(c3="TI"), _fila(c4="")]
+    assert [i for i, _ in evaluar_unico(regla, filas)] == [2]
+    assert evaluar(_reglas_de(tmp_path, {"codigo": "FOR-02", "forma": "unico", "campos": [3, 4]}), _fila(), CORTE, LISTAS) == []
+
+
+def test_ciclo_de_vida(tmp_path):
+    reglas = _reglas_de(tmp_path,
+                        {"codigo": "NUEVA", "forma": "obligatorio", "campos": [3], "severidad": "critico", "estado": "candidata"},
+                        {"codigo": "VIEJA", "forma": "obligatorio", "campos": [3], "estado": "derogada"})
+    assert [(r.codigo, r.severidad) for r in reglas] == [("NUEVA", "advertencia")]  # la candidata solo informa
+    with pytest.raises(ValueError, match="todavía no sabe"):
+        _reglas_de(tmp_path, {"codigo": "X", "forma": "inventada"})
+
+
+def test_archivo_sigires(tmp_path):
+    from nucleo.perfil import cargar_perfil
+
+    perfil = cargar_perfil(RAIZ / "config/puestos/254830299025.ejemplo.yaml")
+    reglas = {r.codigo: r for r in cargar_reglas_archivo(RAIZ / "reglas/sigires.yaml", tmp_path)}
+    bueno = tmp_path / "GESTANTE_MSPS_254830299025_06122026.txt"
+    bueno.write_bytes("1|MUÑOZ|x\r\n2|ANA|y\r\n".encode("cp1252"))
+    assert evaluar_archivo(reglas["SIG-01-ARCHIVO"], bueno) == []
+    assert evaluar_archivo(reglas["SIG-02-NOMBRE"], bueno, perfil) == []
+    malo = tmp_path / "gestantes.txt"
+    malo.write_bytes(b"\xef\xbb\xbf1|x\n2 y\r\n\r\n")
+    fallas = evaluar_archivo(reglas["SIG-01-ARCHIVO"], malo)[0].mensaje
+    assert all(f in fallas for f in ("bom", "fin_linea", "linea_vacia_final", "separador"))
+    assert "nombre" in evaluar_archivo(reglas["SIG-02-NOMBRE"], malo, perfil)[0].mensaje
+    with zipfile.ZipFile(tmp_path / "GESTANTE_MSPS_254830299025_06122026.zip", "w") as z:
+        z.writestr("a.txt", "1|x\r\n")
+        z.writestr("b.csv", "1|x\r\n")
+    assert "zip_solo_txt" in evaluar_archivo(reglas["SIG-02-NOMBRE"], tmp_path / "GESTANTE_MSPS_254830299025_06122026.zip",
+                                             perfil)[0].mensaje
+
+
+def cargar_reglas_archivo(ruta: Path, carpeta: Path) -> list:
+    """Solo las reglas de forma `archivo` de un catálogo que todavía tiene formas sin implementar."""
+    contenido = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    copia = carpeta / f"archivo_{ruta.name}"
+    copia.write_text(yaml.safe_dump({"reglas": [r for r in contenido["reglas"] if r["forma"] == "archivo"]},
+                                    allow_unicode=True), encoding="utf-8")
+    return cargar_reglas(copia)

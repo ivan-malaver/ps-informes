@@ -6,10 +6,14 @@ entonces otros campos deben tener valores permitidos (`entonces`). Los valores s
   rango:MIN:MAX    número entre MIN y MAX
   re:EXPRESION     expresión regular
   distinto:VALOR   cualquier valor salvo VALOR
-Formas especiales: `cantidad_campos`, `fila_con_dato_real` y `lista` (valores del prevalidador oficial).
+  vacio, no_vacio  celda vacía o con valor
+Formas especiales: `cantidad_campos`, `fila_con_dato_real`, `lista` (valores del prevalidador oficial) y `obligatorio`.
+`unico` compara varias filas (evaluar_unico) y `archivo` revisa el archivo entregable (evaluar_archivo).
+Ciclo de vida (sección 7.3): una regla `candidata` solo informa (advertencia) y una `derogada` no se carga.
 """
 
 import re
+import zipfile
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -17,6 +21,8 @@ from pathlib import Path
 import yaml
 
 _FECHA = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
+FORMAS = {"cantidad_campos", "lista", "fila_con_dato_real", "pareja", "edad", "rango", "obligatorio", "unico", "archivo"}
+_GENERALES = {"codigo", "forma", "campos", "severidad", "mensaje", "correccion", "fuente", "version"}
 
 
 @dataclass(frozen=True)
@@ -48,8 +54,15 @@ def cargar_reglas(ruta: Path) -> list[Regla]:
     for r in contenido["reglas"]:
         if r["severidad"] not in ("critico", "error", "advertencia"):
             raise ValueError(f"La regla {r['codigo']} tiene una severidad desconocida: {r['severidad']}")
-        datos = {k: v for k, v in r.items() if k in ("si", "entonces", "edad_dias", "edad_meses", "edad_anios", "cantidad", "desde")}
-        reglas.append(Regla(r["codigo"], r["forma"], tuple(r.get("campos", ())), r["severidad"], r["mensaje"],
+        if r["forma"] not in FORMAS:
+            raise ValueError(f"La regla {r['codigo']} usa la forma «{r['forma']}», que este programa todavía no sabe "
+                             "aplicar. Actualice el programa o deje la regla fuera del archivo.")
+        estado = r.get("estado", "vigente")
+        if estado == "derogada":
+            continue
+        severidad = "advertencia" if estado == "candidata" else r["severidad"]
+        datos = {k: v for k, v in r.items() if k not in _GENERALES}
+        reglas.append(Regla(r["codigo"], r["forma"], tuple(r.get("campos", ())), severidad, r["mensaje"],
                             r["correccion"], r["fuente"], r.get("version", version), datos))
     return reglas
 
@@ -76,10 +89,21 @@ def _numero(valor: str) -> float | None:
         return None
 
 
+def _dato(fila: dict, campo) -> str:
+    """Campo por número (planos: 0, "104") o por nombre del diccionario de datos ("persona.documento")."""
+    clave = int(campo) if isinstance(campo, int) or str(campo).isdigit() else campo
+    valor = fila.get(clave)
+    return "" if valor is None else str(valor)
+
+
 def _cumple(valor: str, esperado) -> bool:
     opciones = esperado if isinstance(esperado, list) else [esperado]
     for opcion in map(str, opciones):
         if opcion == "@fecha_real" and _es_fecha_real(valor):
+            return True
+        if opcion == "vacio" and not valor.strip():
+            return True
+        if opcion == "no_vacio" and valor.strip():
             return True
         if opcion.startswith("rango:"):
             _, minimo, maximo = opcion.split(":")
@@ -144,6 +168,15 @@ def evaluar(reglas: list[Regla], fila: dict[int, str], fecha_corte: str, listas:
             if fuera:
                 salida.append(_resultado(regla, fuera))
             continue
+        if regla.forma in ("unico", "archivo"):
+            continue  # se evalúan con evaluar_unico y evaluar_archivo
+        if regla.forma == "obligatorio":
+            if all(_cumple(_dato(fila, c), v) for c, v in d.get("si", {}).items()):
+                faltan = tuple(c for c in regla.campos if not _dato(fila, c).strip()
+                               or ("valores" in d and not _cumple(_dato(fila, c), d["valores"])))
+                if faltan:
+                    salida.append(_resultado(regla, faltan))
+            continue
         # pareja, rango y edad: condición de edad (opcional) + condiciones `si` -> valores permitidos `entonces`
         if any(k in d for k in ("edad_dias", "edad_meses", "edad_anios")):
             if edad is None:
@@ -154,10 +187,78 @@ def evaluar(reglas: list[Regla], fila: dict[int, str], fecha_corte: str, listas:
                 continue
             if "edad_anios" in d and not _en_rango(edad[2], d["edad_anios"]):
                 continue
-        if all(_cumple(fila.get(int(c), ""), v) for c, v in d.get("si", {}).items()):
-            if not all(_cumple(fila.get(int(c), ""), v) for c, v in d["entonces"].items()):
+        if all(_cumple(_dato(fila, c), v) for c, v in d.get("si", {}).items()):
+            if not all(_cumple(_dato(fila, c), v) for c, v in d["entonces"].items()):
                 salida.append(_resultado(regla))
     return salida
+
+
+def evaluar_unico(regla: Regla, filas: list[dict]) -> list[tuple[int, Resultado]]:
+    """Filas (índice desde 0) cuya clave `campos` ya apareció en una fila anterior. Una clave con algún campo vacío no
+    se compara: eso lo reporta la regla `obligatorio`."""
+    vistas, repetidas = set(), []
+    for indice, fila in enumerate(filas):
+        clave = tuple(_dato(fila, c) for c in regla.campos)
+        if not all(clave):
+            continue
+        if clave in vistas:
+            repetidas.append((indice, _resultado(regla)))
+        vistas.add(clave)
+    return repetidas
+
+
+def _con_perfil(patron: str, perfil: dict | None) -> str:
+    """Cambia @perfil.CLAVE por el dato del puesto (escapado para la expresión regular)."""
+    puesto = (perfil or {}).get("puesto", {})
+    for clave in sorted(puesto, key=len, reverse=True):
+        patron = patron.replace(f"@perfil.{clave}", re.escape(str(puesto[clave])))
+    if "@perfil." in patron:
+        raise ValueError(f"La regla necesita un dato del perfil del puesto que no está: {patron}")
+    return patron
+
+
+_EXIGENCIAS = {"codificacion", "bom", "separador", "fin_linea", "linea_vacia_final", "nombre", "largo_maximo_ruta",
+               "zip_solo_txt"}
+
+
+def evaluar_archivo(regla: Regla, ruta: Path, perfil: dict | None = None) -> list[Resultado]:
+    """Exigencias (`exigir`) de un archivo entregable: codificacion, bom, separador, fin_linea, linea_vacia_final,
+    nombre (re: con @perfil.CLAVE), largo_maximo_ruta y zip_solo_txt. De un zip se revisa el texto que lleva dentro.
+    El mensaje dice qué exigencia falló."""
+    ruta, exigir, fallas = Path(ruta), regla.datos.get("exigir", {}), []
+    if set(exigir) - _EXIGENCIAS:
+        raise ValueError(f"La regla {regla.codigo} pide revisar {sorted(set(exigir) - _EXIGENCIAS)} en el archivo, y "
+                         "este programa todavía no sabe hacerlo.")
+    if "largo_maximo_ruta" in exigir and len(str(ruta)) > exigir["largo_maximo_ruta"]:
+        fallas.append("largo_maximo_ruta")
+    if "nombre" in exigir and not re.fullmatch(_con_perfil(str(exigir["nombre"]).removeprefix("re:"), perfil), ruta.name):
+        fallas.append("nombre")
+    contenido = ruta.read_bytes()
+    if ruta.suffix.lower() == ".zip":
+        with zipfile.ZipFile(ruta) as z:
+            nombres = z.namelist()
+            if exigir.get("zip_solo_txt") and (len(nombres) != 1 or not nombres[0].lower().endswith(".txt")):
+                fallas.append("zip_solo_txt")
+            contenido = z.read(nombres[0]) if nombres else b""
+    if "bom" in exigir and contenido.startswith(b"\xef\xbb\xbf") != exigir["bom"]:
+        fallas.append("bom")
+    codificacion = exigir.get("codificacion", "utf-8")
+    try:
+        texto = contenido.decode(codificacion)
+    except UnicodeDecodeError:
+        if "codificacion" in exigir:
+            fallas.append("codificacion")
+        texto = contenido.decode(codificacion, errors="replace")
+    if exigir.get("fin_linea") == "CRLF" and re.search(r"(?<!\r)\n|\r(?!\n)", texto):
+        fallas.append("fin_linea")
+    if exigir.get("linea_vacia_final") is False and re.search(r"(\r?\n){2,}$", texto):
+        fallas.append("linea_vacia_final")
+    if "separador" in exigir and any(exigir["separador"] not in linea for linea in texto.splitlines() if linea):
+        fallas.append("separador")
+    if not fallas:
+        return []
+    return [Resultado(regla.codigo, regla.severidad, f"{regla.mensaje} (falla: {', '.join(fallas)})", regla.campos,
+                      regla.correccion)]
 
 
 def extraer_listas_prevalidador(xlsb: Path) -> dict[int, dict]:
