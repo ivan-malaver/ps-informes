@@ -1,10 +1,14 @@
 """Base del mes: cruce de RIPS e historias por documento + fecha. Datos sintéticos inventados; la prueba real usa octubre."""
 
 import collections
+from pathlib import Path
 
-from nucleo.base_mes import armar_base, curso_vida, grupo_eps
+from nucleo.base_mes import armar_base, curso_vida
 from nucleo.historias import Diagnostico, Historia, LecturaHistorias, leer_historias
+from nucleo.perfil import cargar_perfil, grupo_eps
 from nucleo.rips import LecturaRips, leer_rips
+
+PERFIL = cargar_perfil(Path(__file__).resolve().parents[1] / "config/puestos/254830299025.ejemplo.yaml")
 
 
 def _ac(documento, fecha, codigo="890201", dx="", factura="F1"):
@@ -24,7 +28,7 @@ def _hc(documento, fecha, sexo="F", nombre="ANA PRUEBA UNO"):
 
 
 def _base(ac, us, hcs, ap=()):
-    return armar_base(LecturaRips(ac=list(ac), us=list(us), ap=list(ap)), LecturaHistorias(historias=list(hcs)), 2026, 10)
+    return armar_base(LecturaRips(ac=list(ac), us=list(us), ap=list(ap)), LecturaHistorias(historias=list(hcs)), 2026, 10, PERFIL)
 
 
 def test_cruza_por_documento_y_fecha():
@@ -87,8 +91,8 @@ def test_procedimientos_del_mes():
 
 
 def test_grupo_eps():
-    assert [grupo_eps("EPS041", "2"), grupo_eps("EPS037", "1"), grupo_eps("EPSS05", "2"), grupo_eps("EPS002", "1"),
-            grupo_eps("EAS048", "5")] == ["NUEVA_EPS", "NUEVA_EPS", "OTRAS_SUBSIDIADO", "OTRAS_CONTRIBUTIVO", "OTRAS_SUBSIDIADO"]
+    assert [grupo_eps(PERFIL, e, t) for e, t in (("EPSS41", "2"), ("EPS037", "1"), ("EPSS05", "2"), ("EPS002", "1"),
+                                                  ("EAS048", "5"))] == ["NUEVA_EPS", "NUEVA_EPS", "OTRAS_SUBSIDIADO", "OTRAS_CONTRIBUTIVO", "OTRAS_SUBSIDIADO"]
 
 
 def test_curso_vida_limites():
@@ -100,7 +104,7 @@ def test_curso_vida_limites():
 def test_octubre_real(puesto):
     # Cifras del COMPARATIVO RIPS vs HISTORIAS vs PRODUCTIVIDAD OCTUBRE 2026 entregado (hoja RESUMEN).
     mes = puesto / "DOCUEMNTACION DILIGENCIADA Y ENVIADA/02. OCTUBRE 2026/10-11-2026"
-    base = armar_base(leer_rips(mes / "rips"), leer_historias(mes / "HISTORIAS CLINICAS OCT 26", 2026, 10), 2026, 10)
+    base = armar_base(leer_rips(mes / "rips"), leer_historias(mes / "HISTORIAS CLINICAS OCT 26", 2026, 10), 2026, 10, PERFIL)
     conteo = collections.Counter(h.tipo for h in base.hallazgos)
     assert sum(len(p.atenciones) for p in base.personas) == 161   # consultas de medicina general
     assert conteo["urgencias"] == 37

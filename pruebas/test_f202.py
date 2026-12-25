@@ -8,10 +8,12 @@ from pathlib import Path
 from nucleo.base_mes import Atencion, BaseMes, Persona
 from nucleo.formatos.f202 import cargar_receta, filas_202, valores_laboratorio
 from nucleo.historias import Diagnostico, Historia
+from nucleo.perfil import cargar_perfil
 from nucleo.reglas import cargar_listas, cargar_reglas, evaluar
 
 RAIZ = Path(__file__).resolve().parents[1]
 CORTE = "2026-11-10"
+PERFIL = cargar_perfil(RAIZ / "config/puestos/254830299025.ejemplo.yaml")
 
 
 def _persona(documento="1000000001", nacimiento="1980-01-01", sexo="F", historia=True, tipo="CC", **historia_extra):
@@ -26,7 +28,7 @@ def _persona(documento="1000000001", nacimiento="1980-01-01", sexo="F", historia
 
 
 def _fila(persona, **kwargs):
-    filas, pendientes = filas_202(BaseMes(personas=[persona]), CORTE, **kwargs)
+    filas, pendientes = filas_202(BaseMes(personas=[persona]), CORTE, PERFIL, **kwargs)
     return filas[0], pendientes
 
 
@@ -37,7 +39,7 @@ def test_receta_cubre_119_campos_una_vez():
 def test_una_fila_por_persona():
     persona = _persona()
     persona.atenciones.append(Atencion("2026-10-20", "890301", "F2", None))
-    filas, _ = filas_202(BaseMes(personas=[persona, _persona("1000000002")]), CORTE)
+    filas, _ = filas_202(BaseMes(personas=[persona, _persona("1000000002")]), CORTE, PERFIL)
     assert [(f.documento, f.campos[1]) for f in filas] == [("1000000001", "1"), ("1000000002", "2")]
 
 
@@ -88,7 +90,7 @@ def test_peso_y_talla_de_relleno_no_cuentan():
 def test_persona_solo_con_consulta_de_otro_mes_no_va():
     otra = _persona("1000000002")
     otra.atenciones[0].fecha = "2026-09-28"
-    filas, _ = filas_202(BaseMes(periodo="2026-10", personas=[_persona(), otra]), CORTE)
+    filas, _ = filas_202(BaseMes(periodo="2026-10", personas=[_persona(), otra]), CORTE, PERFIL)
     assert [f.documento for f in filas] == ["1000000001"]
 
 
@@ -123,7 +125,7 @@ def test_filas_cumplen_reglas():
     personas = [_persona("1000000001", "2026-08-05", "M"), _persona("1000000002", "2021-03-01"),
                 _persona("1000000003", "2000-01-01", diagnosticos=[Diagnostico("JA65", "Z34.8", "X", True)]),
                 _persona("1000000004", "1965-06-01", "M"), _persona("1000000005", "1940-06-01")]
-    filas, _ = filas_202(BaseMes(personas=personas), CORTE)
+    filas, _ = filas_202(BaseMes(personas=personas), CORTE, PERFIL)
     for fila in filas:
         assert evaluar(reglas, fila.campos, CORTE, listas) == [], fila.documento
 
@@ -211,8 +213,8 @@ def test_octubre_real(puesto):
     from nucleo.rips import leer_rips
 
     mes = puesto / "DOCUEMNTACION DILIGENCIADA Y ENVIADA/02. OCTUBRE 2026/10-11-2026"
-    base = armar_base(leer_rips(mes / "rips"), leer_historias(mes / "HISTORIAS CLINICAS OCT 26", 2026, 10), 2026, 10)
-    filas, _ = filas_202(base, CORTE)
+    base = armar_base(leer_rips(mes / "rips"), leer_historias(mes / "HISTORIAS CLINICAS OCT 26", 2026, 10), 2026, 10, PERFIL)
+    filas, _ = filas_202(base, CORTE, PERFIL)
     conteo, lineas = comparar_202(filas, mes / "diligenciados ia 10-11-2026/202_VINCULADO_NARINO_OCTUBRE_2026.xlsx")
     (RAIZ / "docs/fase-1/registros/202_octubre.txt").write_text("\n".join(lineas) + "\n", encoding="utf-8")
     sin_clasificar = {campo: n for (causa, campo), n in conteo.items() if causa == "sin clasificar"}

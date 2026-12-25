@@ -8,7 +8,7 @@ from openpyxl import load_workbook
 
 from nucleo.base_mes import BaseMes
 from nucleo.formatos.f202 import HOJA_APOYO, disposicion, filas_202, generar_202
-from test_f202 import CORTE, _persona
+from test_f202 import CORTE, PERFIL, _persona
 
 
 def _filas(sin_tipo_en_contributivo=False):
@@ -17,7 +17,7 @@ def _filas(sin_tipo_en_contributivo=False):
         persona = _persona(f"100000000{i + 1}", tipo="" if sin_tipo_en_contributivo and grupo == "OTRAS_CONTRIBUTIVO" else "CC")
         persona.grupo_eps = grupo
         personas.append(persona)
-    return filas_202(BaseMes(personas=personas), CORTE, respuestas={("1000000001", 13): "4"})
+    return filas_202(BaseMes(personas=personas), CORTE, PERFIL, respuestas={("1000000001", 13): "4"})
 
 
 @pytest.fixture(scope="module")
@@ -29,7 +29,7 @@ def plantilla(puesto):
 def completos(plantilla, tmp_path_factory):
     filas, pendientes = _filas()
     inicio = time.monotonic()
-    generados = generar_202(filas, plantilla, tmp_path_factory.mktemp("202"), "OCTUBRE_2026", pendientes)
+    generados = generar_202(filas, plantilla, tmp_path_factory.mktemp("202"), "OCTUBRE_2026", PERFIL, pendientes)
     return filas, generados, time.monotonic() - inicio
 
 
@@ -68,7 +68,7 @@ def test_valores_como_texto_y_columnas_vacias(completos, plantilla):
 
 def test_grupo_con_bloqueante_no_se_genera(plantilla, tmp_path):
     filas, pendientes = _filas(sin_tipo_en_contributivo=True)
-    grupos = {g.grupo for g in generar_202(filas, plantilla, tmp_path, "OCTUBRE_2026", pendientes)}
+    grupos = {g.grupo for g in generar_202(filas, plantilla, tmp_path, "OCTUBRE_2026", PERFIL, pendientes)}
     assert grupos == {"NUEVA_EPS", "OTRAS_SUBSIDIADO", "REVISION"}  # sin contributivo ni consolidado (P-11)
 
 

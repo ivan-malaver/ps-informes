@@ -1,5 +1,5 @@
 """Archivos planos para las plataformas: TXT del 202 para Fénix (Windows-1252 sin BOM, separador |, CRLF), dentro de un
-zip con el nombre oficial 254830299025_DDMMAAAA."""
+zip con el nombre oficial <código de habilitación>_DDMMAAAA."""
 
 import datetime
 import hashlib
@@ -8,10 +8,10 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
+from nucleo.perfil import valor
 from nucleo.reglas import Resultado, cargar_listas, cargar_reglas, evaluar
 
 RAIZ = Path(__file__).resolve().parents[1]
-HABILITACION = "254830299025"
 
 
 @dataclass(frozen=True)
@@ -69,8 +69,8 @@ def validar_fenix(filas: list[list[str]], fecha_corte: str) -> list[tuple[int, R
             for r in evaluar(reglas, dict(enumerate(fila)), fecha_corte, listas)]
 
 
-def guardar_zip_fenix(contenido: bytes, carpeta: Path, fecha: date) -> ArchivoPlano:
-    nombre = f"{HABILITACION}_{fecha:%d%m%Y}"
+def guardar_zip_fenix(contenido: bytes, carpeta: Path, fecha: date, perfil: dict) -> ArchivoPlano:
+    nombre = f"{valor(perfil, 'puesto.codigo_habilitacion')}_{fecha:%d%m%Y}"
     ruta = Path(carpeta) / f"{nombre}.zip"
     ruta.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(ruta, "w", zipfile.ZIP_DEFLATED) as z:

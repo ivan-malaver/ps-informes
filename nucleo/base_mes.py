@@ -6,9 +6,9 @@ import unicodedata
 from dataclasses import dataclass, field
 
 from nucleo.historias import Historia, LecturaHistorias
+from nucleo.perfil import grupo_eps
 from nucleo.rips import CUPS_MEDICINA, LecturaRips
 
-ENTIDADES_NUEVA_EPS = {"EPS037", "EPS041", "EPSS37", "EPSS41"}  # contributivo y subsidiado (RIPS de octubre)
 REGIMEN = {"1": "Contributivo", "2": "Subsidiado", "3": "Vinculado", "4": "Particular", "5": "Otro"}
 _DX_DENTAL = re.compile(r"K0\d|K1[0-4]")  # K00-K14: enfermedades de la cavidad bucal
 
@@ -54,12 +54,6 @@ class BaseMes:
     hallazgos: list[Hallazgo] = field(default_factory=list)
 
 
-def grupo_eps(entidad: str, tipo_usuario: str) -> str:
-    if entidad in ENTIDADES_NUEVA_EPS:
-        return "NUEVA_EPS"
-    return "OTRAS_CONTRIBUTIVO" if tipo_usuario == "1" else "OTRAS_SUBSIDIADO"
-
-
 def curso_vida(edad_anios: int) -> str:
     """Cursos de vida de la Res. 3280 de 2018."""
     for limite, nombre in ((5, "Primera infancia"), (11, "Infancia"), (17, "Adolescencia"), (28, "Juventud"), (59, "Adultez")):
@@ -89,7 +83,7 @@ def _es_medicina(ac: dict) -> bool:
     return not (ac["codigo"] == "890701" and diagnosticos and all(_DX_DENTAL.match(d) for d in diagnosticos))
 
 
-def armar_base(rips: LecturaRips, historias: LecturaHistorias, anio: int, mes: int) -> BaseMes:
+def armar_base(rips: LecturaRips, historias: LecturaHistorias, anio: int, mes: int, perfil: dict) -> BaseMes:
     base = BaseMes(periodo=f"{anio:04d}-{mes:02d}")
     prefijo = f"{base.periodo}-"
     usuarios = {u["documento"]: u for u in rips.us}
@@ -108,7 +102,7 @@ def armar_base(rips: LecturaRips, historias: LecturaHistorias, anio: int, mes: i
                 apellido1=us.get("apellido1", ""), apellido2=us.get("apellido2", ""),
                 nombre1=us.get("nombre1", ""), nombre2=us.get("nombre2", ""), sexo=us.get("sexo", ""),
                 nacimiento=None, entidad=us.get("entidad", ""), regimen=REGIMEN.get(us.get("tipo_usuario", ""), ""),
-                grupo_eps=grupo_eps(us.get("entidad", ""), us.get("tipo_usuario", "")), curso_vida="")
+                grupo_eps=grupo_eps(perfil, us.get("entidad", ""), us.get("tipo_usuario", "")), curso_vida="")
         procedimientos = [ap for ap in rips.ap if ap["documento"] == documento and ap["fecha"].startswith(prefijo)]
         persona.atenciones.append(Atencion(fecha, ac["codigo"], ac["factura"], historia,
                                            procedimientos if not persona.atenciones else []))

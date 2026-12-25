@@ -1,3 +1,4 @@
+# Fijos con @perfil.CLAVE salen del perfil del puesto (RF-74).
 # Receta del 202 (Res. 202 de 2021): de dónde sale cada uno de los campos 0 a 118. El porqué de cada decisión está en
 # docs/fase-1/receta-202.md. Cada campo aparece una sola vez: en `fijos`, en `datos` o en un grupo.
 #
@@ -12,7 +13,7 @@ version: 1
 
 fijos:
   0: "2"
-  2: "254830299025"
+  2: "@perfil.puesto.codigo_habilitacion"
   11: "6"
   12: "9999"
   13: "13"

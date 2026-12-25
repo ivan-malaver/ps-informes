@@ -10,6 +10,7 @@ import yaml
 
 from nucleo.base_mes import BaseMes, Persona
 from nucleo.pendientes import Pendiente
+from nucleo.perfil import para_nombre_archivo, valor
 from nucleo.reglas import Resultado, cargar_listas, cargar_reglas, edad_a_corte, evaluar
 
 RAIZ = Path(__file__).resolve().parents[2]
@@ -166,11 +167,14 @@ def _fila(receta: Receta, persona: Persona, consecutivo: int, corte: date, cop: 
     return Fila202(doc, persona.grupo_eps, dict(sorted(campos.items())), origen), pendientes
 
 
-def filas_202(base: BaseMes, fecha_corte: str, cop: dict[str, tuple[str, str]] | None = None,
+def filas_202(base: BaseMes, fecha_corte: str, perfil: dict, cop: dict[str, tuple[str, str]] | None = None,
               respuestas: dict[tuple[str, int], str] | None = None) -> tuple[list[Fila202], list[Pendiente]]:
     """cop: documento -> (fecha de la atención de salud bucal, COP de 12 dígitos).
     respuestas: (documento, campo) -> valor que dio la persona del puesto."""
     receta = cargar_receta()
+    for campo, fijo in receta.fijos.items():
+        if fijo.startswith("@perfil."):
+            receta.fijos[campo] = valor(perfil, fijo.removeprefix("@perfil."))
     reglas, listas = cargar_reglas(RAIZ / "reglas/202.yaml"), cargar_listas(RAIZ / "reglas/listas_prevalidador.yaml")
     corte = date.fromisoformat(fecha_corte)
     filas, pendientes = [], []
@@ -186,7 +190,6 @@ def filas_202(base: BaseMes, fecha_corte: str, cop: dict[str, tuple[str, str]] |
 
 # --- 202 VINCULADO en la plantilla oficial ---
 
-GRUPOS = ("NUEVA_EPS", "OTRAS_SUBSIDIADO", "OTRAS_CONTRIBUTIVO")
 HOJA_APOYO = "APOYO (BORRAR ANTES DE ENVIAR)"
 # RF-18 (ARGB): salmón = verificar, amarillo fuerte = manual.
 SALMON = "FFF8CBAD"
@@ -196,7 +199,7 @@ AMARILLO_FUERTE = "FFFFFF00"
 @dataclass(frozen=True)
 class Generado:
     formato: str
-    grupo: str  # "CONSOLIDADO", uno de GRUPOS, o "REVISION" (todas las filas con colores y hoja de apoyo; no se entrega)
+    grupo: str  # "CONSOLIDADO", un grupo del perfil del puesto, o "REVISION" (todas las filas con colores y hoja de apoyo; no se entrega)
     ruta: Path
     filas: int
     huella: str
@@ -272,7 +275,7 @@ def _marcar_revision(ruta: Path, colores: dict[str, list[str]], apoyo: list[list
     libro.save(ruta)
 
 
-def generar_202(filas: list[Fila202], plantilla: Path, carpeta: Path, mes_texto: str,
+def generar_202(filas: list[Fila202], plantilla: Path, carpeta: Path, mes_texto: str, perfil: dict,
                 pendientes: list[Pendiente] = ()) -> list[Generado]:
     """Un archivo por grupo de EPS y el consolidado, cada uno verificado contra la plantilla (RF-16, RF-21). Una fila con
     resultado crítico (por ejemplo, sin tipo de documento) no se escribe y su grupo y el consolidado no se generan.
@@ -280,9 +283,10 @@ def generar_202(filas: list[Fila202], plantilla: Path, carpeta: Path, mes_texto:
     from nucleo.excel import llenar_plantilla
 
     hoja, inicio, columnas = disposicion(plantilla)
-    base = f"202_VINCULADO_NARINO_{mes_texto}"
+    base = f"202_VINCULADO_{para_nombre_archivo(valor(perfil, 'puesto.municipio'))}_{mes_texto}"
+    grupos_perfil = perfil["grupos_formatos_por_eps"]
     bloqueada = {f.documento for f in filas if any(r.severidad == "critico" for r in f.resultados)}
-    grupos = {"CONSOLIDADO": filas, **{g: [f for f in filas if f.grupo_eps == g] for g in GRUPOS}}
+    grupos = {"CONSOLIDADO": filas, **{g: [f for f in filas if f.grupo_eps == g] for g in grupos_perfil}}
     generados = []
     for grupo, suyas in grupos.items():
         if not suyas or any(f.documento in bloqueada for f in suyas):
@@ -290,7 +294,7 @@ def generar_202(filas: list[Fila202], plantilla: Path, carpeta: Path, mes_texto:
         ruta = Path(carpeta) / (f"{base}.xlsx" if grupo == "CONSOLIDADO" else f"{base}_{grupo}.xlsx")
         llenar_plantilla(plantilla, ruta, {hoja: {f"A{inicio}": _bloque(suyas, columnas)}})
         generados.append(Generado("202", grupo, ruta, len(suyas), _huella(ruta)))
-    partes = sum(g.filas for g in generados if g.grupo in GRUPOS)
+    partes = sum(g.filas for g in generados if g.grupo in grupos_perfil)
     consolidado = next((g.filas for g in generados if g.grupo == "CONSOLIDADO"), None)
     if consolidado is not None and consolidado != partes:
         raise ValueError(f"RF-21: el consolidado tiene {consolidado} filas y la suma de los grupos {partes}")

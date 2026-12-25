@@ -43,7 +43,7 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
         <span class="sello" aria-hidden="true">+</span>
         <div>
           <strong>Asistente de Informes PS</strong>
-          <small>{{ perfil()['nombre_puesto'] || 'Puesto de salud' }} · ESE Hospital Universitario La Samaritana</small>
+          <small>{{ perfil()['nombre_puesto'] || 'Puesto de salud' }}{{ perfil()['institucion'] ? ' · ' + perfil()['institucion'] : '' }}</small>
         </div>
       </div>
       @if (estado(); as e) {

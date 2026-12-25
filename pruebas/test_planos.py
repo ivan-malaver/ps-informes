@@ -7,6 +7,7 @@ from datetime import date
 import pytest
 
 from nucleo.planos import guardar_zip_fenix, leer_202_diligenciado, txt_fenix, validar_fenix
+from test_f202 import PERFIL
 from test_reglas import _fila
 
 NOVIEMBRE = "DOCUEMNTACION DILIGENCIADA Y ENVIADA/03. NOVIEMBRE 2026/ENTREGA_NOVIEMBRE_2026_PS_NARINO/" \
@@ -41,7 +42,7 @@ def test_txt_ansi_con_enie():
 
 
 def test_zip_solo_txt(tmp_path):
-    archivo = guardar_zip_fenix(b"2|1|x\r\n", tmp_path, date(2026, 12, 10))
+    archivo = guardar_zip_fenix(b"2|1|x\r\n", tmp_path, date(2026, 12, 10), PERFIL)
     assert archivo.ruta.name == "254830299025_10122026.zip"
     with zipfile.ZipFile(archivo.ruta) as z:
         assert z.namelist() == ["254830299025_10122026.txt"]

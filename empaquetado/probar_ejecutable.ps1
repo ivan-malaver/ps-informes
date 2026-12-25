@@ -128,9 +128,9 @@ $cifrada = Desbloquear $app "Primera apertura:"
 
 # 5. Guardar datos
 $marca = "PRUEBA " + (Get-Date -Format "yyyyMMdd_HHmmss")
-$perfil = @{ nombre_puesto = "Puesto de Salud Nariño"; codigo_habilitacion = "254830299025"; municipio = "Nariño"; responsable = $marca; cargo_responsable = "Prueba"; jefe = ""; cargo_jefe = ""; institucion = "ESE" }
+$perfil = @{ nombre_puesto = "Puesto de Salud de Prueba"; codigo_habilitacion = "999999999999"; municipio = "Municipio de Prueba"; responsable = $marca; cargo_responsable = "Prueba"; jefe = ""; cargo_jefe = ""; institucion = "ESE" }
 $guardado = (Llamar "$($app.Base)/api/perfil" "Put" $perfil).Datos
-Anotar "Guardar perfil" ($guardado.responsable -eq $marca -and $guardado.nombre_puesto -eq "Puesto de Salud Nariño") "guardado: $($guardado.actualizado)"
+Anotar "Guardar perfil" ($guardado.responsable -eq $marca -and $guardado.nombre_puesto -eq "Puesto de Salud de Prueba") "guardado: $($guardado.actualizado)"
 
 # 6. Excel
 $t = Get-Date
@@ -169,7 +169,7 @@ if ($cifrada) {
     Anotar "Contraseña correcta abre" ($buena.Codigo -eq 200) "código $($buena.Codigo)"
 }
 $leido = (Llamar "$($app.Base)/api/perfil").Datos
-Anotar "Datos conservados" ($leido.responsable -eq $marca -and $leido.nombre_puesto -eq "Puesto de Salud Nariño") "responsable leído: $($leido.responsable)"
+Anotar "Datos conservados" ($leido.responsable -eq $marca -and $leido.nombre_puesto -eq "Puesto de Salud de Prueba") "responsable leído: $($leido.responsable)"
 Cerrar $app | Out-Null
 if ($cifrada) {
     $log = Get-Content (Join-Path $datos "registro.log") -Raw -Encoding UTF8 -ErrorAction SilentlyContinue
