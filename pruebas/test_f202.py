@@ -6,7 +6,9 @@ import re
 from pathlib import Path
 
 from nucleo.base_mes import Atencion, BaseMes, Persona
-from nucleo.formatos.f202 import cargar_receta, filas_202, valores_laboratorio
+import pytest
+
+from nucleo.formatos.f202 import cargar_receta, encabezado_202, filas_202, valores_laboratorio
 from nucleo.historias import Diagnostico, Historia
 from nucleo.perfil import cargar_perfil
 from nucleo.reglas import cargar_listas, cargar_reglas, evaluar
@@ -220,3 +222,34 @@ def test_octubre_real(puesto):
     sin_clasificar = {campo: n for (causa, campo), n in conteo.items() if causa == "sin clasificar"}
     assert sin_clasificar == {}, sin_clasificar
     assert not any(c.startswith("error de la app") for c, _ in conteo)
+
+
+def test_encabezado_por_huella():
+    # Título en la primera fila, encabezado en la segunda, columnas vacías y campos 10 y 11 intercambiados (AJ-07).
+    titulos = [f"{c}. Campo {c}" for c in range(119)]
+    titulos[10], titulos[11] = "11 OTRO", "10 GENERO"
+    filas = [("202 VINCULADO",), tuple(titulos[:10] + [None, None] + titulos[10:])]
+    indice, columnas = encabezado_202(filas)
+    assert indice == 1 and columnas[9] == 9 and columnas[10] == 13 and columnas[11] == 12 and columnas[118] == 120
+    with pytest.raises(ValueError, match="plantilla oficial del 202"):
+        encabezado_202([tuple(titulos[:50])])
+
+
+def test_lab_sin_dato_formato():
+    # LAB-10 / AJ-09: los grupos de laboratorio de la receta usan el código «sin dato» del 202 de reglas/laboratorios.yaml.
+    import yaml
+
+    tabla = yaml.safe_load((RAIZ / "reglas/laboratorios.yaml").read_text(encoding="utf-8"))["sin_dato_por_formato"]["202"]
+    revisados = 0
+    for grupo in cargar_receta().grupos:
+        fuente = (grupo.get("dato") or {}).get("fuente", "")
+        if not fuente.startswith("laboratorio:"):
+            continue
+        examen = fuente.removeprefix("laboratorio:")
+        campo_fecha = next(c for c, v in grupo["dato"].items() if v == "fecha")
+        campo_valor = next(c for c, v in grupo["dato"].items() if v == "valor")
+        resultado = tabla.get("excepciones", {}).get(examen, {}).get("resultado", tabla["resultado"])
+        assert grupo["sin_dato"] == {campo_fecha: tabla["fecha"], campo_valor: resultado}, examen
+        assert grupo["no_aplica"] == {campo_fecha: tabla["no_aplica_fecha"], campo_valor: tabla["no_aplica_resultado"]}, examen
+        revisados += 1
+    assert revisados == 6

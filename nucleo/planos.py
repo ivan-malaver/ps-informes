@@ -32,16 +32,17 @@ def _texto(valor) -> str:
 
 
 def leer_202_diligenciado(xlsx: Path) -> list[list[str]]:
-    """Filas del 202 diligenciado: 119 valores por fila (las columnas sin título del encabezado, K y L, no cuentan)."""
+    """Filas del 202 diligenciado: 119 valores por fila, ubicados por la huella del encabezado (AJ-07)."""
     import openpyxl
+
+    from nucleo.formatos.f202 import encabezado_202
 
     libro = openpyxl.load_workbook(xlsx, read_only=True, data_only=True)
     filas = list(libro.worksheets[0].iter_rows(values_only=True))
     libro.close()
-    # shortcut: encabezado de una sola fila, como la plantilla actual; si la plantilla cambia, leerlo con disposicion()
-    columnas = [i for i, titulo in enumerate(filas[0]) if titulo not in (None, "")]
+    inicio, columnas = encabezado_202(filas)
     return [[_texto(fila[c] if c < len(fila) else None) for c in columnas]
-            for fila in filas[1:] if any(v not in (None, "") for v in fila)]
+            for fila in filas[inicio + 1:] if any(v not in (None, "") for v in fila)]
 
 
 def txt_fenix(filas: list[list[str]]) -> bytes:

@@ -1,5 +1,6 @@
 # Valores permitidos por campo del 202 (0 a 118), extraídos de la hoja Datos de FO-SW-0003_PREVALIDADOR.xlsb.
 # Versión del prevalidador: 0.18. Se regenera con nucleo.reglas.extraer_listas_prevalidador cuando cambie.
+# Campos 68 y 108: el prevalidador los define como Lista con solo 1845-01-01 (no aplica); campo 1: consecutivo, sin tipo (AJ-08).
 campos:
   0:
     tipo: Lista

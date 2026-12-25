@@ -138,6 +138,9 @@ def test_extraer_listas_prevalidador(puesto):
     assert len(listas) == 119
     assert listas[85] == {"tipo": "Lista", "valores": ["0", "4", "5", "21"]}
     assert listas[84]["tipo"] == "Fecha" and "1800-01-01" in listas[84]["valores"]
+    # AJ-08 revisado el 2026-12-25: así vienen en la hoja Datos (v0.18) y así los aceptó Fénix en el radicado 18832.
+    assert listas[68] == listas[108] == {"tipo": "Lista", "valores": ["1845-01-01"]}
+    assert listas[1] == {"tipo": None, "valores": []}  # consecutivo: lo pone txt_fenix
     assert listas == LISTAS  # el YAML del repositorio está al día con el prevalidador
 
 

@@ -205,18 +205,34 @@ class Generado:
     huella: str
 
 
+_TITULO_CAMPO = re.compile(r"\s*(\d{1,3})(?!\d)")  # "0. Tipo De Registro", "10 GENERO", "16- Resultado", "24Resultado"
+
+
+def encabezado_202(filas: list[tuple]) -> tuple[int, list[int]]:
+    """Huella del encabezado (RF-36, AJ-07): la fila (desde 0, entre las 10 primeras) cuyos títulos empiezan con los
+    números de campo 0 a 118, y la columna (desde 0) de cada campo según su número, no según su posición."""
+    for indice, fila in enumerate(filas[:10]):
+        columnas = {}
+        for columna, titulo in enumerate(fila):
+            m = _TITULO_CAMPO.match(str(titulo)) if isinstance(titulo, str) else None
+            if m:
+                columnas.setdefault(int(m[1]), columna)
+        if sorted(columnas) == list(range(119)):
+            return indice, [columnas[c] for c in range(119)]
+    raise ValueError("No se encontró el encabezado del 202: en las 10 primeras filas no hay una con los títulos de los "
+                     "campos 0 a 118. Revise que el archivo sea la plantilla oficial del 202.")
+
+
 def disposicion(plantilla: Path) -> tuple[str, int, list[int]]:
     """Hoja de datos, fila donde empiezan los datos (la siguiente a la última con contenido) y columna (desde 0) de cada
-    campo 0 a 118: las del encabezado con título; las vacías (K y L en la plantilla actual) se saltan."""
+    campo 0 a 118 según la huella del encabezado (las columnas sin título, K y L en la plantilla actual, se saltan)."""
     import openpyxl
 
     libro = openpyxl.load_workbook(plantilla, read_only=True)
     hoja = libro.sheetnames[0]
     filas = list(libro.worksheets[0].iter_rows(values_only=True))
     libro.close()
-    columnas = [i for i, titulo in enumerate(filas[0]) if titulo not in (None, "")]
-    if len(columnas) != 119:
-        raise ValueError(f"La plantilla del 202 tiene {len(columnas)} columnas con título; se esperaban 119")
+    _, columnas = encabezado_202(filas)
     ultima = max(i for i, f in enumerate(filas) if any(v not in (None, "") for v in f))
     return hoja, ultima + 2, columnas
 
