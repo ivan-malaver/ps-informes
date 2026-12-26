@@ -20,5 +20,11 @@ urlpatterns = [
     path("api/llave/cambiar", views.llave_cambiar),
     path("api/perfil", views.perfil),
     path("api/prueba-excel", views.prueba_excel),
+    path("api/periodos", views.periodos),
+    path("api/periodo", views.periodo),
+    path("api/cargas", views.cargas),
+    path("api/procesar", views.procesar),
+    path("api/base", views.base),
+    path("api/hallazgos", views.hallazgos),
     re_path(r"^(?P<ruta>.*)$", pantallas),
 ]

@@ -169,7 +169,58 @@ def test_original_se_guarda_cifrado(desbloqueado):
     from api.archivos import guardar_original, leer_original
 
     contenido = "AC|1000000001|PRUEBA UNO|MUÑOZ".encode("latin-1")
-    ruta = guardar_original(contenido, 2026, 10, "..\..\AC000001.txt")
+    ruta = guardar_original(contenido, 2026, 10, r"..\..\AC000001.txt")
     assert ruta.parent == Path(settings.DATOS_DIR) / "originales/2026/10"  # el nombre no puede sacar el archivo de ahí
     assert b"PRUEBA UNO" not in ruta.read_bytes() and b"1000000001" not in ruta.read_bytes()
     assert leer_original(ruta) == contenido
+
+
+# --- Tarea 10: periodo, cargas cifradas y base del mes (RIPS sintéticos, datos inventados) ---
+
+def _subir(cliente, archivos: dict[str, bytes]):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    return cliente.post("/api/cargas", {"archivos": [SimpleUploadedFile(n, c) for n, c in archivos.items()]},
+                        format="multipart")
+
+
+RIPS_PRUEBA = {
+    "AC000001.txt": b"F00001,999999999999,CC,1000000001,15/10/2026,,890201,10,15,N76.8,,,,1,0.00,0.00,0.00\r\n",
+    "US000001.txt": b"CC,1000000001,EPSS41,2,PRUEBA,UNO,ANA,,30,1,F,25,483,U\r\n",
+    "CT000001.txt": b"999999999999,03/11/2026,AC000001,1\r\n999999999999,03/11/2026,US000001,1\r\n",
+}
+
+
+def test_carga_cifrada_y_procesar(cliente, desbloqueado):
+    import shutil
+
+    assert cliente.post("/api/periodos", {"anio": 2026, "mes": 13}, format="json").status_code == 400
+    assert cliente.post("/api/periodos", {"anio": 2026, "mes": 10}, format="json").json()["mes"] == 10
+    assert cliente.get("/api/periodo").json() == {"anio": 2026, "mes": 10, "estado": "abierto"}
+
+    respuesta = _subir(cliente, {**RIPS_PRUEBA, "nota.docx": b"PK"}).json()["archivos"]
+    assert [(a["nombre"], a["reconocido"], a.get("ya_cargado")) for a in respuesta] == [
+        ("AC000001.txt", True, False), ("US000001.txt", True, False), ("CT000001.txt", True, False),
+        ("nota.docx", False, None)]
+    assert _subir(cliente, {"copia.txt": b"x", "AC000001.txt": RIPS_PRUEBA["AC000001.txt"]}).json()["archivos"][1]["ya_cargado"]
+    from api.archivos import huella
+
+    cifrados = list((Path(settings.DATOS_DIR) / "originales/2026/10").glob(f"{huella(RIPS_PRUEBA['AC000001.txt'])[:16]}_*"))
+    assert len(cifrados) == 1 and b"1000000001" not in cifrados[0].read_bytes()  # una sola copia, cifrada
+
+    sin_perfil = cliente.post("/api/procesar")
+    assert sin_perfil.status_code == 409 and "perfil del puesto" in sin_perfil.json()["detail"]
+    carpeta = Path(settings.DATOS_DIR) / "config/puestos"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    shutil.copy(RAIZ / "config/puestos/254830299025.ejemplo.yaml", carpeta / "puesto.yaml")
+
+    resumen = cliente.post("/api/procesar").json()
+    assert (resumen["personas"], resumen["atenciones"], resumen["problemas_rips"]) == (1, 1, [])
+    base = cliente.get("/api/base").json()
+    assert [(b["documento"], b["grupo_eps"], b["fecha"], b["con_historia"]) for b in base] == [
+        ("1000000001", "NUEVA_EPS", "2026-10-15", False)]
+    assert not {"motivo", "enfermedad_actual", "historia"} & base[0].keys()  # sin texto clínico
+    assert cliente.get("/api/base?grupo=OTRAS_SUBSIDIADO").json() == []
+    assert len(cliente.get("/api/base?hallazgo=facturada_sin_historia").json()) == 1
+    assert [h["tipo"] for h in cliente.get("/api/hallazgos").json()] == ["facturada_sin_historia"]
+    assert cliente.post("/api/procesar").json()["hallazgos"] == 1  # procesar de nuevo reemplaza, no duplica
