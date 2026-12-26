@@ -39,7 +39,8 @@ muestre los pendientes y explique los logs de las plataformas, todo probado con 
 | `pytest pruebas/test_servidor.py` | 20 passed |
 | `npm test` (pantallas) | 8 passed |
 | Recorrido en el navegador con el servidor real, Excel del equipo y datos inventados | Cargar → Procesar → Base → 202 bloqueado → responder → regenerar (Nueva EPS «Listo») → zip de Fénix. Capturas en `capturas/` |
-| `probar_flujo.ps1` con el ejecutable y octubre real | Ver `registros/flujo_octubre_<commit>.txt`. Conteos: 161 consultas, 37 urgencias, 18 facturadas sin historia, 3 historias sin RIPS, 2 de otro mes, 2 con fecha distinta (iguales al comparativo); 202 de 149 personas; 34 pendientes; Otras contributivo listo y su zip con la huella comprobada en la descarga; log 18832 con 17 observaciones, todas explicadas por una regla; registro.log sin ninguno de los 151 documentos |
+| `probar_ejecutable.ps1 -SinPermisos` con el ejecutable de entrega 2fc91d6 (sin `PS_LLAVE_DESARROLLO`) | 29 de 29 OK, incluida «Sin modo desarrollo» (registro fuera del repositorio: anota la clave de recuperación del equipo de prueba) |
+| `probar_flujo.ps1` con el ejecutable 57fdb49 y octubre real | Ver `registros/flujo_octubre_<commit>.txt`. Conteos: 161 consultas, 37 urgencias, 18 facturadas sin historia, 3 historias sin RIPS, 2 de otro mes, 2 con fecha distinta (iguales al comparativo); 202 de 149 personas; 34 pendientes; Otras contributivo listo y su zip con la huella comprobada en la descarga; log 18832 con 17 observaciones, todas explicadas por una regla; registro.log sin ninguno de los 151 documentos |
 
 ## Diferencias del 202 de octubre
 
