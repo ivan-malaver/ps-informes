@@ -14,6 +14,7 @@ import xlwings as xw
 
 FORZAR_MACROS_DESACTIVADAS = 3  # msoAutomationSecurityForceDisable: abrir una plantilla nunca ejecuta sus macros
 FALLO_AL_ARRANCAR = -2146959355  # 0x80080005 CO_E_SERVER_EXEC_FAILURE
+LARGO_MAXIMO_RUTA_EXCEL = 218
 # REGLA OBLIGATORIA: un Excel a la vez. Sin ella, con 2 a 8 simultáneos falla el 50 % de las aperturas
 # (docs/etapas/etapa-0.1.md). Todo acceso a Excel pasa por excel(); una prueba impide abrir Excel en otro sitio.
 _UN_EXCEL_A_LA_VEZ = threading.Lock()  # entre hilos de este programa
@@ -107,6 +108,11 @@ def llenar_plantilla(plantilla: Path, ruta_salida: Path, valores: dict) -> Path:
     ruta_salida = Path(ruta_salida).resolve()
     if ruta_salida.suffix.lower() != Path(plantilla).suffix.lower():
         raise ValueError("La salida debe tener la misma extensión que la plantilla")
+    # Excel no abre archivos cuya ruta completa pasa de 218 caracteres y solo responde «Error en el método Open».
+    if len(str(ruta_salida)) > LARGO_MAXIMO_RUTA_EXCEL:
+        raise ValueError(f"La carpeta de datos está en una ruta muy larga para Excel ({len(str(ruta_salida))} caracteres; "
+                         f"máximo {LARGO_MAXIMO_RUTA_EXCEL}). Mueva el programa y su carpeta de datos a una carpeta más corta, "
+                         "por ejemplo C:\\Informes_PS.")
     ruta_salida.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(plantilla, ruta_salida)
     with excel() as app:

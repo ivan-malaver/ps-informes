@@ -1,5 +1,7 @@
 import threading
 
+import pytest
+
 from openpyxl import load_workbook
 
 from nucleo.excel import escribir_celdas
@@ -46,3 +48,14 @@ def test_funciona_desde_otro_hilo(tmp_path):
     hilo.join()
     assert not errores
     assert load_workbook(tmp_path / "hilo.xlsx").active["A1"].value == "ok"
+
+
+def test_ruta_muy_larga_para_excel_avisa_antes_de_abrir(tmp_path):
+    from nucleo.excel import llenar_plantilla
+
+    plantilla = tmp_path / "p.xlsx"
+    plantilla.write_bytes(b"")
+    larga = tmp_path / ("c" * 120) / ("d" * 120) / "salida.xlsx"
+    with pytest.raises(ValueError, match="ruta muy larga para Excel"):
+        llenar_plantilla(plantilla, larga, {})
+    assert not larga.exists()

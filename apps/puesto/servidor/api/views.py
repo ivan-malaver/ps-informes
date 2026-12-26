@@ -198,7 +198,7 @@ def cargas(request):
             Carga.objects.create(periodo=activo, tipo=tipo, nombre=nombre, huella=huella(contenido), ruta=str(ruta))
             resultado.append({"nombre": nombre, "reconocido": True, "tipo": tipo, "ya_cargado": False})
         return Response({"archivos": resultado}, status=201)
-    return Response([{"nombre": c.nombre, "tipo": c.tipo, "fecha": c.fecha.strftime("%Y-%m-%d %H:%M")}
+    return Response([{"nombre": c.nombre, "tipo": c.tipo, "fecha": timezone.localtime(c.fecha).strftime("%Y-%m-%d %H:%M")}
                      for c in activo.cargas.order_by("fecha", "id")])
 
 
@@ -364,7 +364,7 @@ def _pendiente_json(p: Pendiente, nombres: dict) -> dict:
             "respuestas": {clave: complementos.get(campo, p.respuesta if campo == p.campo else None)
                            for campo, clave in _campos_que_pide(p).items()} if p.respuesta else None,
             "respondido_por": p.respondido_por,
-            "respondido_en": p.respondido_en.strftime("%Y-%m-%d %H:%M") if p.respondido_en else None}
+            "respondido_en": timezone.localtime(p.respondido_en).strftime("%Y-%m-%d %H:%M") if p.respondido_en else None}
 
 
 def _nombres(activo: Periodo) -> dict:
@@ -452,13 +452,16 @@ def f202(request):
     sin_responder = activo.pendientes.filter(formato="202", respuesta__isnull=True)
     respondido = activo.pendientes.filter(formato="202", respondido_en__isnull=False).order_by("-respondido_en").first()
     salida = []
+    consolidado_hecho = activo.generados.filter(formato="202", grupo="CONSOLIDADO").exclude(ruta="").exists()
     for g in activo.generados.filter(formato="202").order_by("id"):
         suyos = sin_responder if g.grupo == "CONSOLIDADO" else sin_responder.filter(grupo=g.grupo)
         salida.append({
             "grupo": g.grupo, "estado": g.estado, "filas": g.filas, "pendientes": suyos.count(),
             "preguntas": [{"id": p.id, "documento": p.documento, "pregunta": p.pregunta}
                           for p in suyos.filter(bloqueante=True).order_by("documento", "campo")],
-            "verificacion": "Plantilla sin cambios y suma de los grupos igual al consolidado" if g.ruta else None,
+            # RF-21 (suma de los grupos = consolidado) solo se comprueba cuando el consolidado se generó.
+            "verificacion": ("Plantilla sin cambios y suma de los grupos igual al consolidado" if consolidado_hecho
+                             else "Plantilla sin cambios") if g.ruta else None,
             "resultados": g.resultados, "archivo": Path(g.ruta).name if g.ruta else None,
             # Una respuesta dada después de generar no está en el archivo hasta volver a generar.
             "desactualizado": bool(respondido and respondido.respondido_en > g.fecha)})
@@ -493,7 +496,13 @@ def _generar_202(request, activo: Periodo):
     try:
         generados = generar_202(filas, plantilla, _carpeta_salidas(activo, "202"), f"{MESES[activo.mes - 1]}_{activo.anio}",
                                 perfil, nuevos)
-    except (ErrorDeIntegridad, ValueError) as e:
+    except ErrorDeIntegridad as e:
+        # El detalle completo puede tener miles de celdas: en pantalla, cuántas y dónde empieza; nunca los valores.
+        primera = e.diferencias[0]
+        return Response({"detail": f"No se entregó el 202: al llenarlo cambiaron {len(e.diferencias)} elementos de la "
+                                   f"plantilla (el primero en {primera['hoja']}, {primera['propiedad']}). Revise que la "
+                                   "plantilla cargada sea la oficial, sin cambios, y vuelva a generar."}, status=409)
+    except ValueError as e:
         return Response({"detail": f"No se entregó el 202: {e}"}, status=409)
     por_grupo = {g.grupo: g for g in generados}
     grupos = {"CONSOLIDADO": filas, **{g: [f for f in filas if f.grupo_eps == g] for g in perfil["grupos_formatos_por_eps"]}}

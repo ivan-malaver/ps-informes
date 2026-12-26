@@ -1,4 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
+
+import { Api, MESES } from './api';
+import { Base } from './base';
+import { Cargar } from './cargar';
+import { F202 } from './f202';
+import { Logs } from './logs';
+import { Pendientes } from './pendientes';
+import { Planos } from './planos';
 
 interface Estado {
   version: string;
@@ -6,6 +14,13 @@ interface Estado {
   compilacion: { compilacion?: string; fecha?: string; commit?: string; angular?: string };
   datos: string;
   datos_modo: string;
+  modo_desarrollo?: boolean;
+}
+
+interface Periodo {
+  anio: number;
+  mes: number;
+  estado: string;
 }
 
 interface Llave {
@@ -26,7 +41,17 @@ const CAMPOS: { clave: string; etiqueta: string }[] = [
   { clave: 'cargo_jefe', etiqueta: 'Cargo de la jefe o encargado' },
 ];
 
-type Seccion = 'puesto' | 'excel' | 'contrasena';
+type Seccion = 'cargar' | 'base' | 'pendientes' | 'f202' | 'planos' | 'logs' | 'puesto' | 'excel' | 'contrasena';
+
+// Menú lateral: primero el flujo del mes en orden (1 a 6) y después la administración del puesto.
+const FLUJO: { clave: Seccion; etiqueta: string }[] = [
+  { clave: 'cargar', etiqueta: '1 Cargar' },
+  { clave: 'base', etiqueta: '2 Base' },
+  { clave: 'pendientes', etiqueta: '3 Pendientes' },
+  { clave: 'f202', etiqueta: '4 202' },
+  { clave: 'planos', etiqueta: '5 Planos' },
+  { clave: 'logs', etiqueta: '6 Logs' },
+];
 
 const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
   { clave: 'puesto', etiqueta: 'Mi puesto' },
@@ -34,9 +59,12 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
   { clave: 'contrasena', etiqueta: 'Contraseña' },
 ];
 
-// Etapa 0.1: base cifrada (contraseña y clave de recuperación), perfil del puesto y prueba de Excel.
+// Etapa 0.1 y fase 1: base cifrada (contraseña y clave de recuperación), mes de trabajo, flujo del mes (Cargar, Base,
+// Pendientes, 202, Planos, Logs), perfil del puesto y prueba de Excel. En modo desarrollo no se pide contraseña: se
+// avisa con una franja y se oculta «Contraseña».
 @Component({
   selector: 'app-root',
+  imports: [Cargar, Base, Pendientes, F202, Planos, Logs],
   template: `
     <header>
       <div class="marca-app">
@@ -52,6 +80,7 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
         </small>
       }
     </header>
+    <div>@if (estado()?.modo_desarrollo) { <p class="franja" role="note">Modo desarrollo: sin ingreso</p> }</div>
 
     @if (recuperacion()) {
       <section class="centro">
@@ -95,16 +124,36 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
       } @else {
         <div class="cuerpo">
           <nav aria-label="Secciones">
-            @for (s of secciones; track s.clave) {
+            <form class="periodo" (submit)="escogerPeriodo($event, mesElegido.value, anioElegido.value)">
+              <small>Mes de trabajo</small>
+              <strong>{{ periodo() ? meses[periodo()!.mes - 1] + ' ' + periodo()!.anio : 'Sin escoger' }}</strong>
+              <select #mesElegido aria-label="Mes">
+                @for (m of meses; track $index) { <option [value]="$index + 1" [selected]="$index + 1 === mesSugerido()">{{ m }}</option> }
+              </select>
+              <input #anioElegido type="number" aria-label="Año" [value]="periodo()?.anio ?? anioActual" />
+              <button type="submit" class="secundario" [disabled]="ocupado()">Cambiar mes</button>
+            </form>
+            @for (s of flujo; track s.clave) {
+              <button type="button" [class.activa]="vista() === s.clave" [attr.aria-current]="vista() === s.clave ? 'page' : null"
+                      [disabled]="!periodo()" (click)="vista.set(s.clave); mensaje.set('')">{{ s.etiqueta }}</button>
+            }
+            <p class="proximas">Puesto</p>
+            @for (s of seccionesVisibles(); track s.clave) {
               <button type="button" [class.activa]="vista() === s.clave" [attr.aria-current]="vista() === s.clave ? 'page' : null"
                       (click)="vista.set(s.clave); mensaje.set('')">{{ s.etiqueta }}</button>
             }
-            <p class="proximas">Próximamente (etapa 1)</p>
-            @for (p of proximas; track p) { <span class="deshabilitada">{{ p }}</span> }
           </nav>
 
           <section class="contenido">
+            <!-- al cambiar de mes las pantallas se crean de nuevo y piden los datos del mes nuevo -->
+            @for (clave of [claveMes()]; track clave) {
             @switch (vista()) {
+              @case ('cargar') { <app-cargar /> }
+              @case ('base') { <app-base /> }
+              @case ('pendientes') { <app-pendientes /> }
+              @case ('f202') { <app-f202 /> }
+              @case ('planos') { <app-planos /> }
+              @case ('logs') { <app-logs /> }
               @case ('puesto') {
                 <h2>Mi puesto</h2>
                 <form (submit)="guardar($event)">
@@ -134,6 +183,7 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
                 </form>
               }
             }
+            }
           </section>
         </div>
       }
@@ -147,9 +197,7 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
   `,
   styles: [`
     :host {
-      --azul: #1f5f8b; --verde: #2f8f73; --verde-suave: #e6f3ef; --fondo: #f3f7f8; --borde: #d5e2e5;
-      --texto: #22343c; --tenue: #5f727a;
-      display: grid; grid-template-rows: auto 1fr auto; height: 100vh;
+      display: grid; grid-template-rows: auto auto 1fr auto; height: 100vh;
       font-family: "Segoe UI", system-ui, sans-serif; color: var(--texto); background: var(--fondo);
     }
     header {
@@ -168,36 +216,22 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
       background: #fff; border: 1px solid var(--borde); border-radius: 10px; padding: 20px 28px; width: min(440px, 100%);
       box-sizing: border-box; box-shadow: 0 2px 10px rgb(31 95 139 / 8%);
     }
-    .cuerpo { display: grid; grid-template-columns: 200px 1fr; min-height: 0; }
+    .franja { margin: 0; padding: 4px 24px; background: var(--ambar-suave); color: #8a5d00; font-size: .85rem; font-weight: 600; }
+    .periodo { padding: 0 16px 12px; margin-bottom: 8px; border-bottom: 1px solid var(--borde); }
+    .periodo small { display: block; color: var(--tenue); font-size: .75rem; }
+    .periodo button { margin-top: 6px; padding: 6px 12px; }
+    .cuerpo { display: grid; grid-template-columns: 220px 1fr; min-height: 0; }
     nav { background: #fff; border-right: 1px solid var(--borde); padding: 16px 0; display: flex; flex-direction: column; }
-    nav button {
+    nav > button {
       background: none; border-left: 3px solid transparent; border-radius: 0; margin: 0;
       color: var(--texto); text-align: left; padding: 10px 20px;
     }
-    nav button:hover:not(:disabled) { background: var(--fondo); }
-    nav button.activa { border-left-color: var(--verde); background: var(--verde-suave); color: var(--azul); font-weight: 600; }
+    nav > button:hover:not(:disabled) { background: var(--fondo); }
+    nav > button.activa { border-left-color: var(--verde); background: var(--verde-suave); color: var(--azul); font-weight: 600; }
     .proximas { margin: 20px 20px 4px; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tenue); }
-    .deshabilitada { padding: 6px 20px; font-size: .85rem; color: #8a9da4; }
     .contenido { padding: 20px 32px; overflow: auto; }
     .rejilla { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 20px; }
     .angosto { max-width: 420px; }
-    h2 { margin: 0 0 12px; font-size: 1.2rem; font-weight: 600; color: var(--azul); }
-    label { display: block; margin: 6px 0; font-size: .85rem; color: var(--tenue); }
-    input:not([type=checkbox]) {
-      display: block; width: 100%; margin-top: 3px; padding: 7px 9px; font: inherit; font-size: .95rem; color: var(--texto);
-      border: 1px solid var(--borde); border-radius: 6px; box-sizing: border-box; background: #fff;
-    }
-    input:focus { outline: 2px solid var(--verde); outline-offset: 0; border-color: var(--verde); }
-    button {
-      font: inherit; padding: 8px 20px; margin: 12px 8px 0 0; border: none; border-radius: 6px;
-      background: var(--azul); color: #fff; cursor: pointer;
-    }
-    button:hover:not(:disabled) { background: var(--verde); }
-    button:disabled { opacity: .5; cursor: default; }
-    button:focus-visible { outline: 2px solid var(--verde); outline-offset: 2px; }
-    .enlace { display: block; background: none; color: var(--azul); text-decoration: underline; padding: 8px 0; }
-    .enlace:hover:not(:disabled) { background: none; color: var(--verde); }
-    .info { color: var(--tenue); font-size: .85rem; margin-left: 4px; }
     .aviso { border-top: 4px solid #c58b1c; }
     .clave {
       font-family: Consolas, monospace; font-size: 1.3rem; letter-spacing: 1px; user-select: all;
@@ -205,23 +239,31 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
     }
     .marca { display: flex; gap: 8px; align-items: center; color: var(--texto); }
     footer { min-height: 36px; padding: 0 24px; background: #fff; border-top: 1px solid var(--borde); display: flex; align-items: center; }
-    footer p { margin: 0; font-size: .85rem; color: var(--azul); }
+    footer p { margin: 0; font-size: .85rem; color: var(--azul); max-height: 4.5em; overflow: auto; }
     @media (max-width: 640px) { .cuerpo { grid-template-columns: 1fr; } nav { flex-direction: row; flex-wrap: wrap; } .rejilla { grid-template-columns: 1fr; } }
   `],
 })
 export class App {
+  private readonly api = inject(Api);
   protected readonly campos = CAMPOS;
-  protected readonly secciones = SECCIONES;
-  protected readonly proximas = ['Formatos del mes', 'RIPS e historias', 'Archivo 202', 'Entrega'];
-  protected readonly vista = signal<Seccion>('puesto');
+  protected readonly flujo = FLUJO;
+  protected readonly meses = MESES;
+  protected readonly anioActual = new Date().getFullYear();
+  protected readonly vista = signal<Seccion>('cargar');
+  protected readonly periodo = signal<Periodo | null>(null);
+  protected readonly claveMes = computed(() => (this.periodo() ? `${this.periodo()!.anio}-${this.periodo()!.mes}` : ''));
+  // Sin mes escogido se sugiere el anterior: los informes se hacen del mes que terminó.
+  protected readonly mesSugerido = computed(() => this.periodo()?.mes ?? (new Date().getMonth() || 12));
+  protected readonly seccionesVisibles = computed(() =>
+    SECCIONES.filter(s => !(s.clave === 'contrasena' && this.estado()?.modo_desarrollo)));
   protected readonly estado = signal<Estado | null>(null);
   protected readonly llave = signal<Llave | null>(null);
   protected readonly perfil = signal<Perfil>({});
   protected readonly recuperacion = signal('');
   protected readonly claveAnotada = signal(false);
   protected readonly usarRecuperacion = signal(false);
-  protected readonly mensaje = signal('');
-  protected readonly ocupado = signal(false);
+  protected readonly mensaje = this.api.mensaje;
+  protected readonly ocupado = this.api.ocupado;
 
   constructor() {
     this.pedir<Estado>('/api/estado').then(e => e && this.estado.set(e));
@@ -235,6 +277,18 @@ export class App {
     if (l.desbloqueada) {
       const p = await this.pedir<Perfil>('/api/perfil');
       if (p) this.perfil.set(p);
+      const periodo = await this.pedir<Periodo | null>('/api/periodo');
+      this.periodo.set(periodo);
+    }
+  }
+
+  async escogerPeriodo(evento: Event, mes: string, anio: string) {
+    evento.preventDefault();
+    const p = await this.pedir<Periodo>('/api/periodos', this.json('POST', { anio: Number(anio), mes: Number(mes) }));
+    if (p) {
+      this.periodo.set(p);
+      this.vista.set('cargar');
+      this.mensaje.set(`Mes de trabajo: ${MESES[p.mes - 1]} ${p.anio}.`);
     }
   }
 
@@ -295,25 +349,11 @@ export class App {
   }
 
   private json(method: string, cuerpo: unknown): RequestInit {
-    return { method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(cuerpo) };
+    return this.api.json(method, cuerpo);
   }
 
-  /** Llama al servidor interno; si falla, muestra el mensaje del servidor (o el código) y devuelve null. */
-  private async pedir<T>(url: string, opciones?: RequestInit): Promise<T | null> {
-    this.ocupado.set(true);
-    try {
-      const r = await fetch(url, opciones);
-      const datos = await r.json().catch(() => null);
-      if (!r.ok) {
-        this.mensaje.set(datos?.detail ?? `Error del servidor interno (${r.status}). Revise registro.log en la carpeta de datos.`);
-        return null;
-      }
-      return datos as T;
-    } catch {
-      this.mensaje.set('Error: no hubo respuesta del servidor interno.');
-      return null;
-    } finally {
-      this.ocupado.set(false);
-    }
+  /** Llama al servidor interno (servicio Api); si falla, el mensaje queda en el pie de página y devuelve null. */
+  private pedir<T>(url: string, opciones?: RequestInit): Promise<T | null> {
+    return this.api.pedir<T>(url, opciones);
   }
 }

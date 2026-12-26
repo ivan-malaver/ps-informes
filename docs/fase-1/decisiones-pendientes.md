@@ -24,7 +24,26 @@ ajustes AJ-04, AJ-06, AJ-07, AJ-08 y AJ-09, las formas de regla `obligatorio`, `
 | Tarea 11 del servidor: pendientes con respuesta y libro de ajustes, 202 por EPS con estado por grupo, plantilla del 202 en «Cargar», planos de Fénix y descarga del zip | Hecha (26-12-2026) | ver git log | `test_202_bloqueado_por_tipo_documento`, `test_responder_pendiente_regenera`, `test_plano_fenix_y_no_se_genera_con_critico` |
 | Caída al correr juntas las suites con Excel (pendiente del 19-12) | Causa hallada y corregida (V-07) | ver V-07 | experimento `exp_specialcells` y corrida conjunta |
 
-Siguiente paso (26-12-2026): pantallas (12) y punta a punta (13).
+Siguiente paso: punta a punta con octubre y ejecutable (13).
+
+### Tarea 12: pantallas del flujo (26-12-2026)
+
+Menú lateral con el mes de trabajo, `1 Cargar` a `6 Logs` y la administración del puesto; en modo desarrollo, franja
+«Modo desarrollo: sin ingreso» y sin «Contraseña». Cada pantalla es un componente (`cargar.ts`, `base.ts`,
+`pendientes.ts`, `f202.ts`, `planos.ts`, `logs.ts`) que usa el servicio común `api.ts`. Pruebas: `npm test` 8 de 8.
+Recorrido real con el servidor en modo desarrollo, Excel del equipo y datos inventados: cargar, procesar, base, 202
+bloqueado con sus preguntas, responder (fecha de nacimiento y peso con fecha y valor), regenerar (Nueva EPS «Listo») y
+zip de Fénix con tamaño y huella. Capturas con datos inventados en `capturas/`.
+
+Encontrado y corregido en el recorrido:
+
+| # | Qué pasaba | Arreglo |
+| --- | --- | --- |
+| V-14 | Con la carpeta de datos en una ruta larga (252 caracteres), Excel no abría el archivo y la pantalla solo decía «Error del servidor interno (500)» | `llenar_plantilla` avisa antes de abrir Excel si la ruta pasa de 218 caracteres y dice qué hacer (`test_ruta_muy_larga_para_excel_avisa_antes_de_abrir`) |
+| V-15 | Si la verificación de la plantilla fallaba, el mensaje traía miles de celdas y tapaba toda la pantalla | El servidor dice cuántos elementos cambiaron y dónde empieza, sin valores (`test_integridad_fallida_da_mensaje_corto`); el pie de página tiene alto máximo |
+| V-16 | Las horas de carga y de respuesta salían en UTC (5 horas adelante) | Se muestran en la hora de Colombia |
+
+Pendiente para revisar con el usuario (no bloquea): la pantalla Logs no tiene todavía «Aplicar y regenerar» (ver arriba).
 
 ### Decisiones tomadas con criterio el 26-12-2026 (tarea 11)
 

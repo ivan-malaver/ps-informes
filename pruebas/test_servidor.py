@@ -405,3 +405,17 @@ def test_plano_fenix_y_no_se_genera_con_critico(cliente, mes_202, monkeypatch):
         linea = z.read(z.namelist()[0]).decode("cp1252").rstrip().split("|")
     assert (linea[3], linea[4], linea[29], linea[30]) == ("CC", "1000000002", "2026-09-10", "61")  # la respuesta entra
     assert cliente.post("/api/planos/sigires/EPS041").status_code == 501
+
+
+def test_integridad_fallida_da_mensaje_corto(cliente, mes_202, monkeypatch):
+    import nucleo.excel
+    from nucleo.verificacion import ErrorDeIntegridad
+
+    def falla(plantilla, ruta, valores):
+        raise ErrorDeIntegridad(ruta, [{"hoja": f"Hoja!A{n}", "propiedad": "formato", "antes": "x", "despues": "y"}
+                                       for n in range(5000)])
+
+    monkeypatch.setattr(nucleo.excel, "llenar_plantilla", falla)
+    _subir(cliente, {"202 VINCULADO.xlsx": mes_202})
+    r = cliente.post("/api/202/generar", {"fecha_corte": "2026-10-10"}, format="json")
+    assert r.status_code == 409 and "5000 elementos" in r.json()["detail"] and len(r.json()["detail"]) < 300
