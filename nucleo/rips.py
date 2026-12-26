@@ -1,5 +1,6 @@
 """Lectura de RIPS en archivos de texto (Res. 3374 de 2000): CT, AC, AP, US y AF, en latin-1 y separados por coma."""
 
+import io
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -48,8 +49,18 @@ def _lineas(contenido: bytes) -> list[str]:
     return [linea for linea in contenido.decode("latin-1").splitlines() if linea.strip()]
 
 
-def _archivos(origen: Path) -> dict[str, bytes]:
-    """{"AC000001": contenido} desde una carpeta o un zip; el nombre va sin extensión y en mayúsculas."""
+def _archivos(origen: Path | dict[str, bytes]) -> dict[str, bytes]:
+    """{"AC000001": contenido} desde una carpeta, un zip o archivos en memoria ({nombre: contenido}, como los entrega
+    el servidor sin dejarlos en claro en disco); el nombre va sin extensión y en mayúsculas."""
+    if isinstance(origen, dict):
+        salida = {}
+        for nombre, contenido in origen.items():
+            if nombre.lower().endswith(".zip"):
+                with zipfile.ZipFile(io.BytesIO(contenido)) as z:
+                    salida |= {Path(n).stem.upper(): z.read(n) for n in z.namelist() if n.lower().endswith(".txt")}
+            elif nombre.lower().endswith(".txt"):
+                salida[Path(nombre).stem.upper()] = contenido
+        return salida
     origen = Path(origen)
     if origen.suffix.lower() == ".zip":
         with zipfile.ZipFile(origen) as z:
@@ -61,7 +72,7 @@ def clave_negocio(registro: dict) -> tuple:
     return (registro["factura"], registro["tipo_documento"], registro["documento"], registro["fecha"], registro["codigo"])
 
 
-def leer_rips(origen: Path) -> LecturaRips:
+def leer_rips(origen: Path | dict[str, bytes]) -> LecturaRips:
     archivos = _archivos(origen)
     lectura = LecturaRips()
     for nombre in sorted(archivos):

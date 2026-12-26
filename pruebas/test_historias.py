@@ -155,6 +155,22 @@ def test_excluidas(tmp_path, monkeypatch):
     assert sorted(h.archivo for h in lectura.historias) == ["1000000001.pdf", "1000000005.pdf"]
 
 
+def test_excluidas_en_memoria_y_en_zip(tmp_path, monkeypatch):
+    import io
+    import zipfile
+
+    monkeypatch.setattr(historias, "extraer_texto", lambda pdf: TEXTOS[Path(pdf.name).name])
+    en_memoria = {nombre: b"%PDF-1.4" for nombre in TEXTOS}
+    paquete = io.BytesIO()
+    with zipfile.ZipFile(paquete, "w") as z:
+        for nombre in TEXTOS:
+            z.writestr(f"historias/{nombre}", b"%PDF-1.4")
+    for origen in (en_memoria, {"historias.zip": paquete.getvalue()}):
+        lectura = leer_historias(origen, 2026, 10)
+        assert sorted(h.archivo for h in lectura.historias) == ["1000000001.pdf", "1000000005.pdf"]
+        assert len(lectura.excluidas) == 4
+
+
 def test_pdf_danado_no_detiene(tmp_path, monkeypatch):
     (tmp_path / "1000000001.pdf").write_bytes(b"%PDF-1.4")
     (tmp_path / "1000000009.pdf").write_bytes(b"esto no es un pdf")

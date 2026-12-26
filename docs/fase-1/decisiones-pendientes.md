@@ -1,5 +1,35 @@
 # Decisiones de la fase 1
 
+## Requerimientos v3.0: fase 1 ampliada (25-12-2026)
+
+La versión 3.0 (`docs/requerimientos/requerimientos.md`) suma a la fase 1 el perfil del puesto (RF-73, RF-74), los
+ajustes AJ-04, AJ-06, AJ-07, AJ-08 y AJ-09, las formas de regla `obligatorio`, `unico` y `archivo`, y la prueba P-30.
+
+| Punto | Estado | Commit | Prueba |
+| --- | --- | --- | --- |
+| Paquete v3 (CLAUDE.md, esquema y diccionario de reglas, perfil de ejemplo, 12 archivos de contenido) | Integrado | d88821b | `test_catalogo_reglas` 15/15 |
+| RF-73 perfil del puesto (`nucleo/perfil.py`) | Hecho | fed74a5 | `test_perfil` |
+| AJ-04 EPS y grupos desde el perfil | Hecho | fed74a5 | `test_grupo_eps`, octubre real |
+| AJ-06 habilitación desde el perfil (receta con `@perfil`, zip de Fénix) | Hecho | fed74a5 | `test_zip_solo_txt`, octubre real |
+| P-30 sin datos del puesto en el código | Hecho: busca en el código las cadenas del perfil de ejemplo | fed74a5 | `test_p30_sin_datos_del_puesto_en_el_codigo` |
+| AJ-07 encabezado del 202 por huella | Hecho: cada campo por el número de su título | 028fd62 | `test_encabezado_por_huella`, P-08 |
+| AJ-08 listas del prevalidador (1, 68, 108) | Revisado sin cambio (V-01) | 028fd62 | `test_extraer_listas_prevalidador` |
+| AJ-09 código «sin dato» por formato | Hecho para el 202 (V-02) | 028fd62 | `test_lab_sin_dato_formato` |
+| Formas `obligatorio`, `unico`, `archivo` y ciclo de vida | Hecho | 6271e38 | `test_reglas` (formas nuevas) |
+| R202-ARCHIVO: el zip de Fénix se revisa antes de entregarlo | Hecho | 64e1b35 | `test_zip_fenix_cumple_regla_archivo` |
+| P-09 cargue real en Fénix de un mes nuevo | **Pendiente del puesto**: solo se prueba cargando en la plataforma | — | — |
+
+### Decisiones tomadas con criterio el 25-12-2026
+
+| # | Decisión | Respaldo |
+| --- | --- | --- |
+| V-01 | AJ-08 no es un error del extractor: el prevalidador 0.18 define 68 (consulta de psicología) y 108 (preservativos a pacientes con ITS) como «Lista» con solo 1845-01-01, y el campo 1 sin tipo porque es el consecutivo | Hoja Datos del prevalidador leída celda por celda; el radicado 18832 (aceptado) trae 1845-01-01 en las 58 filas en 68 y 108 |
+| V-02 | El 202 usa 998 como resultado «sin dato» en laboratorios, salvo hemoglobina, que usa 0 (excepción anotada en `laboratorios.yaml`). Los 999 de los formatos del puesto quedan «por confirmar» hasta construir esos formatos (fase 3) | Reglas R202-HB-SIN-FECHA y R202-LAB-* confirmadas por Fénix (18829 a 18832); skill formatos-ps-narino |
+| V-03 | AJ-05 (vinculado y particular) y AJ-01, AJ-02, AJ-03, AJ-10 se dejan para la fase 2, como dice la tabla de fases | Requerimientos v3.0, sección de fases |
+| V-04 | Una regla `candidata` se aplica como advertencia; una `derogada` no se carga; una forma o una exigencia de archivo que el programa no conoce detiene la carga con un mensaje, nunca se ignora | Sección 7.3 de los requerimientos («una regla con una forma desconocida no se carga y el programa avisa») |
+| V-05 | P-30 revisa `nucleo/`, `recetas/`, `empaquetado/` y el código de `apps/`. `reglas/` queda fuera porque es contenido por niveles (puede nombrar EPS, por ejemplo en la fuente de un indicador) | RF-74 habla del código; la sección 7.4 permite contenido por institución y por puesto |
+| V-06 | El perfil real del puesto se carga desde un archivo que se pasa a cada función; todavía no hay pantalla ni ubicación fija en la carpeta de datos | Se define con la tarea 10 (servidor) y RF-75 (fase 5) |
+
 ## Aprobadas por el usuario el 19-12-2026
 
 El usuario aprobó todas con lo que hace hoy la app («aprueba todo lo pendiente»). Las preguntas quedan como mejora futura,

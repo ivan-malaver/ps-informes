@@ -197,24 +197,37 @@ def analizar_texto(texto: str, archivo: str) -> Historia:
     )
 
 
-def _pdfs(origen: Path):
-    """(nombre, fuente para extraer_texto) de cada PDF de una carpeta (recursiva) o de un zip."""
+def _en_memoria(nombre: str, contenido: bytes):
+    fuente = io.BytesIO(contenido)
+    fuente.name = Path(nombre).name
+    return Path(nombre).name, fuente
+
+
+def _pdfs(origen: Path | dict[str, bytes]):
+    """(nombre, fuente para extraer_texto) de cada PDF de una carpeta (recursiva), de un zip o de archivos en memoria
+    ({nombre: contenido}, que pueden ser PDF o zip)."""
+    if isinstance(origen, dict):
+        for nombre, contenido in origen.items():
+            if nombre.lower().endswith(".zip"):
+                with zipfile.ZipFile(io.BytesIO(contenido)) as z:
+                    yield from (_en_memoria(n, z.read(n)) for n in z.namelist() if n.lower().endswith(".pdf"))
+            elif nombre.lower().endswith(".pdf"):
+                yield _en_memoria(nombre, contenido)
+        return
     origen = Path(origen)
     if origen.suffix.lower() == ".zip":
         with zipfile.ZipFile(origen) as z:
             nombres = [n for n in z.namelist() if n.lower().endswith(".pdf")]
             contenidos = {n: z.read(n) for n in nombres}
         for n in nombres:
-            fuente = io.BytesIO(contenidos[n])
-            fuente.name = Path(n).name
-            yield Path(n).name, fuente
+            yield _en_memoria(n, contenidos[n])
     else:
         for ruta in origen.rglob("*"):
             if ruta.suffix.lower() == ".pdf":
                 yield ruta.name, ruta
 
 
-def leer_historias(origen: Path, anio: int, mes: int) -> LecturaHistorias:
+def leer_historias(origen: Path | dict[str, bytes], anio: int, mes: int) -> LecturaHistorias:
     lectura, vistas = LecturaHistorias(), set()
     prefijo_mes = f"{anio:04d}-{mes:02d}-"
     # Los nombres sin sufijo (" (2)", " - copia") van primero: entre duplicadas se conserva la original.

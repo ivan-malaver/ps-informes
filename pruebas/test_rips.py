@@ -80,3 +80,14 @@ def test_octubre_real(puesto):
     assert len(lectura.ac) == 225
     assert sum(r["codigo"] in CUPS_MEDICINA for r in lectura.ac) == 177
     assert lectura.problemas == []
+
+
+def test_en_memoria_igual_que_carpeta(tmp_path):
+    carpeta = _envio(tmp_path / "rips", {"AC000001": [AC1, AC2], "US000001": [US1]})
+    en_memoria = {f.name: f.read_bytes() for f in carpeta.iterdir()}
+    assert leer_rips(en_memoria) == leer_rips(carpeta)
+    archivo_zip = tmp_path / "rips.zip"
+    with zipfile.ZipFile(archivo_zip, "w") as z:
+        for f in carpeta.iterdir():
+            z.write(f, f.name)
+    assert leer_rips({"rips.zip": archivo_zip.read_bytes(), "otro.pdf": b"%PDF"}) == leer_rips(carpeta)
