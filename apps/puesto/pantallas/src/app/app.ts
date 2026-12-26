@@ -221,7 +221,8 @@ const SECCIONES: { clave: Seccion; etiqueta: string }[] = [
     .periodo small { display: block; color: var(--tenue); font-size: .75rem; }
     .periodo button { margin-top: 6px; padding: 6px 12px; }
     .cuerpo { display: grid; grid-template-columns: 220px 1fr; min-height: 0; }
-    nav { background: #fff; border-right: 1px solid var(--borde); padding: 16px 0; display: flex; flex-direction: column; }
+    /* overflow: en ventanas bajas el menú se desplaza; si no, el pie de página tapaba los últimos botones */
+    nav { background: #fff; border-right: 1px solid var(--borde); padding: 16px 0; display: flex; flex-direction: column; overflow-y: auto; }
     nav > button {
       background: none; border-left: 3px solid transparent; border-radius: 0; margin: 0;
       color: var(--texto); text-align: left; padding: 10px 20px;

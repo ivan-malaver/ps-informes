@@ -1,0 +1,20 @@
+﻿Flujo de octubre 2026 - 2026-12-26 17:34 - programa dist\Informes_PS
+OK    Arranque en modo desarrollo: versión 0.2.0, commit 57fdb49
+OK    Mes de trabajo: 2026-10
+OK    Carga: 33 archivos, 0 sin reconocer, 1 s
+OK    Procesar: consultas de medicina: 161 (esperadas 161), 151 personas, 26 s
+OK    Hallazgo urgencias: 37 (esperados 37)
+OK    Hallazgo facturada_sin_historia: 18 (esperados 18)
+OK    Hallazgo historia_sin_rips: 3 (esperados 3)
+OK    Hallazgo otro_mes: 2 (esperados 2)
+OK    Hallazgo fecha_distinta: 2 (esperados 2)
+OK    Generar 202: 149 personas (esperadas 149), 34 pendientes, 49 s
+OK    Tarjetas del 202: CONSOLIDADO=bloqueado/149, NUEVA_EPS=bloqueado/50, OTRAS_SUBSIDIADO=bloqueado/94, OTRAS_CONTRIBUTIVO=listo/5
+OK    Responder pendiente: pendientes del consolidado: 34 -> 33
+OK    TXT de Fénix (OTRAS_CONTRIBUTIVO): 254830299025_10112026.zip, 5 líneas, 608 bytes, 0 críticos
+OK    Descarga del zip: la huella del archivo descargado coincide
+OK    Log 18832: 17 observaciones, 0 sin regla (candidatas)
+OK    Cierre: el programa terminó al cerrar la ventana
+OK    registro.log sin documentos: 151 documentos buscados, 0 encontrados
+OK    Carpeta temporal borrada: datos de prueba eliminados
+Total: 0 con falla

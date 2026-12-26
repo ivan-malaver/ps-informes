@@ -196,7 +196,7 @@ def test_carga_cifrada_y_procesar(cliente, desbloqueado):
 
     assert cliente.post("/api/periodos", {"anio": 2026, "mes": 13}, format="json").status_code == 400
     assert cliente.post("/api/periodos", {"anio": 2026, "mes": 10}, format="json").json()["mes"] == 10
-    assert cliente.get("/api/periodo").json() == {"anio": 2026, "mes": 10, "estado": "abierto"}
+    assert cliente.get("/api/periodo").json() == {"anio": 2026, "mes": 10, "estado": "abierto", "fecha_corte": ""}
 
     respuesta = _subir(cliente, {**RIPS_PRUEBA, "nota.docx": b"PK"}).json()["archivos"]
     assert [(a["nombre"], a["reconocido"], a.get("ya_cargado")) for a in respuesta] == [

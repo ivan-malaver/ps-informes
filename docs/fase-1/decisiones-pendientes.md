@@ -24,7 +24,7 @@ ajustes AJ-04, AJ-06, AJ-07, AJ-08 y AJ-09, las formas de regla `obligatorio`, `
 | Tarea 11 del servidor: pendientes con respuesta y libro de ajustes, 202 por EPS con estado por grupo, plantilla del 202 en «Cargar», planos de Fénix y descarga del zip | Hecha (26-12-2026) | ver git log | `test_202_bloqueado_por_tipo_documento`, `test_responder_pendiente_regenera`, `test_plano_fenix_y_no_se_genera_con_critico` |
 | Caída al correr juntas las suites con Excel (pendiente del 19-12) | Causa hallada y corregida (V-07) | ver V-07 | experimento `exp_specialcells` y corrida conjunta |
 
-Siguiente paso: punta a punta con octubre y ejecutable (13).
+Fase 1 cerrada el 26-12-2026: ver `cierre.md`.
 
 ### Tarea 12: pantallas del flujo (26-12-2026)
 
@@ -43,6 +43,8 @@ Encontrado y corregido en el recorrido:
 | V-15 | Si la verificación de la plantilla fallaba, el mensaje traía miles de celdas y tapaba toda la pantalla | El servidor dice cuántos elementos cambiaron y dónde empieza, sin valores (`test_integridad_fallida_da_mensaje_corto`); el pie de página tiene alto máximo |
 | V-16 | Las horas de carga y de respuesta salían en UTC (5 horas adelante) | Se muestran en la hora de Colombia |
 | V-17 | «Aplicar y regenerar» en Logs (autorizado por el usuario el 26-12-2026): el botón no cambia datos por su cuenta, porque eso sería suponer el dato. Cada error explica la corrección; se corrige respondiendo en Pendientes y el botón regenera el 202 con esas respuestas | Regla «ningún dato supuesto» (CLAUDE.md) |
+| V-18 | En una ventana baja el menú lateral se salía de su espacio y el pie de página tapaba «6 Logs» (no se podía pulsar) | El menú se desplaza (`overflow-y: auto`) |
+| V-19 | La pantalla 202 mostraba la fecha de hoy como fecha de corte aunque el mes ya tuviera una guardada | `GET /api/periodo` devuelve `fecha_corte` y la pantalla la usa |
 
 
 

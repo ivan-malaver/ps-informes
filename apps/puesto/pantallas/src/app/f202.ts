@@ -66,8 +66,10 @@ export class F202 {
   }
 
   private async cargar() {
-    const tarjetas = await this.api.pedir<Tarjeta202[]>('/api/202');
+    const [tarjetas, periodo] = await Promise.all([
+      this.api.pedir<Tarjeta202[]>('/api/202'), this.api.pedir<{ fecha_corte: string }>('/api/periodo')]);
     if (tarjetas) this.tarjetas.set(tarjetas);
+    if (periodo?.fecha_corte) this.fechaCorte.set(periodo.fecha_corte);  // la última usada en este mes
   }
 
   protected criticos(t: Tarjeta202) {

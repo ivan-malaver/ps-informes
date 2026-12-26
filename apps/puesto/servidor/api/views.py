@@ -126,7 +126,7 @@ def _sin_periodo():
 
 
 def _periodo_json(periodo: Periodo) -> dict:
-    return {"anio": periodo.anio, "mes": periodo.mes, "estado": periodo.estado}
+    return {"anio": periodo.anio, "mes": periodo.mes, "estado": periodo.estado, "fecha_corte": periodo.fecha_corte}
 
 
 @api_view(["POST"])
