@@ -26,5 +26,6 @@ urlpatterns = [
     path("api/procesar", views.procesar),
     path("api/base", views.base),
     path("api/hallazgos", views.hallazgos),
+    path("api/logs", views.logs),
     re_path(r"^(?P<ruta>.*)$", pantallas),
 ]

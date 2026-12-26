@@ -41,6 +41,7 @@ $migraciones = Get-ChildItem apps\puesto\servidor\api\migrations\*.py | Where-Ob
     --collect-submodules rest_framework `
     --add-data "$raiz\apps\puesto\pantallas\dist\pantallas\browser;pantallas" `
     --add-data "$trabajo\version.json;." `
+    --add-data "$raiz\reglas;reglas" --add-data "$raiz\recetas;recetas" `
     apps\puesto\arranque.py
 if ($LASTEXITCODE -ne 0) { throw "Falló el empaquetado" }
 

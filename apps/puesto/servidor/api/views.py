@@ -18,12 +18,14 @@ from nucleo.cifrado import LlaveIncorrecta, abrir_llavero, cambiar_contrasena, c
 from nucleo.base_mes import armar_base
 from nucleo.excel import escribir_celdas
 from nucleo.historias import leer_historias
+from nucleo.logs import explicar, leer_log
 from nucleo.perfil import cargar_perfil
+from nucleo.reglas import cargar_reglas
 from nucleo.rips import leer_rips
 
 from .archivos import guardar_original, huella, leer_original
 from .base_local import abrir_base, esperar_tras_fallo, llave_desarrollo
-from .models import Atencion, Carga, Hallazgo, PerfilPuesto, Periodo
+from .models import Atencion, Carga, Hallazgo, PerfilPuesto, Periodo, ReglaCandidata
 
 _RIPS = re.compile(r"^(AC|AP|US|AF|CT|AT|AM|AN|AU|AH)\d{6}\.txt$", re.IGNORECASE)
 
@@ -248,3 +250,34 @@ def hallazgos(request):
         return _sin_periodo()
     return Response([{"tipo": h.tipo, "documento": h.documento, "fecha": h.fecha, "detalle": h.detalle}
                      for h in activo.hallazgos.order_by("tipo", "documento", "fecha")])
+
+
+# --- Tarea 11 (parte): logs de Fénix y SIGIRES ---
+
+@api_view(["POST"])
+@parser_classes([MultiPartParser])
+def logs(request):
+    """Lee el log que devolvió la plataforma, explica cada error con la regla del programa y guarda como candidatas las
+    que ninguna regla explica. Volver a subir el log del mismo radicado reemplaza sus candidatas."""
+    archivo = request.FILES.get("archivo")
+    if archivo is None:
+        return Response({"detail": "Escoja el archivo del log que descargó de Fénix o SIGIRES."}, status=400)
+    try:
+        log = leer_log(io.BytesIO(archivo.read()))
+    except Exception:  # cualquier archivo que no sea un log de plataforma
+        return Response({"detail": "No se pudo leer el log. Descárguelo de nuevo de la plataforma, sin abrirlo ni "
+                                   "guardarlo con otro programa."}, status=400)
+    # shortcut: SIGIRES aún sin reglas cargables (D-07): todos sus errores quedan como candidatos; agregar sus reglas
+    # cuando exista el TXT de SIGIRES.
+    reglas = cargar_reglas(Path(settings.RECURSOS) / "reglas/202.yaml") if log.plataforma == "FENIX" else []
+    explicaciones = explicar(log.errores, reglas)
+    with transaction.atomic():
+        ReglaCandidata.objects.filter(plataforma=log.plataforma, radicado=log.radicado).delete()
+        ReglaCandidata.objects.bulk_create(
+            ReglaCandidata(plataforma=log.plataforma, radicado=log.radicado, registro=e.error.registro,
+                           campo=e.error.campo, tipo=e.error.tipo, mensaje=e.error.mensaje[:500])
+            for e in explicaciones if e.regla is None)
+    return Response({"plataforma": log.plataforma, "radicado": log.radicado, "estado": log.estado,
+                     "explicaciones": [{"registro": e.error.registro, "campo": e.error.campo, "tipo": e.error.tipo,
+                                        "mensaje": e.mensaje, "correccion": e.correccion,
+                                        "regla": e.regla.codigo if e.regla else None} for e in explicaciones]})

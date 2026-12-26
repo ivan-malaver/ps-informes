@@ -63,3 +63,15 @@ class Hallazgo(models.Model):
     documento = models.CharField(max_length=20)
     fecha = models.CharField(max_length=10)
     detalle = models.CharField(max_length=300)
+
+
+class ReglaCandidata(models.Model):
+    """Error de un log de plataforma que ninguna regla del programa explica: el administrador decide si se agrega."""
+
+    plataforma = models.CharField(max_length=20)
+    radicado = models.CharField(max_length=40)
+    registro = models.PositiveIntegerField()
+    campo = models.PositiveSmallIntegerField(null=True)
+    tipo = models.CharField(max_length=4)
+    mensaje = models.CharField(max_length=500)
+    fecha = models.DateTimeField(auto_now_add=True)

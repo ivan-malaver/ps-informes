@@ -224,3 +224,36 @@ def test_carga_cifrada_y_procesar(cliente, desbloqueado):
     assert len(cliente.get("/api/base?hallazgo=facturada_sin_historia").json()) == 1
     assert [h["tipo"] for h in cliente.get("/api/hallazgos").json()] == ["facturada_sin_historia"]
     assert cliente.post("/api/procesar").json()["hallazgos"] == 1  # procesar de nuevo reemplaza, no duplica
+
+
+def _log_sintetico(ruta: Path) -> Path:
+    """Log con la forma de los de Fénix: resumen con RADICADO y ESTADO, y hoja Errores. Datos inventados."""
+    import openpyxl
+
+    libro = openpyxl.Workbook()
+    resumen = libro.active
+    for fila in (["Sistema de carga"], ["Resolución 202 de 2021 - Fénix — Generado el 2026-12-10"], ["RADICADO", "ESTADO"],
+                 ["99999", "Exitoso"]):
+        resumen.append(fila)
+    errores = libro.create_sheet("Errores")
+    for fila in (["Tipo", "Registro", "Campo", "Descripción"],
+                 ["WA", 6, "Campo 84", "La fecha de toma de TSH neonatal no corresponde con la edad"],
+                 ["CE", 2, "Campo 7", "Mensaje que ninguna regla conoce"]):
+        errores.append(fila)
+    libro.save(ruta)
+    return ruta
+
+
+def test_log_explicado_y_candidatas(cliente, desbloqueado, tmp_path):
+    from django.core.files.uploadedfile import SimpleUploadedFile
+
+    from api.models import ReglaCandidata
+
+    contenido = _log_sintetico(tmp_path / "log.xlsx").read_bytes()
+    for _ in range(2):  # el mismo radicado dos veces no duplica las candidatas
+        r = cliente.post("/api/logs", {"archivo": SimpleUploadedFile("log.xlsx", contenido)}, format="multipart").json()
+    assert (r["plataforma"], r["radicado"], r["estado"]) == ("FENIX", "99999", "Exitoso")
+    assert [e["regla"] for e in r["explicaciones"]] == ["R202-TSH-2-DIAS", None]
+    assert list(ReglaCandidata.objects.values_list("registro", "campo", "tipo")) == [(2, 7, "CE")]
+    malo = cliente.post("/api/logs", {"archivo": SimpleUploadedFile("x.xlsx", b"no es excel")}, format="multipart")
+    assert malo.status_code == 400 and "No se pudo leer el log" in malo.json()["detail"]
