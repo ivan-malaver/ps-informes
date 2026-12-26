@@ -51,18 +51,23 @@ def _arrancar(intentos=4):
             time.sleep(3)
 
 
+_com_iniciado = threading.local()
+
+
 def _abrir_excel():
-    pythoncom.CoInitialize()  # cada hilo que maneja Excel debe iniciar COM, si no Excel falla sin avisar
+    # Cada hilo que maneja Excel debe iniciar COM, si no Excel falla sin avisar. Se inicia una vez por hilo y nunca se
+    # cierra: con CoUninitialize al salir, los objetos de Excel que el código que llamó aún tenía quedaban sueltos y la
+    # siguiente apertura caía con «access violation» ante cualquier error de Excel (experimento del 2026-12-25).
+    if not getattr(_com_iniciado, "si", False):
+        pythoncom.CoInitialize()
+        _com_iniciado.si = True
+    app = _arrancar()
     try:
-        app = _arrancar()
-        try:
-            app.display_alerts = False
-            app.api.AutomationSecurity = FORZAR_MACROS_DESACTIVADAS
-            yield app
-        finally:
-            app.quit()
+        app.display_alerts = False
+        app.api.AutomationSecurity = FORZAR_MACROS_DESACTIVADAS
+        yield app
     finally:
-        pythoncom.CoUninitialize()
+        app.quit()
 
 
 def escribir_celdas(ruta_salida: Path, celdas: dict) -> Path:

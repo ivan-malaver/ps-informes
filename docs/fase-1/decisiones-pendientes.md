@@ -18,6 +18,13 @@ ajustes AJ-04, AJ-06, AJ-07, AJ-08 y AJ-09, las formas de regla `obligatorio`, `
 | Formas `obligatorio`, `unico`, `archivo` y ciclo de vida | Hecho | 6271e38 | `test_reglas` (formas nuevas) |
 | R202-ARCHIVO: el zip de Fénix se revisa antes de entregarlo | Hecho | 64e1b35 | `test_zip_fenix_cumple_regla_archivo` |
 | P-09 cargue real en Fénix de un mes nuevo | **Pendiente del puesto**: solo se prueba cargando en la plataforma | — | — |
+| Lectores con archivos en memoria (RIPS, historias, zip) | Hecho | be99447 | `test_en_memoria_igual_que_carpeta`, `test_excluidas_en_memoria_y_en_zip` |
+| Tarea 10 del servidor: periodo, cargas cifradas, procesar, base, hallazgos | Hecha | ecb019e | `test_carga_cifrada_y_procesar` |
+| Tarea 11 (parte): `POST /api/logs` y reglas candidatas | Hecho | 49edc32 | `test_log_explicado_y_candidatas` |
+| Caída al correr juntas las suites con Excel (pendiente del 19-12) | Causa hallada y corregida (V-07) | ver V-07 | experimento `exp_specialcells` y corrida conjunta |
+
+Siguiente paso: resto de la tarea 11 (modelo `Pendiente` con respuestas, `POST /api/202/generar` volviendo a leer los
+originales en memoria, planos de Fénix por API), luego pantallas (12) y punta a punta (13).
 
 ### Decisiones tomadas con criterio el 25-12-2026
 
@@ -28,7 +35,8 @@ ajustes AJ-04, AJ-06, AJ-07, AJ-08 y AJ-09, las formas de regla `obligatorio`, `
 | V-03 | AJ-05 (vinculado y particular) y AJ-01, AJ-02, AJ-03, AJ-10 se dejan para la fase 2, como dice la tabla de fases | Requerimientos v3.0, sección de fases |
 | V-04 | Una regla `candidata` se aplica como advertencia; una `derogada` no se carga; una forma o una exigencia de archivo que el programa no conoce detiene la carga con un mensaje, nunca se ignora | Sección 7.3 de los requerimientos («una regla con una forma desconocida no se carga y el programa avisa») |
 | V-05 | P-30 revisa `nucleo/`, `recetas/`, `empaquetado/` y el código de `apps/`. `reglas/` queda fuera porque es contenido por niveles (puede nombrar EPS, por ejemplo en la fuente de un indicador) | RF-74 habla del código; la sección 7.4 permite contenido por institución y por puesto |
-| V-06 | El perfil real del puesto se carga desde un archivo que se pasa a cada función; todavía no hay pantalla ni ubicación fija en la carpeta de datos | Se define con la tarea 10 (servidor) y RF-75 (fase 5) |
+| V-06 | El perfil real del puesto vive en la carpeta de datos, `config/puestos/<código>.yaml` (uno solo; con cero o dos, procesar responde qué falta). Todavía no hay pantalla para editarlo. El modelo `PerfilPuesto` de la etapa 0 (firmas de los formatos) sigue aparte; unirlo con el YAML queda para RF-75 (fase 5) | Comentario del perfil de ejemplo del paquete v3 |
+| V-07 | `nucleo/excel.py` inicia COM una vez por hilo y no llama a `CoUninitialize`. Con `CoUninitialize` al cerrar cada Excel, los objetos que el código que llamó aún tenía quedaban sueltos y, desde la segunda apertura, cualquier error normal de Excel (por ejemplo `SpecialCells` sin celdas) tumbaba el proceso con «access violation». La regla C-09 se mantiene como precaución | Experimento: con xlwings y `CoUninitialize`, cae en la vuelta 2; COM directo soltando los objetos antes, 4 de 4; xlwings sin `CoUninitialize`, 4 de 4. Corrida conjunta de generar_202, verificacion, excel, regla_un_excel y plantillas_reales en un solo proceso: 78 de 79 sin caída (48 min); el único fallo fue un arranque de Excel que murió al iniciar («servidor RPC no disponible») con 3 Excel invisibles colgados de corridas anteriores, y esa prueba pasa sola |
 
 ## Aprobadas por el usuario el 19-12-2026
 
@@ -79,7 +87,7 @@ Siguiente paso: terminar la tarea 10 (modelos `Periodo`, `Carga`, `Atencion`, `H
 Las corridas que usan Excel van de a una (regla «un Excel a la vez»); si una corrida se interrumpe, cerrar los Excel
 invisibles que queden antes de repetir.
 
-**Primer pendiente de mañana:** al correr en un mismo proceso `test_generar_202.py` seguido de `test_verificacion.py`
+**Primer pendiente de mañana (resuelto el 25-12-2026, ver V-07):** al correr en un mismo proceso `test_generar_202.py` seguido de `test_verificacion.py`
 (y las demás suites con Excel), el proceso se cae (fallo de segmento de xlwings con varias aperturas de Excel). Cada
 archivo pasa solo: `test_generar_202.py` 6 de 6, `test_verificacion.py` y el resto en verde por separado. Hasta
 resolverlo, correr las suites con Excel por archivo. Hipótesis: xlwings conserva objetos del Excel anterior; probar a
