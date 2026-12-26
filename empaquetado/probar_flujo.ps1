@@ -11,12 +11,13 @@ Necesita PS_PUESTO (carpeta de datos reales del puesto) y curl.exe (incluido en 
 param(
     [Parameter(Mandatory)] [string] $Programa,
     [string] $Puesto = $env:PS_PUESTO,
-    [string] $Perfil = (Join-Path (Split-Path $PSScriptRoot -Parent) "config\puestos\254830299025.ejemplo.yaml"),
+    [string] $Perfil = "",  # en PowerShell 5.1 $PSScriptRoot está vacío aquí: se completa abajo
     [string] $Registro = ""
 )
 $ErrorActionPreference = "Stop"
 if (-not $Puesto) { throw "Defina PS_PUESTO o pase -Puesto con la carpeta de datos reales del puesto." }
 $raiz = Split-Path $PSScriptRoot -Parent
+if (-not $Perfil) { $Perfil = Join-Path $raiz "config\puestos\254830299025.ejemplo.yaml" }
 if (-not $Registro) {
     $commit = (git -C $raiz rev-parse --short HEAD).Trim()
     $Registro = Join-Path $raiz "docs\fase-1\registros\flujo_octubre_$commit.txt"
@@ -70,7 +71,11 @@ function Abrir($carpeta) {
 }
 
 function Cerrar($app) {
-    $app.Proceso.CloseMainWindow() | Out-Null
+    # WM_CLOSE a la ventana, como la X. CloseMainWindow() se niega si en ese momento Windows marca la ventana como
+    # deshabilitada (pasa mientras carga la vista web) y el programa nunca recibe el cierre.
+    Add-Type -Namespace PruebaFlujo -Name Ventana -MemberDefinition '[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);' -ErrorAction SilentlyContinue
+    $app.Proceso.Refresh()
+    [PruebaFlujo.Ventana]::PostMessage($app.Proceso.MainWindowHandle, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null
     if (-not $app.Proceso.WaitForExit(20000)) { Stop-Process -Id $app.Proceso.Id -Confirm:$false; return $false }
     $true
 }
