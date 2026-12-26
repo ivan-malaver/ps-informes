@@ -42,8 +42,9 @@ Encontrado y corregido en el recorrido:
 | V-14 | Con la carpeta de datos en una ruta larga (252 caracteres), Excel no abría el archivo y la pantalla solo decía «Error del servidor interno (500)» | `llenar_plantilla` avisa antes de abrir Excel si la ruta pasa de 218 caracteres y dice qué hacer (`test_ruta_muy_larga_para_excel_avisa_antes_de_abrir`) |
 | V-15 | Si la verificación de la plantilla fallaba, el mensaje traía miles de celdas y tapaba toda la pantalla | El servidor dice cuántos elementos cambiaron y dónde empieza, sin valores (`test_integridad_fallida_da_mensaje_corto`); el pie de página tiene alto máximo |
 | V-16 | Las horas de carga y de respuesta salían en UTC (5 horas adelante) | Se muestran en la hora de Colombia |
+| V-17 | «Aplicar y regenerar» en Logs (autorizado por el usuario el 26-12-2026): el botón no cambia datos por su cuenta, porque eso sería suponer el dato. Cada error explica la corrección; se corrige respondiendo en Pendientes y el botón regenera el 202 con esas respuestas | Regla «ningún dato supuesto» (CLAUDE.md) |
 
-Pendiente para revisar con el usuario (no bloquea): la pantalla Logs no tiene todavía «Aplicar y regenerar» (ver arriba).
+
 
 ### Decisiones tomadas con criterio el 26-12-2026 (tarea 11)
 
@@ -56,9 +57,7 @@ Pendiente para revisar con el usuario (no bloquea): la pantalla Logs no tiene to
 | V-12 | El TXT de Fénix se arma leyendo el 202 ya generado del grupo, no las filas en memoria: lo que se envía por correo y lo que se carga en Fénix son lo mismo | RF-16 |
 | V-13 | `POST /api/planos/sigires/<eps>` responde «no disponible» (501) hasta tener el anexo técnico (D-07) | D-07 |
 
-**Pendiente para revisar con el usuario (no bloquea):** el botón «Aplicar y regenerar» de la pantalla Logs (sección 5.1)
-necesita saber qué corrección del log se puede aplicar sola y cuál debe confirmar una persona. Por ahora Logs explica y
-deja candidatas; la corrección se hace respondiendo el pendiente o con la regla nueva.
+«Aplicar y regenerar» de Logs: resuelto en V-17.
 
 ### Decisiones tomadas con criterio el 25-12-2026
 

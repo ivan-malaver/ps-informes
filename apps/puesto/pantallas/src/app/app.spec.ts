@@ -194,5 +194,6 @@ describe('Pantallas del flujo', () => {
     const filas = raiz.querySelectorAll('tr');
     expect(filas[1].textContent).toContain('R202-TSH-2-DIAS');
     expect(filas[2].textContent).toContain('Regla candidata');
+    expect(raiz.textContent).toContain('Aplicar respuestas y regenerar el 202');
   });
 });

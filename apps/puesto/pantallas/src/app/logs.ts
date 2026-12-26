@@ -30,11 +30,14 @@ export interface LogLeido { plataforma: string; radicado: string; estado: string
           </tr>
         }
       </table>
+      <!-- V-17: el botón no cambia datos por su cuenta; las correcciones se responden en Pendientes y aquí se regenera -->
+      <p class="info">Corrija lo que indica cada error respondiendo en «3. Pendientes»; luego regenere el 202 con esas respuestas.</p>
+      <button (click)="regenerar()" [disabled]="api.ocupado()">Aplicar respuestas y regenerar el 202</button>
     }
   `,
 })
 export class Logs {
-  private readonly api = inject(Api);
+  protected readonly api = inject(Api);
   protected readonly log = signal<LogLeido | null>(null);
 
   async subir(archivo: File | undefined) {
@@ -45,5 +48,11 @@ export class Logs {
       const sinRegla = leido.explicaciones.filter(e => !e.regla).length;
       this.api.mensaje.set(sinRegla ? `${sinRegla} errores sin regla quedaron como candidatas para el administrador.` : 'Todos los errores tienen explicación.');
     }
+  }
+
+  /** Vuelve a generar el 202 con la última fecha de corte y las respuestas dadas en Pendientes. */
+  async regenerar() {
+    const r = await this.api.pedir<{ filas: number; pendientes: number }>('/api/202/generar', this.api.json('POST', {}));
+    if (r) this.api.mensaje.set(`202 regenerado: ${r.filas} personas, ${r.pendientes} preguntas sin responder. Revise «4. 202».`);
   }
 }
