@@ -104,6 +104,8 @@ Anotar "Ventana" ($app.Proceso.MainWindowTitle -eq "Asistente de Informes PS") "
 $c = $app.Estado.compilacion
 Anotar "Versión" ($app.Estado.version -and $c.commit) "núcleo $($app.Estado.version), commit $($c.commit), compilado $($c.fecha), Django $($app.Estado.django), Angular $($c.angular)"
 Anotar "Carpeta de datos" (Test-Path $app.Estado.datos) "$($app.Estado.datos) ($($app.Estado.datos_modo))"
+# El programa de entrega nunca debe abrir sin contraseña (PS_LLAVE_DESARROLLO es solo para pruebas).
+Anotar "Sin modo desarrollo" ($app.Estado.modo_desarrollo -ne $true) "modo_desarrollo: $($app.Estado.modo_desarrollo)"
 $datos = $app.Estado.datos
 
 # 2. Seguridad local
