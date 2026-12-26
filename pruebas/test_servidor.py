@@ -257,3 +257,151 @@ def test_log_explicado_y_candidatas(cliente, desbloqueado, tmp_path):
     assert list(ReglaCandidata.objects.values_list("registro", "campo", "tipo")) == [(2, 7, "CE")]
     malo = cliente.post("/api/logs", {"archivo": SimpleUploadedFile("x.xlsx", b"no es excel")}, format="multipart")
     assert malo.status_code == 400 and "No se pudo leer el log" in malo.json()["detail"]
+
+
+# --- Tarea 11: pendientes, 202 por EPS y planos (datos inventados; Excel simulado con openpyxl) ---
+
+RIPS_202 = {
+    # 1000000002: Nueva EPS completa; 1000000003: contributivo de otra EPS sin tipo de documento (P-11).
+    "AC000002.txt": (b"F00002,999999999999,CC,1000000002,10/09/2026,,890201,10,15,N76.8,,,,1,0.00,0.00,0.00\r\n"
+                     b"F00003,999999999999,,1000000003,11/09/2026,,890201,10,15,I10X,,,,1,0.00,0.00,0.00\r\n"),
+    "US000002.txt": (b"CC,1000000002,EPSS41,2,PRUEBA,DOS,ANA,,30,1,F,25,483,U\r\n"
+                     b",1000000003,EPS002,1,PRUEBA,TRES,LUIS,,60,1,M,25,483,U\r\n"),
+    "CT000002.txt": b"999999999999,03/10/2026,AC000002,2\r\n999999999999,03/10/2026,US000002,2\r\n",
+}
+
+
+def _plantilla_202_sintetica(ruta: Path) -> bytes:
+    """Plantilla con la forma de la oficial: título y una fila con los títulos de los campos 0 a 118."""
+    import openpyxl
+
+    libro = openpyxl.Workbook()
+    libro.active.append(["REGISTRO 202"])
+    libro.active.append([f"{n}. Campo" for n in range(119)])
+    libro.save(ruta)
+    return ruta.read_bytes()
+
+
+def _llenar_sin_excel(plantilla, ruta_salida, valores):
+    """Reemplaza a Excel en las pruebas del servidor: copia la plantilla y escribe los bloques con openpyxl."""
+    import shutil
+
+    import openpyxl
+    from openpyxl.utils.cell import coordinate_from_string
+
+    Path(ruta_salida).parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(plantilla, ruta_salida)
+    libro = openpyxl.load_workbook(ruta_salida)
+    for hoja, celdas in valores.items():
+        for ref, bloque in celdas.items():
+            _, fila = coordinate_from_string(ref)
+            for i, linea in enumerate(bloque):
+                for j, v in enumerate(linea):
+                    if v is not None:
+                        libro[hoja].cell(fila + i, j + 1, v.removeprefix("'"))
+    libro.save(ruta_salida)
+    return Path(ruta_salida)
+
+
+@pytest.fixture
+def mes_202(cliente, desbloqueado, tmp_path, monkeypatch):
+    import shutil
+
+    import nucleo.excel
+
+    monkeypatch.setattr(nucleo.excel, "llenar_plantilla", _llenar_sin_excel)
+    carpeta = Path(settings.DATOS_DIR) / "config/puestos"
+    carpeta.mkdir(parents=True, exist_ok=True)
+    shutil.copy(RAIZ / "config/puestos/254830299025.ejemplo.yaml", carpeta / "puesto.yaml")
+    cliente.post("/api/periodos", {"anio": 2026, "mes": 9}, format="json")
+    _subir(cliente, RIPS_202)
+    cliente.post("/api/procesar")
+    return _plantilla_202_sintetica(tmp_path / "202 VINCULADO.xlsx")
+
+
+def _tarjetas(cliente) -> dict:
+    return {t["grupo"]: t for t in cliente.get("/api/202").json()}
+
+
+def test_202_bloqueado_por_tipo_documento(cliente, mes_202):
+    sin_plantilla = cliente.post("/api/202/generar", {"fecha_corte": "2026-10-10"}, format="json")
+    assert sin_plantilla.status_code == 409 and "plantilla" in sin_plantilla.json()["detail"]
+    llena = _subir(cliente, {"202 diligenciado.xlsx": b"no es excel"}).json()["archivos"][0]
+    assert not llena["reconocido"] and "plantilla del 202" in llena["detalle"]
+    assert _subir(cliente, {"202 VINCULADO.xlsx": mes_202}).json()["archivos"][0]["tipo"] == "plantilla_202"
+
+    assert cliente.post("/api/202/generar", {"fecha_corte": "2026-10-10"}, format="json").status_code == 201
+    tarjetas = _tarjetas(cliente)
+    assert tarjetas["OTRAS_CONTRIBUTIVO"]["estado"] == "bloqueado" and tarjetas["CONSOLIDADO"]["estado"] == "bloqueado"
+    assert tarjetas["OTRAS_CONTRIBUTIVO"]["archivo"] is None
+    assert "tipo de documento" in tarjetas["OTRAS_CONTRIBUTIVO"]["preguntas"][0]["pregunta"]
+    pendientes = cliente.get("/api/pendientes").json()
+    assert pendientes[0]["bloqueante"]  # los bloqueantes van primero
+    assert any(p["documento"] == "1000000003" and "tipo de documento" in p["pregunta"] for p in pendientes)
+    assert {p["nombre"] for p in pendientes} == {"ANA PRUEBA DOS", "LUIS PRUEBA TRES"}
+
+
+def test_responder_pendiente_regenera(cliente, mes_202):
+    _subir(cliente, {"202 VINCULADO.xlsx": mes_202})
+    cliente.post("/api/202/generar", {"fecha_corte": "2026-10-10"}, format="json")
+    antes = _tarjetas(cliente)["OTRAS_CONTRIBUTIVO"]["pendientes"]
+    pregunta = next(p for p in cliente.get("/api/pendientes").json()
+                    if p["documento"] == "1000000003" and "tipo de documento" in p["pregunta"])
+    assert cliente.post(f"/api/pendientes/{pregunta['id']}/responder", {"valor": "CC|x"}, format="json").status_code == 400
+    respuesta = cliente.post(f"/api/pendientes/{pregunta['id']}/responder", {"valor": "CC", "quien": "Facturación"},
+                             format="json").json()
+    assert (respuesta["respuesta"], respuesta["respondido_por"]) == ("CC", "Facturación")
+    tarjeta = _tarjetas(cliente)["OTRAS_CONTRIBUTIVO"]
+    assert tarjeta["pendientes"] == antes - 1 and tarjeta["desactualizado"]
+
+    from api.models import Ajuste
+
+    assert Ajuste.objects.filter(documento="1000000003", nuevo="CC", usuario="Facturación").exists()
+    cliente.post("/api/202/generar", {}, format="json")  # misma fecha de corte guardada en el periodo
+    assert not any("tipo de documento" in p["pregunta"] for p in _tarjetas(cliente)["OTRAS_CONTRIBUTIVO"]["preguntas"])
+    respondida = [p for p in cliente.get("/api/pendientes").json() if p["id"] == pregunta["id"]]
+    assert respondida and respondida[0]["respuesta"] == "CC"  # la respuesta se conserva al regenerar
+
+
+def test_plano_fenix_y_no_se_genera_con_critico(cliente, mes_202, monkeypatch):
+    from api import views
+    from nucleo.reglas import Resultado
+
+    _subir(cliente, {"202 VINCULADO.xlsx": mes_202})
+    cliente.post("/api/202/generar", {"fecha_corte": "2026-10-10"}, format="json")
+    assert cliente.post("/api/planos/fenix/OTRAS_CONTRIBUTIVO").status_code == 409  # bloqueado: no hay 202
+    # Sin historia falta la fecha de nacimiento (bloqueante, C-04): se responde como lo haría el puesto y se regenera.
+    # Una fila solo con comodines también bloquea (R202-FILA-SIN-DATO-REAL): se responde el peso, que pide fecha y valor.
+    suyos = {p["dato"]: p for p in cliente.get("/api/pendientes").json() if p["documento"] == "1000000002"}
+    assert suyos["Peso"]["pide"] == ["fecha", "valor"] and suyos["nacimiento"]["pide"] == ["valor"]
+    url = f"/api/pendientes/{suyos['Peso']['id']}/responder"
+    assert cliente.post(url, {"fecha": "15/09/2026", "valor": "61"}, format="json").status_code == 400
+    assert cliente.post(url, {"fecha": "2026-09-10", "valor": "61"}, format="json").json()["respuestas"] == {
+        "fecha": "2026-09-10", "valor": "61"}
+    cliente.post(f"/api/pendientes/{suyos['nacimiento']['id']}/responder", {"valor": "1996-05-20"}, format="json")
+    cliente.post("/api/202/generar", {}, format="json")
+    grupo = "NUEVA_EPS"
+    assert _tarjetas(cliente)[grupo]["archivo"], _tarjetas(cliente)[grupo]["resultados"]
+    pesos = [p for p in cliente.get("/api/pendientes").json() if p["documento"] == "1000000002" and p["dato"] == "Peso"]
+    assert len(pesos) == 1 and pesos[0]["respuesta"] == "2026-09-10"  # el complemento no aparece como otra pregunta
+
+    critico = Resultado("R-PRUEBA", "critico", "Falla inventada", (3,), "Corregir")
+    monkeypatch.setattr(views, "validar_fenix", lambda filas, corte: [(1, critico)])
+    r = cliente.post(f"/api/planos/fenix/{grupo}")
+    assert r.status_code == 409 and r.json()["resultados"][0]["codigo"] == "R-PRUEBA"
+    monkeypatch.undo()
+    import nucleo.excel
+    monkeypatch.setattr(nucleo.excel, "llenar_plantilla", _llenar_sin_excel)
+
+    plano = cliente.post(f"/api/planos/fenix/{grupo}")
+    assert plano.status_code == 201, plano.json()
+    datos = plano.json()
+    assert datos["nombre"] == "254830299025_10102026.zip" and len(datos["huella"]) == 64 and datos["tamano"] > 0
+    descarga = cliente.get(f"/api/planos/{datos['id']}/archivo")
+    import io
+    import zipfile
+
+    with zipfile.ZipFile(io.BytesIO(b"".join(descarga.streaming_content))) as z:
+        linea = z.read(z.namelist()[0]).decode("cp1252").rstrip().split("|")
+    assert (linea[3], linea[4], linea[29], linea[30]) == ("CC", "1000000002", "2026-09-10", "61")  # la respuesta entra
+    assert cliente.post("/api/planos/sigires/EPS041").status_code == 501

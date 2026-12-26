@@ -21,10 +21,25 @@ ajustes AJ-04, AJ-06, AJ-07, AJ-08 y AJ-09, las formas de regla `obligatorio`, `
 | Lectores con archivos en memoria (RIPS, historias, zip) | Hecho | be99447 | `test_en_memoria_igual_que_carpeta`, `test_excluidas_en_memoria_y_en_zip` |
 | Tarea 10 del servidor: periodo, cargas cifradas, procesar, base, hallazgos | Hecha | ecb019e | `test_carga_cifrada_y_procesar` |
 | Tarea 11 (parte): `POST /api/logs` y reglas candidatas | Hecho | 49edc32 | `test_log_explicado_y_candidatas` |
+| Tarea 11 del servidor: pendientes con respuesta y libro de ajustes, 202 por EPS con estado por grupo, plantilla del 202 en «Cargar», planos de Fénix y descarga del zip | Hecha (26-12-2026) | ver git log | `test_202_bloqueado_por_tipo_documento`, `test_responder_pendiente_regenera`, `test_plano_fenix_y_no_se_genera_con_critico` |
 | Caída al correr juntas las suites con Excel (pendiente del 19-12) | Causa hallada y corregida (V-07) | ver V-07 | experimento `exp_specialcells` y corrida conjunta |
 
-Siguiente paso: resto de la tarea 11 (modelo `Pendiente` con respuestas, `POST /api/202/generar` volviendo a leer los
-originales en memoria, planos de Fénix por API), luego pantallas (12) y punta a punta (13).
+Siguiente paso (26-12-2026): pantallas (12) y punta a punta (13).
+
+### Decisiones tomadas con criterio el 26-12-2026 (tarea 11)
+
+| # | Decisión | Respaldo |
+| --- | --- | --- |
+| V-08 | Una pregunta de un grupo de la receta con fecha y valor (peso, talla, laboratorios, COP) pide los dos datos. Antes la respuesta entraba solo al campo más bajo del grupo: en glicemia (105 fecha, 57 valor) ese campo es el valor, y el peso quedaba con fecha real y 999. El segundo dato se guarda como «complemento» de la pregunta y cada uno entra a su campo | Prueba `test_plano_fenix_y_no_se_genera_con_critico`: el TXT lleva 2026-09-10 y 61 en los campos 29 y 30 |
+| V-09 | La plantilla oficial del 202 se sube en «Cargar» (un .xlsx con «202» en el nombre) y queda en `datos/plantillas/202 VINCULADO.xlsx` sin cifrar. Si trae filas diligenciadas o no tiene el encabezado de los campos 0 a 118, se rechaza: así nunca queda un 202 con datos de pacientes sin cifrar | Sección 5.1 del diseño («la plantilla si cambió»); privacidad |
+| V-10 | La fecha de corte del 202 (la del nombre del zip de Fénix y la de la edad en las reglas) se escribe al generar; si no se escribe, se usa la última guardada en el periodo o la de hoy | Review Focus 5 del plan; `test_edad_a_fecha_de_corte` |
+| V-11 | Los 202 y los zip generados quedan en claro en `datos/salidas/AAAA/MM/`, porque Excel y Fénix los abren. Al regenerar se borran los anteriores, para que un grupo que quedó bloqueado no deje su archivo viejo | C-08 (un grupo bloqueado no se entrega) |
+| V-12 | El TXT de Fénix se arma leyendo el 202 ya generado del grupo, no las filas en memoria: lo que se envía por correo y lo que se carga en Fénix son lo mismo | RF-16 |
+| V-13 | `POST /api/planos/sigires/<eps>` responde «no disponible» (501) hasta tener el anexo técnico (D-07) | D-07 |
+
+**Pendiente para revisar con el usuario (no bloquea):** el botón «Aplicar y regenerar» de la pantalla Logs (sección 5.1)
+necesita saber qué corrección del log se puede aplicar sola y cuál debe confirmar una persona. Por ahora Logs explica y
+deja candidatas; la corrección se hace respondiendo el pendiente o con la regla nueva.
 
 ### Decisiones tomadas con criterio el 25-12-2026
 

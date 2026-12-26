@@ -25,6 +25,8 @@ class Periodo(models.Model):
     anio = models.PositiveSmallIntegerField()
     mes = models.PositiveSmallIntegerField()
     estado = models.CharField(max_length=20, default="abierto")
+    # Fecha de corte del 202 (AAAA-MM-DD): la del nombre del zip de Fénix; con ella se calcula la edad en las reglas.
+    fecha_corte = models.CharField(max_length=10, blank=True)
     escogido = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -74,4 +76,55 @@ class ReglaCandidata(models.Model):
     campo = models.PositiveSmallIntegerField(null=True)
     tipo = models.CharField(max_length=4)
     mensaje = models.CharField(max_length=500)
+    fecha = models.DateTimeField(auto_now_add=True)
+
+
+class Pendiente(models.Model):
+    """Dato que ninguna fuente trae y que alguien del puesto debe responder. Al volver a generar, los no respondidos se
+    reemplazan por los nuevos; los respondidos se conservan y su respuesta entra al formato como dato del usuario."""
+
+    periodo = models.ForeignKey(Periodo, on_delete=models.CASCADE, related_name="pendientes")
+    documento = models.CharField(max_length=20)
+    grupo = models.CharField(max_length=40)  # grupo de EPS de la persona, para contar los pendientes de cada archivo
+    dato = models.CharField(max_length=60)
+    formato = models.CharField(max_length=20)
+    campo = models.PositiveSmallIntegerField()
+    fuente_revisada = models.CharField(max_length=100)
+    pregunta = models.CharField(max_length=300)
+    responsable = models.CharField(max_length=100)
+    bloqueante = models.BooleanField(default=False)
+    anterior = models.CharField(max_length=100, blank=True)  # lo que el formato llevaba mientras no hubo respuesta
+    respuesta = models.CharField(max_length=100, null=True)
+    respondido_por = models.CharField(max_length=100, blank=True)
+    respondido_en = models.DateTimeField(null=True)
+    # Una pregunta que pide dos datos (fecha y valor de un peso o un laboratorio) guarda el segundo en una fila
+    # complemento, ya respondida, para que cada valor entre a su campo del formato. Los complementos no se listan.
+    complemento_de = models.ForeignKey("self", null=True, on_delete=models.CASCADE, related_name="complementos")
+
+
+class Generado(models.Model):
+    """Archivo que produjo el programa: un 202 por grupo (también el bloqueado, sin ruta) o un zip para una plataforma."""
+
+    periodo = models.ForeignKey(Periodo, on_delete=models.CASCADE, related_name="generados")
+    formato = models.CharField(max_length=20)  # 202, fenix
+    grupo = models.CharField(max_length=40)
+    ruta = models.CharField(max_length=500, blank=True)
+    filas = models.PositiveIntegerField(default=0)
+    huella = models.CharField(max_length=64, blank=True)
+    tamano = models.PositiveIntegerField(default=0)
+    estado = models.CharField(max_length=20)  # listo, con_errores, bloqueado
+    resultados = models.JSONField(default=list)  # resultados de las reglas, sin datos de la persona
+    fecha = models.DateTimeField(auto_now=True)
+
+
+class Ajuste(models.Model):
+    """Libro de ajustes: cada dato que cambió una persona del puesto, con el valor anterior y quién lo cambió."""
+
+    periodo = models.ForeignKey(Periodo, on_delete=models.CASCADE, related_name="ajustes")
+    documento = models.CharField(max_length=20)
+    campo = models.PositiveSmallIntegerField()
+    anterior = models.CharField(max_length=100, blank=True)
+    nuevo = models.CharField(max_length=100)
+    motivo = models.CharField(max_length=300)
+    usuario = models.CharField(max_length=100)
     fecha = models.DateTimeField(auto_now_add=True)
